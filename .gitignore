@@ -1,6 +1,6 @@
 .DS_Store
 
-code/.env
+.env
 
 .venv/
 .pytest_cache/
