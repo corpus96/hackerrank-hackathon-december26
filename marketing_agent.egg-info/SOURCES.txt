@@ -1,7 +1,0 @@
-README.md
-pyproject.toml
-marketing_agent.egg-info/PKG-INFO
-marketing_agent.egg-info/SOURCES.txt
-marketing_agent.egg-info/dependency_links.txt
-marketing_agent.egg-info/requires.txt
-marketing_agent.egg-info/top_level.txt
