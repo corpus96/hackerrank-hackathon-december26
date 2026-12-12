@@ -1,0 +1,20 @@
+{
+  "media_type": "image",
+  "summary": "An advertisement for a Garmin smartwatch featuring a holiday theme with a blue background, yellow holiday ornaments, a yellow price tag shape behind the watch, and the text \"Save $250\".",
+  "visible_objects_and_counts": [
+    "1 smartwatch",
+    "1 yellow price tag shape",
+    "2 yellow holiday ornaments"
+  ],
+  "on_screen_copy_and_cta": [
+    "Save $250"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static ad showing a dark Garmin smartwatch centered in front of a yellow price tag, set against a blue patterned background with yellow holiday ornaments hanging from the top right.",
+      "on_screen_text": "Save $250"
+    }
+  ]
+}

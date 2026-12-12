@@ -1,0 +1,44 @@
+{
+  "media_type": "video",
+  "summary": "A video demonstration of the GitHub Copilot App highlighting its ability to scale changes across the entire tech stack using natural language instructions.",
+  "visible_objects_and_counts": [
+    "1 laptop screen",
+    "1 mouse cursor"
+  ],
+  "on_screen_copy_and_cta": [
+    "GITHUB COPILOT APP",
+    "A single change, scaled across the stack."
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:02",
+      "visual_detail": "The cursor clicks on the repository selection dropdown in the GitHub Copilot app interface.",
+      "on_screen_text": "GITHUB COPILOT APP\nA single change, scaled across the stack."
+    },
+    {
+      "start_ts": "00:02",
+      "end_ts": "00:05",
+      "visual_detail": "The user selects multiple repositories from the dropdown list.",
+      "on_screen_text": "GITHUB COPILOT APP\nA single change, scaled across the stack."
+    },
+    {
+      "start_ts": "00:05",
+      "end_ts": "00:07",
+      "visual_detail": "Text instructions are automatically typed into the prompt box for saving views to the release dashboard.",
+      "on_screen_text": "GITHUB COPILOT APP\nA single change, scaled across the stack."
+    },
+    {
+      "start_ts": "00:07",
+      "end_ts": "00:11",
+      "visual_detail": "The view zooms out slightly to display the orchestration process and execution logs across repositories.",
+      "on_screen_text": "GITHUB COPILOT APP\nA single change, scaled across the stack."
+    },
+    {
+      "start_ts": "00:11",
+      "end_ts": "00:15",
+      "visual_detail": "The view transitions to code diff screens displaying the applied changes across files.",
+      "on_screen_text": "GITHUB COPILOT APP\nA single change, scaled across the stack."
+    }
+  ]
+}

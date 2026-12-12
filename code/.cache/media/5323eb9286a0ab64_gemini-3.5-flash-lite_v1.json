@@ -1,0 +1,18 @@
+{
+  "media_type": "image",
+  "summary": "An isolated studio product shot of a red plastic fitness waist twisting disc featuring footstep outlines and magnetic nodes.",
+  "visible_objects_and_counts": [
+    "1 red twisting disc",
+    "8 magnetic nodes",
+    "1 center pivot cap"
+  ],
+  "on_screen_copy_and_cta": [],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A stationary image showing a red fitness twist board against a white background.",
+      "on_screen_text": ""
+    }
+  ]
+}

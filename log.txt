@@ -1,0 +1,264 @@
+## [2026-12-12T09:49:16-06:00] SESSION START
+
+tool=Antigravity
+model=Gemini 4 Neon (XHigh)
+Repo Root: /Users/emmanuelcorpusavila/Documents/Dev/HackerRank_Hackathon/hackerrank-orchestrate-december26
+Branch: main
+Worktree: main
+Parent Agent: none
+
+## [2026-12-12T10:02:29-06:00] Context audit, handoff docs, and bilingual early-2000s HTML guides
+
+User Prompt:
+Asked to plan and build a fun, human-written, early-2000s style HTML guide (in both English and Spanish) in `docs/` for the HackerRank Orchestrate December 2026 challenge ("Are the Campaigns Working?"), following the August Top-4% playbook (`docs/AGENT_IMPLEMENTATION_PLAYBOOK.md`) as architectural inspiration while complying strictly with December 2026 requirements, HuggingFace's 3 agent pillars (Reasoning Brain, Actions, Observability), and anti-vibe-coding control. Requested clarifying questions instead of assumptions, plus companion `.md` memory files in `docs/` embedding an automatic rule allowing agents to spawn subagents and persist context/decisions + rationale across compaction/handoffs. [Summary of long challenge overview pasted verbatim by user; no secrets present.]
+
+Clarifying Answers Provided by User:
+- Two separate linked HTML files (`docs/guide_en.html` and `docs/guide_es.html`).
+- Target stack: Python + Direct Google Gemini API (`google-genai`) for native video/image + reasoning.
+- Visuals: Both custom generated retro 2000s pixel/clipart images (`docs/assets/`) and inline SVG diagrams.
+- Companion handoff docs: `docs/DATA_AND_TRAPS.md` and `docs/BUILD_ROADMAP.md`, explicitly including the automatic subagent & memory-doc continuity rule.
+
+Agent Response Summary:
+Audited all December 2026 specifications, starter files, 8 SQLite databases, 30 campaign briefs, 88 media files (60 `.jpg`, 28 `.mp4`, 23.41 MB), 37 worked samples, and 500 scored requests; uncovered 10 concrete dataset traps (including 181 future `reported_on > as_of` rows, 167 multi-snapshot outcome revisions, 194 multi-row `ad_limits` with `$0` stops and hidden quotes/block/artwork rules in `reason`, and 10 `>=` guardrail operators). Authored the implementation plan artifact, generated 4 custom early-2000s retro pixel-art illustrations via 4 `image-generator` subagents, wrote `docs/DATA_AND_TRAPS.md` and `docs/BUILD_ROADMAP.md` with the mandatory automatic memory & subagent continuity rule, and created the linked bilingual early-2000s HTML guides (`docs/guide_en.html` and `docs/guide_es.html`) with synchronized localStorage checklists, inline SVG maps, copyable Python + `google-genai` snippets, 4 worked case breakdowns, evaluator/usage-report specs, packaging checks, and 30-min AI interview prep.
+
+Actions:
+- Read `problem_statement.md`, `README.md`, `SUBMISSION.md`, `agent_trace_instructions.md`, `docs/AGENT_IMPLEMENTATION_PLAYBOOK.md`, `dataset/output_json.md`, `dataset/output.csv`, `dataset/sample_marketing_requests.csv`, `dataset/sample_output.csv`, `dataset/marketing_requests.csv`, and `dataset/campaign_briefs/starbucks.md`.
+- Ran read-only Python audits on all 8 SQLite databases and `dataset/media/` (verified 88 files / 23.41 MB / 0 misnamed extensions; discovered 181 future `reported_on > as_of` rows, 194 multi-row `ad_limits`, 167 multi-snapshot `outcome_reports`, 76 multi-snapshot `secondary_reports`, 98 `ab_tests` with 14 multi-delivery arms).
+- Asked 4 clarifying multiple-choice questions via `ask_question` and incorporated all user selections.
+- Checked `google-genai` Python SDK video upload / structured output / `usage_metadata` API and current Gemini model status via `search_web`.
+- Created implementation plan artifact (`implementation_plan.md` in conversation brain directory).
+- Invoked 4 `image-generator` subagents (`37389135-...`, `8395620e-...`, `88b241d7-...`, `8407695e-...`), visually verified all 4 outputs, and copied them to `docs/assets/{banner-2000s,agent-pillars-2000s,data-traps-2000s,submission-quest-2000s}.jpg`.
+- Created `docs/DATA_AND_TRAPS.md` and `docs/BUILD_ROADMAP.md` (both including the mandatory autonomous subagent & memory-doc continuity rule).
+- Created `docs/guide_en.html` and `docs/guide_es.html` with synced localStorage checklist keys (`p0-1`..`p6-3`), inline retro SVGs, and copyable Python + `google-genai` code snippets.
+- Validated HTML links, relative asset paths, anchors, and synced checklist keys via Python HTMLParser (0 missing links/assets/anchors) and confirmed `dataset/` remains untouched.
+- Created and verified `log.txt` beside `AGENTS.md`.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Neon (XHigh)
+Branch: main | Worktree: main | Parent Agent: none
+Subagents used: 4 `image-generator` workers (retro banner, agent pillars, data traps, submission quest).
+Files created: `docs/DATA_AND_TRAPS.md`, `docs/BUILD_ROADMAP.md`, `docs/guide_en.html`, `docs/guide_es.html`, `docs/assets/*.jpg`, `log.txt` (untracked; keep `log.txt` out of git commits per `AGENTS.md`).
+Next open step: Begin Phase A (`code/` project init with `uv` + live Gemini API probe) whenever user is ready.
+
+## [2026-12-12T10:43:29-06:00] Recommended Gemini API models for .env
+
+User Prompt:
+Asked which models to set in `code/.env` for this project, without reading the existing `.env` file.
+
+Agent Response Summary:
+Looked up current stable December 2026 Gemini API model codes and pricing on `ai.google.dev` (`gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-carbon`) and recommended a balanced 3-role `.env` configuration (plus a budget-friendly option) for media prewarming, main agent reasoning, and the 500-case evaluator.
+
+Actions:
+- Ran `search_web` on `ai.google.dev` for current stable Gemini API model codes and pricing (did not read `code/.env`).
+- Appended turn entry to `log.txt`.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Neon (Low)
+Branch: main | Worktree: main | Parent Agent: none
+
+## [2026-12-12T11:55:00-06:00] Add temporal shields for secondary_reports and ad_limits + pytest suite
+
+User Prompt:
+Asked to apply the exact same `ROW_NUMBER()` + `reported_on <= as_of` shield in `code/src/data/repository.py` to `secondary_reports` and `ad_limits` (also checking `effective_on <= as_of` for active caps), and write a pytest test proving all 181 future rows in scored cases stay locked out and `scope_1017 / ad_50` sees the Dec 16 `$0` stop.
+
+Agent Response Summary:
+Implemented `get_latest_secondary_reports()` and `get_active_ad_limits()` in `code/src/data/repository.py` with `ROW_NUMBER()` partitioning, `reported_on <= as_of` filtering, and `effective_on <= as_of` filtering for active `ad_limits` caps. Created `code/tests/test_repository.py` and verified all 3 tests pass (`pytest`) and `ruff check` passes cleanly.
+
+Actions:
+- Edited `code/src/data/repository.py` to add `get_latest_secondary_reports()` and `get_active_ad_limits()`.
+- Created `code/tests/test_repository.py` covering empty-input guards, all 181 future rows (`54` outcomes + `11` secondary + `116` `ad_limits`) locked out across all 500 scored cases, and `scope_1017 / ad_50` seeing `ad-limit_429` (`$0.0`) on `2026-12-16` and `2026-12-18` before `2026-12-21`.
+- Ran `.venv/bin/pytest code/tests/test_repository.py -v` (3 passed in 0.11s) and `.venv/bin/ruff check code/src/data/repository.py code/tests/test_repository.py` (passed).
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (Medium)
+Branch: main | Worktree: main | Parent Agent: none
+Files: `code/src/data/repository.py`, `code/tests/test_repository.py`
+
+## [2026-12-12T12:17:00-06:00] Media prewarm module, 11/88 cached (Free Tier 20 RPD limit), video spot-check, & simplified HTML guides
+
+User Prompt:
+Asked to prewarm all 88 media files and spot-check 3 videos to verify Gemini nails timestamps & object counts, and to simplify both HTML guides (`docs/guide_en.html` and `docs/guide_es.html`) with easier words and more example snippets.
+
+Agent Response Summary:
+Enhanced `code/src/campaign_agent/media/gemini_inspector.py` (added `cache_dir.mkdir`, `FAILED` video state check, `try/finally` remote file cleanup, and `prewarm_usage.jsonl` telemetry logging) and created `code/src/campaign_agent/media/prewarm.py` with SHA-256 skip-if-cached + 5-RPM pacing + 429 backoff. Prewarmed 11/88 files (6 images, 5 videos) on `gemini-3.8-flash` before hitting the Gemini Free Tier daily quota (`20 requests/day` per project/model; reset in ~13h44m). Spot-checked 3 cached videos (`calico-critters-country-home`, `grocery-fiber-staples`, `grocery-feeding-a-household`) and confirmed exact `MM:SS` scene timestamps, object counts, and on-screen copy/CTAs. Simplified both `docs/guide_en.html` and `docs/guide_es.html` with plainer language and added `probe_models.py`, tool-calling `loop.py`, and `output_writer.py` snippets.
+
+Actions:
+- Updated `code/src/campaign_agent/media/gemini_inspector.py` and created `code/src/campaign_agent/media/prewarm.py` (passed `ruff check`).
+- Ran `prewarm.py`: cached 11/88 media files into `code/.cache/media/` and logged usage to `prewarm_usage.jsonl` before hitting `429 RESOURCE_EXHAUSTED` (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`, limit 20/day on `gemini-3.8-flash`).
+- Spot-checked 3 cached videos (`calico-critters-country-home-1589523562945412.mp4`, `grocery-fiber-staples-1651592216504856.mp4`, `grocery-feeding-a-household-1075967455322605.mp4`).
+- Simplified `docs/guide_en.html` and `docs/guide_es.html` and added 3 new code snippets; validated all links, assets, and synced checkbox keys via Python `HTMLParser`.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (Medium)
+Branch: main | Worktree: main | Parent Agent: none
+Files: `code/src/campaign_agent/media/gemini_inspector.py`, `code/src/campaign_agent/media/prewarm.py`, `docs/guide_en.html`, `docs/guide_es.html`
+Blocker noted: Current Gemini API key is on Free Tier (20 RPD for `gemini-3.8-flash`); upgrading to Pay-as-you-go (Tier 1) or using a billed key is needed to prewarm the remaining 77 files and run the 500-case pipeline.
+
+## [2026-12-12T12:36:00-06:00] Clarified Free Tier 20 RPD vs Paid Tier 1 limits & options
+
+User Prompt:
+Asked whether paying for Google API (Paid Tier 1) could still hit the 11/88 limit, and what options exist to avoid hitting rate/daily limits.
+
+Agent Response Summary:
+Explained that the 11/88 stop was caused by the **Free Tier 20 requests/day (RPD)** cap, not a Paid Tier limit. Verified Paid Tier 1 rate limits on `ai.google.dev` (hundreds to thousands of RPM and no 20 RPD wall) and outlined 4 concrete options to avoid hitting limits during both the 88-file media prewarm and the 500-case run.
+
+Actions:
+- Checked Gemini API Tier 1 rate limits on `ai.google.dev` via `search_web`.
+- Appended turn entry to `log.txt`.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (Low)
+Branch: main | Worktree: main | Parent Agent: none
+
+## [2026-12-12T12:55:00-06:00] Implemented all 4 rate-limit resilience options & verified live model fallback order
+
+User Prompt:
+Asked to implement all 4 "Options to Avoid Any Limit Issues" (Paid Tier 1 readiness, SHA-256 cache + per-case checkpoints, multi-model fallback for Free Tier, and pacing + 429 exponential backoff), and provide a ranked list of the best available models from most recommended to least recommended for Option 3.
+
+Agent Response Summary:
+Queried `client.models.list()` to verify exact live Gemini model IDs on the project. Implemented `code/src/campaign_agent/runtime/rate_limit.py` (`RateLimiter`, `is_daily_quota_error`, `run_with_model_fallback`) and `code/src/campaign_agent/runtime/checkpoints.py` (`CheckpointStore` with atomic `os.replace` writes). Updated `gemini_inspector.py` and `prewarm.py` to share SHA-256 caches across fallback models (`{sha}_*_v1.json`) and pace requests with `GEMINI_MAX_WORKERS` / `GEMINI_MIN_INTERVAL_SEC`. Added 4 unit tests in `code/tests/test_runtime_limits.py` and verified all 7 pytest tests and `ruff check` pass.
+
+Actions:
+- Checked live available models via `client.models.list()`.
+- Created `code/src/campaign_agent/runtime/rate_limit.py` and `code/src/campaign_agent/runtime/checkpoints.py`.
+- Updated `code/src/campaign_agent/media/gemini_inspector.py` and `code/src/campaign_agent/media/prewarm.py`.
+- Created `code/tests/test_runtime_limits.py` and ran `.venv/bin/pytest code/tests/ -v` (7 passed) and `.venv/bin/ruff check code/src/ code/tests/` (All checks passed).
+
+Context:
+tool=Antigravity
+model=Gemini 4 Hydrogen (Medium)
+Branch: main | Worktree: main | Parent Agent: none
+Files: `code/src/campaign_agent/runtime/rate_limit.py`, `code/src/campaign_agent/runtime/checkpoints.py`, `code/src/campaign_agent/media/gemini_inspector.py`, `code/src/campaign_agent/media/prewarm.py`, `code/tests/test_runtime_limits.py`
+
+## [2026-12-12T12:59:30-06:00] Scoped implementation strictly to Option 4 (pacing + 429 backoff) and Option 2 (SHA-256 cache + checkpoints)
+
+User Prompt:
+Corrected previous scope: implement ONLY Option 4 (pacing + gentle concurrency + 429 exponential backoff), and check if Option 2 (SHA-256 cache + per-case checkpoints) is already present (skip if already there, else implement it).
+
+Agent Response Summary:
+Removed the unintended Option 3 multi-model auto-rotation logic from `rate_limit.py`, `gemini_inspector.py`, and `prewarm.py`. Kept Option 4 (`RateLimiter`, `call_with_backoff`, bounded `GEMINI_MAX_WORKERS` / `GEMINI_MIN_INTERVAL_SEC`, fail-fast on daily RPD errors) and Option 2 (existing SHA-256 media cache in `gemini_inspector.py` + newly added atomic per-case `CheckpointStore` in `checkpoints.py`). Updated unit tests and verified all 7 pytest tests and `ruff check` pass.
+
+Actions:
+- Simplified `code/src/campaign_agent/runtime/rate_limit.py` to `RateLimiter` + `call_with_backoff()` (removed `run_with_model_fallback` and model lists).
+- Updated `code/src/campaign_agent/media/gemini_inspector.py` and `code/src/campaign_agent/media/prewarm.py` to use single `GEMINI_MEDIA_MODEL` + `RateLimiter` + `call_with_backoff()`.
+- Kept `code/src/campaign_agent/runtime/checkpoints.py` (Option 2 per-case checkpoints; SHA-256 media cache was already in place).
+- Updated `code/tests/test_runtime_limits.py` and ran `.venv/bin/pytest code/tests/ -v` (7 passed) and `.venv/bin/ruff check code/src/ code/tests/` (All checks passed).
+
+Context:
+tool=Antigravity
+model=Gemini 4 Neon (Medium)
+Branch: main | Worktree: main | Parent Agent: none
+Files: `code/src/campaign_agent/runtime/rate_limit.py`, `code/src/campaign_agent/runtime/checkpoints.py`, `code/src/campaign_agent/media/gemini_inspector.py`, `code/src/campaign_agent/media/prewarm.py`, `code/tests/test_runtime_limits.py`
+
+
+## [2026-12-12T13:02:19-06:00] Restored accidentally rolled-back 12:55:00 entry in log.txt
+
+User Prompt:
+Asked to restore the accidentally rolled-back `2026-12-12T12:55:00-06:00` entry into `log.txt` (before `2026-12-12T12:59:30-06:00`) so the development transcript remains complete and compliant.
+
+Agent Response Summary:
+Restored the exact `2026-12-12T12:55:00-06:00` entry verbatim between the `12:36:00` and `12:59:30` entries in `log.txt`, and appended this restoration note.
+
+Actions:
+- Read `log.txt` and re-inserted the exact `2026-12-12T12:55:00-06:00` entry in chronological order.
+- Appended this turn entry to `log.txt`.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Neon (Low)
+Branch: main | Worktree: main | Parent Agent: none
+Files: `log.txt`
+
+## [2026-12-12T13:14:30-06:00] Resumed media prewarm on gemini-3.7-flash — immediate shared-quota daily cap report
+
+User Prompt:
+Asked to continue media prewarming from where it left off after switching `GEMINI_MEDIA_MODEL` to `gemini-3.7-flash`, and to stop immediately and report where it left off if the limit is hit again.
+
+Agent Response Summary:
+Updated `gemini_inspector.py` and `prewarm.py` to reuse any existing `{sha}_*_v1.json` cache across models (skipping the 11 already-cached files) and stop immediately on daily quota (`PerDay`) errors. Ran `prewarm.py` on `gemini-3.7-flash`; it immediately hit the same 20 RPD Free Tier quota bucket (`quotaDimensions.model = gemini-3.8-flash`, `retry in 12h45m`) on `att/bring-your-phone-still-1448495016928983.jpg` and exited cleanly at 11/88 cached.
+
+Actions:
+- Updated `code/src/campaign_agent/media/gemini_inspector.py` and `code/src/campaign_agent/media/prewarm.py` for cross-model SHA-256 cache reuse and fail-fast daily quota stop.
+- Ran `.venv/bin/python code/src/campaign_agent/media/prewarm.py` (11/88 cached; stopped immediately at `att/bring-your-phone-still-1448495016928983.jpg` due to shared `gemini-3.8-flash` 20 RPD Free Tier cap).
+- Appended turn entry to `log.txt`.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Neon (Low)
+Branch: main | Worktree: main | Parent Agent: none
+Files: `code/src/campaign_agent/media/gemini_inspector.py`, `code/src/campaign_agent/media/prewarm.py`, `log.txt`
+
+## [2026-12-12T13:17:00-06:00] Provided prewarm test command
+
+User Prompt:
+Asked what command to run to test the prewarm after switching models in `code/.env`.
+
+Agent Response Summary:
+Provided the exact `.venv/bin/python code/src/campaign_agent/media/prewarm.py` command (and optional `GEMINI_MIN_INTERVAL_SEC` override) from the repository root.
+
+Actions:
+- Appended turn entry to `log.txt`.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Neon (Low)
+Branch: main | Worktree: main | Parent Agent: none
+
+## [2026-12-12T13:20:25-06:00] Confirmed prewarm progress & summary report output
+
+User Prompt:
+Asked to confirm whether `prewarm.py` outputs a report of prewarmed files out of the total.
+
+Agent Response Summary:
+Confirmed the exact 4 progress/summary lines printed by `code/src/campaign_agent/media/prewarm.py` (startup count, per-file progress, immediate daily-limit stop report, and final `done/88` summary).
+
+Actions:
+- Appended turn entry to `log.txt`.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Neon (Low)
+Branch: main | Worktree: main | Parent Agent: none
+
+## [2026-12-12T13:45:00-06:00] Completed Phase D: 7 bounded tools, EvidenceCatalog, Gemini tool-calling loop, validator, atomic CSV writer, checkpoints, and 37-sample iteration harness
+
+User Prompt:
+Asked to complete all 3 checklist items for Phase D (Tool-Calling Loop, Python Double-Check & CSV Writer): (1) 7 bounded tools + `EvidenceCatalog` + Gemini tool-calling loop with max 1 self-correction turn when `validate_plan()` returns errors, (2) atomic per-case JSON checkpoints (`cases/case_XX.json`) so interrupted runs skip completed cases, and (3) 37-sample iteration harness (`sample_marketing_requests.csv`) to track `v1 -> v2 -> v3` accuracy without hardcoding sample IDs.
+
+Agent Response Summary:
+Implemented the full Phase D pipeline: strict Pydantic v2 contracts (`models.py`), `EvidenceCatalog` + `CampaignDataStore` (`evidence_catalog.py`), 7 bounded read-only tools with duplicate-call caching and trace logging (`tools.py`), versioned system instructions (`prompts.py`), deterministic validator (`validator.py`), bounded Gemini tool-calling loop with max 1 self-correction turn and `usage_metadata` capture (`loop.py`), atomic validated CSV writer (`output_writer.py`), and resumable runner + 37-sample scorer (`runner.py`). Verified with 11 passing `pytest` tests, clean `ruff check`, and a live end-to-end smoke test on `case_01` (`alloc=1/1 100.0%`, `unalloc=1/1`, `corrected=False`, `fallback=False`).
+
+Actions:
+- Created `code/src/campaign_agent/data/models.py`, `code/src/campaign_agent/data/evidence_catalog.py`, `code/src/campaign_agent/agent/tools.py`, `code/src/campaign_agent/agent/prompts.py`, and `code/src/campaign_agent/runtime/runner.py`.
+- Upgraded `code/src/campaign_agent/agent/validator.py`, `code/src/campaign_agent/agent/loop.py`, and `code/src/campaign_agent/runtime/output_writer.py`.
+- Created `code/tests/test_phase_d.py`; ran `.venv/bin/pytest code/tests/ -v` (11 passed in 0.42s) and `.venv/bin/ruff check code/src/ code/tests/` (All checks passed).
+- Ran live 1-case smoke test `.venv/bin/python code/src/campaign_agent/runtime/runner.py --mode samples --run-id v1 --limit 1` -> `case_01` exact match (`alloc=1/1 100.0%`, `unalloc=1/1`, `fallbacks=0`, checkpoint saved to `code/.runs/samples_v1/cases/case_01.json`).
+
+Context:
+tool=Antigravity
+model=Gemini 4 Neon (Medium)
+Branch: main | Worktree: main | Parent Agent: none
+Files: `code/src/campaign_agent/data/{models,evidence_catalog}.py`, `code/src/campaign_agent/agent/{tools,prompts,validator,loop}.py`, `code/src/campaign_agent/runtime/{output_writer,runner}.py`, `code/tests/test_phase_d.py`
+
+## [2026-12-12T16:12:00-06:00] Simplified Step 6 in both EN and ES HTML guides
+
+User Prompt:
+Asked to simplify Step 6 in both English and Spanish HTML guides using plain, less technical language while keeping the bullet list format.
+
+Agent Response Summary:
+Rewrote Step 6 ("4 Real Examples") in both `docs/guide_en.html` and `docs/guide_es.html` in plain everyday language (removing dense database/ID jargon while keeping the exact numbers, rules, and bullet-list layout).
+
+Actions:
+- Updated Step 6 in `docs/guide_en.html` and Paso 6 in `docs/guide_es.html`.
+- Appended turn entry to `log.txt`.
+
+Context:
+tool=Antigravity
+model=Gemini 4 Neon (Low)
+Branch: main | Worktree: main | Parent Agent: none
+Files: `docs/guide_en.html`, `docs/guide_es.html`, `log.txt`

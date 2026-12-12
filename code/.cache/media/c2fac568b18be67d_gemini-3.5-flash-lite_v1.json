@@ -1,0 +1,27 @@
+{
+  "media_type": "image",
+  "summary": "A holiday-themed advertisement featuring three mint-flavored beverages with cookie crumbles and boba pearls, surrounded by festive decorations like a red paper Christmas tree, ornaments, and cookies on a light blue background.",
+  "visible_objects_and_counts": [
+    "1 tall glass with cream and cookie crumbs",
+    "1 medium glass with whipped cream and cookie crumbs",
+    "1 short glass with ice cubes and boba pearls",
+    "1 stack of chocolate cookies plus 1 separate cookie showing white cream",
+    "1 blue glittery round ornament",
+    "1 blue star-shaped ornament",
+    "1 red round ribbed ornament",
+    "1 red paper accordion Christmas tree",
+    "1 red ribbon",
+    "1 mint sprig"
+  ],
+  "on_screen_copy_and_cta": [
+    "Mint"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A static holiday-themed tabletop scene showing three different mint drinks, cookies, mint leaves, and Christmas decorations against a light blue backdrop.",
+      "on_screen_text": "Mint"
+    }
+  ]
+}

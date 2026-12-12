@@ -1,0 +1,23 @@
+{
+  "media_type": "Image",
+  "summary": "An advertisement for New Balance featuring a promotional sale of up to 40% off select styles, displayed with three New Balance shopping bags on a beige background.",
+  "visible_objects_and_counts": [
+    "1 New Balance logo",
+    "1 white shopping bag",
+    "1 red shopping bag",
+    "1 grey shopping bag",
+    "3 tissue papers"
+  ],
+  "on_screen_copy_and_cta": [
+    "Up to 40% off select styles",
+    "Offer is valid on newbalance.com and in participating stores from November 19, 2026 through December 28, 2026. Exclusions apply. Can't be applied to previous purchases or purchase of gift cards and cannot be redeemed for cash or used in combination with any other offer."
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static image showing the New Balance logo at the top, bold promotional text in the center, and three New Balance shopping bags (white, red, and grey) at the bottom against a solid beige background.",
+      "on_screen_text": "Up to 40% off select styles. Offer is valid on newbalance.com and in participating stores from November 19, 2026 through December 28, 2026. Exclusions apply. Can't be applied to previous purchases or purchase of gift cards and cannot be redeemed for cash or used in combination with any other offer."
+    }
+  ]
+}

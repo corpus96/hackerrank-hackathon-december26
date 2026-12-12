@@ -1,0 +1,84 @@
+{
+  "media_type": "video",
+  "summary": "A man explains how salon owners lose clients due to after-hours booking, then demonstrates using Lovable AI to build an automated booking assistant that handles voice notes, checks availability, and collects deposits.",
+  "visible_objects_and_counts": [
+    "1 man",
+    "1 laptop",
+    "1 smartphone",
+    "1 painting",
+    "1 bookshelf",
+    "1 plant",
+    "1 lamp"
+  ],
+  "on_screen_copy_and_cta": [
+    "if you run a salon",
+    "half of your clients",
+    "book appointments",
+    "after you've closed.",
+    "they've already booked",
+    "somewhere else.",
+    "So I built this on Lovable.",
+    "I asked it to build",
+    "a booking assistant",
+    "customers,",
+    "checks availability,",
+    "and takes deposits.",
+    "And I didn't set",
+    "for the AI part,",
+    "I just asked for it.",
+    "Now I'll be the customer.",
+    "\"Hi, how much is",
+    "a balayage and do",
+    "you have anything",
+    "for Thursday?\"",
+    "It clearly understood",
+    "my voice note,",
+    "answered with prices,",
+    "and found a slot",
+    "and sent a deposit link.",
+    "And I just wake up",
+    "to the booking.",
+    "Your phone should",
+    "not be your receptionist",
+    "build one on Lovable.",
+    "The links down below."
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:06",
+      "visual_detail": "A young man with red hair speaking directly to the camera in a room.",
+      "on_screen_text": "if you run a salon half of your clients book appointments after you've closed. they've already booked somewhere else."
+    },
+    {
+      "start_ts": "00:07",
+      "end_ts": "00:13",
+      "visual_detail": "Close up of a laptop screen showing an AI booking assistant interface for a hair studio.",
+      "on_screen_text": "So I built this on Lovable. I asked it to build a booking assistant customers, checks availability, and takes deposits."
+    },
+    {
+      "start_ts": "00:14",
+      "end_ts": "00:17",
+      "visual_detail": "Laptop screen showing website creation tool and AI prompt details.",
+      "on_screen_text": "And I didn't set for the AI part, I just asked for it."
+    },
+    {
+      "start_ts": "00:18",
+      "end_ts": "00:22",
+      "visual_detail": "The man holds up a red smartphone and speaks into it.",
+      "on_screen_text": "Now I'll be the customer. \"Hi, how much is a balayage and do you have anything for Thursday?\""
+    },
+    {
+      "start_ts": "00:23",
+      "end_ts": "00:30",
+      "visual_detail": "Laptop screen showing the chat conversation, pricing details, deposit checkout, and calendar update.",
+      "on_screen_text": "It clearly understood my voice note, answered with prices, and found a slot and sent a deposit link. And I just wake up to the booking."
+    },
+    {
+      "start_ts": "00:30",
+      "end_ts": "00:34",
+      "visual_detail": "The man holds up the red smartphone while talking to the camera.",
+      "on_screen_text": "Your phone should not be your receptionist build one on Lovable. The links down below."
+    }
+  ]
+}

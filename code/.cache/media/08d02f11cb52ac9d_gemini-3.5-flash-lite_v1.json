@@ -1,0 +1,73 @@
+{
+  "media_type": "Video",
+  "summary": "This Starbucks Rewards ad showcases how to use the mobile app for a quick coffee break, highlighting ordering ahead, picking pickup times, and joining the rewards program.",
+  "visible_objects_and_counts": [
+    "1 iced matcha drink",
+    "1 smartphone",
+    "1 set of keys"
+  ],
+  "on_screen_copy_and_cta": [
+    "STARBUCKS REWARDS",
+    "Coffee break?",
+    "We've got you.",
+    "Order ahead in the app",
+    "Pick the time that works for you",
+    "Pickup time",
+    "3-6 mins or schedule",
+    "ASAP in 3-6 mins",
+    "11:10-11:15",
+    "11:15-11:20",
+    "At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details.",
+    "Download the app and join"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:01",
+      "visual_detail": "A smiling woman hands over a green iced Starbucks drink.",
+      "on_screen_text": "STARBUCKS REWARDS [FUNKY MUSIC] Coffee break?"
+    },
+    {
+      "start_ts": "00:01",
+      "end_ts": "00:02",
+      "visual_detail": "The woman continues smiling while holding out the drink.",
+      "on_screen_text": "STARBUCKS REWARDS [FUNKY MUSIC] Coffee break? We've got you."
+    },
+    {
+      "start_ts": "00:02",
+      "end_ts": "00:04",
+      "visual_detail": "Close up of hands holding a smartphone and car keys outdoors.",
+      "on_screen_text": "STARBUCKS REWARDS [FUNKY MUSIC] Order ahead in the app"
+    },
+    {
+      "start_ts": "00:04",
+      "end_ts": "00:05",
+      "visual_detail": "Close-up macro shot of swirling coffee and cream.",
+      "on_screen_text": "STARBUCKS REWARDS [FUNKY MUSIC] Pick the time that works for you"
+    },
+    {
+      "start_ts": "00:05",
+      "end_ts": "00:06",
+      "visual_detail": "App pickup time selection interface appears over coffee background.",
+      "on_screen_text": "STARBUCKS REWARDS [FUNKY MUSIC] Pick the time that works for you Pickup time 3-6 mins or schedule ASAP in 3-6 mins"
+    },
+    {
+      "start_ts": "00:06",
+      "end_ts": "00:07",
+      "visual_detail": "Expanded time options on the app interface over coffee background.",
+      "on_screen_text": "STARBUCKS REWARDS [FUNKY MUSIC] Pick the time that works for you Pickup time 3-6 mins or schedule 11:10-11:15 11:15-11:20"
+    },
+    {
+      "start_ts": "00:07",
+      "end_ts": "00:08",
+      "visual_detail": "Swirling coffee background with small legal disclaimer text.",
+      "on_screen_text": "STARBUCKS REWARDS [FUNKY MUSIC] At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+    },
+    {
+      "start_ts": "00:08",
+      "end_ts": "00:09",
+      "visual_detail": "Final call to action screen over coffee background.",
+      "on_screen_text": "STARBUCKS REWARDS [FUNKY MUSIC] Download the app and join At participating stores. Restrictions apply. See Starbucks.com/rewards/terms for details."
+    }
+  ]
+}

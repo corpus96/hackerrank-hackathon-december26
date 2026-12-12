@@ -1,0 +1,25 @@
+{
+  "media_type": "image",
+  "summary": "DraftKings advertisement showing a football field background, the DraftKings and NFL logos, and a smartphone displaying a winning fantasy lineup that won $50,000.",
+  "visible_objects_and_counts": [
+    "1 draftkings logo",
+    "1 nfl logo",
+    "1 smartphone",
+    "1 winning lineup stamp",
+    "1 football field background"
+  ],
+  "on_screen_copy_and_cta": [
+    "THIS PLAYER WON $50,000 WITH ONE $3 LINEUP",
+    "Could your lineup be next? Play for BIG weekly prizes.",
+    "Winning lineup for NFL Play-Action contest",
+    "GAMBLING PROBLEM? CALL 1-800-GAMBLER"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static image showing DraftKings ad featuring a football field background, a smartphone with a winning fantasy lineup, and promotional text.",
+      "on_screen_text": "THIS PLAYER WON $50,000 WITH ONE $3 LINEUP"
+    }
+  ]
+}

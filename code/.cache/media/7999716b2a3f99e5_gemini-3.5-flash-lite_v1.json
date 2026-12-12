@@ -1,0 +1,24 @@
+{
+  "media_type": "image",
+  "summary": "An advertisement showcasing various modular smartphone cases and accessories in different colors, featuring a hanging beige case with a green lanyard, a blue case with a stand, a red case, a black case with an orange ring holder, and a phone case with a built-in wallet holding a card.",
+  "visible_objects_and_counts": [
+    "5 smartphones with cases",
+    "1 green lanyard",
+    "1 blue phone stand",
+    "1 orange ring holder",
+    "1 wallet attachment holding a card",
+    "1 logo"
+  ],
+  "on_screen_copy_and_cta": [
+    "Do More With Stack",
+    "Mix. Match. Make It Yours!"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static product shot of multiple colorful smartphone cases with accessories arranged on a light gray surface against a light gray background.",
+      "on_screen_text": "Do More With Stack Mix. Match. Make It Yours!"
+    }
+  ]
+}

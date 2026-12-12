@@ -1,0 +1,32 @@
+{
+  "media_type": "image",
+  "summary": "An advertisement announcing a new Amul Ice-cream Parlour location in Sambhajinagar, Maharashtra, featuring an architectural visualization of the parlour interior and its store address.",
+  "visible_objects_and_counts": [
+    "1 storefront facade with glass windows and Amul signage",
+    "4 yellow/orange armchairs",
+    "2 small round pedestal tables",
+    "5 blue dining chairs",
+    "1 ice cream freezer/display counter",
+    "1 vegetarian mark icon",
+    "4 circular ice-cream-themed graphical icons",
+    "2 decorative cartoon cloud shapes"
+  ],
+  "on_screen_copy_and_cta": [
+    "Amul Real Milk. Real Ice Cream.",
+    "Amul",
+    "अमूल",
+    "Ice-cream Parlour",
+    "The Taste of India",
+    "Real Milk. Real Ice-cream.",
+    "YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.",
+    "PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:00",
+      "visual_detail": "A digital promotional poster showing a modern Amul ice cream parlour storefront with orange armchairs, tables, and branded wall graphics viewed through a glass front. Below the shop visual is a bold blue backdrop featuring ice-cream bowl and popsicle icons, the headline announcing 'YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU', and the specific street address in Sambhajinagar.",
+      "on_screen_text": "Amul Real Milk. Real Ice Cream. Amul अमूल Ice-cream Parlour YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU. PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136"
+    }
+  ]
+}

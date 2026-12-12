@@ -1,0 +1,18 @@
+{
+  "media_type": "image",
+  "summary": "A woman with braided hair is working in a data center, opening a server rack labeled with the NVIDIA logo.",
+  "visible_objects_and_counts": [
+    "1 woman",
+    "1 server rack with NVIDIA logo",
+    "multiple server hardware units"
+  ],
+  "on_screen_copy_and_cta": [],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A woman with long braided hair and black clothing opens a server rack module in a server room.",
+      "on_screen_text": ""
+    }
+  ]
+}

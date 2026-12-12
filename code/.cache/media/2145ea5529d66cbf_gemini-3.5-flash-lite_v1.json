@@ -1,0 +1,21 @@
+{
+  "media_type": "image",
+  "summary": "An image displaying a traditional Indian ethnic wear set for girls, consisting of a red short-sleeve top with gold embroidery, a white and gold lehenga skirt with a red border, and a matching white and gold dupatta.",
+  "visible_objects_and_counts": [
+    "1 red blouse",
+    "1 white lehenga skirt",
+    "1 white dupatta",
+    "1 product code text"
+  ],
+  "on_screen_copy_and_cta": [
+    "s-10022669"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A flat lay image of a traditional girl's ethnic outfit including a red blouse, a cream and gold skirt with a red border, and a folded cream and gold dupatta against a plain white background.",
+      "on_screen_text": "s-10022669"
+    }
+  ]
+}

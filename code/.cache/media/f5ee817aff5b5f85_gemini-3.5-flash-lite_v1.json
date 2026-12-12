@@ -1,0 +1,21 @@
+{
+  "media_type": "image",
+  "summary": "An advertisement for a leather phone case highlighting its elevated camera bezel for everyday protection, showing a close-up angle of the phone's triple camera setup enclosed in a tan leather case.",
+  "visible_objects_and_counts": [
+    "1 phone case",
+    "3 camera lenses",
+    "1 brand logo"
+  ],
+  "on_screen_copy_and_cta": [
+    "Elevated Protection",
+    "Raised Camera Bezel For Everyday Protection."
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Close-up shot of the back camera module of a smartphone inside a tan leather case against a light background.",
+      "on_screen_text": "Elevated Protection Raised Camera Bezel For Everyday Protection."
+    }
+  ]
+}

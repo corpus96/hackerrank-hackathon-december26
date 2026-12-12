@@ -1,0 +1,18 @@
+{
+  "media_type": "image",
+  "summary": "An isolated product shot of a white and navy blue Nike Air Monarch sneaker against a plain white background.",
+  "visible_objects_and_counts": [
+    "1 sneaker"
+  ],
+  "on_screen_copy_and_cta": [
+    "AIR"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A single white and navy blue Nike Air Monarch sneaker shown in a side profile view against a clean white background.",
+      "on_screen_text": "AIR"
+    }
+  ]
+}

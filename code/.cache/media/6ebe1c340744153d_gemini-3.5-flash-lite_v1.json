@@ -1,0 +1,23 @@
+{
+  "media_type": "image",
+  "summary": "Postman advertisement promoting a guide titled 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'.",
+  "visible_objects_and_counts": [
+    "1 Postman logo",
+    "1 guide mockup",
+    "1 orange CTA button"
+  ],
+  "on_screen_copy_and_cta": [
+    "POSTMAN",
+    "A faster way to tame API sprawl.",
+    "Platform engineering tips for a growing API footprint.",
+    "Read the guide"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static ad creative showing Postman logo, headline text, body copy, an orange button, and an illustrated guide.",
+      "on_screen_text": "POSTMAN A faster way to tame API sprawl. Platform engineering tips for a growing API footprint. Read the guide"
+    }
+  ]
+}

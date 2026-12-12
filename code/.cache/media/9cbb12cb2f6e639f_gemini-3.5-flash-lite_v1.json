@@ -1,0 +1,20 @@
+{
+  "media_type": "image",
+  "summary": "An Apple promotional image displaying various Apple products including three iPhones with different colored cases, an iPad with a keyboard, and an AirTag against a light beige background.",
+  "visible_objects_and_counts": [
+    "3 smartphones",
+    "1 tablet with keyboard",
+    "1 tracking device"
+  ],
+  "on_screen_copy_and_cta": [
+    "Give the gift of whoa!"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static promotional image showing three iPhones at the top, and an iPad and AirTag inside green square boxes at the bottom.",
+      "on_screen_text": "Give the gift of whoa!"
+    }
+  ]
+}

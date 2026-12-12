@@ -1,0 +1,32 @@
+{
+  "media_type": "image",
+  "summary": "An advertisement by Ramp promoting its AI spend tracking features, showing a dashboard mockup with insights on AI token spend.",
+  "visible_objects_and_counts": [
+    "1 company logo",
+    "3 overlapping interface cards",
+    "1 blurred gradient background"
+  ],
+  "on_screen_copy_and_cta": [
+    "ramp",
+    "AI spend changed. Know why.",
+    "Trace changes by provider and model.",
+    "Insights",
+    "AI token spend",
+    "Overview",
+    "Briefing",
+    "API keys",
+    "People",
+    "Total spend $106K",
+    "Price per million tokens $9.51",
+    "Cursor $1,090",
+    "2.46B Output tokens"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static ad image featuring the Ramp logo, promotional headline, and a dashboard mockup showing AI token spend analytics.",
+      "on_screen_text": "ramp AI spend changed. Know why. Trace changes by provider and model."
+    }
+  ]
+}

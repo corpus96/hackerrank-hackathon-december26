@@ -1,0 +1,20 @@
+{
+  "media_type": "video",
+  "summary": "A close-up view of a smartwatch displaying a WhatsApp message notification saying 'You're glowing' against a pink background.",
+  "visible_objects_and_counts": [
+    "1 smartwatch",
+    "1 notification bubble",
+    "1 glowing green light indicator"
+  ],
+  "on_screen_copy_and_cta": [
+    "You're glowing 10:01 AM"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:03",
+      "visual_detail": "A close up of a smartwatch displaying a green message notification bar at the bottom with a glowing light inside the watch face.",
+      "on_screen_text": "You're glowing 10:01 AM"
+    }
+  ]
+}

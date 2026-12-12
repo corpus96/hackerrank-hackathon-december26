@@ -1,0 +1,29 @@
+{
+  "media_type": "image",
+  "summary": "An advertisement by Ramp for tracking AI costs with clearer ownership, featuring a blurred green background and white dashboard cards displaying spending metrics.",
+  "visible_objects_and_counts": [
+    "1 main white dashboard card",
+    "2 floating white info cards",
+    "1 ramp logo"
+  ],
+  "on_screen_copy_and_cta": [
+    "ramp",
+    "AI costs. Clearer ownership.",
+    "See spend by team, project or key where available.",
+    "$884K spent this week",
+    "Claude Opus 4.6",
+    "$598,400",
+    "Opus 4.6",
+    "Highest spend",
+    "984M",
+    "Total tokens consumed"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static ad creative showing a blurred gradient background with Ramp branding and UI cards displaying AI spending data.",
+      "on_screen_text": "AI costs. Clearer ownership. See spend by team, project or key where available. $884K spent this week Claude Opus 4.6 $598,400 Opus 4.6 Highest spend 984M Total tokens consumed"
+    }
+  ]
+}

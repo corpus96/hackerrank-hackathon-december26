@@ -1,0 +1,45 @@
+{
+  "media_type": "video",
+  "summary": "An advertisement showcasing an app called Lovable that helps replace group chats for managing team shifts and schedules.",
+  "visible_objects_and_counts": [
+    "1 chat interface",
+    "1 text input box",
+    "1 send button",
+    "1 schedule dashboard",
+    "4 user profile avatars",
+    "1 calendar",
+    "1 logo"
+  ],
+  "on_screen_copy_and_cta": [
+    "Still sorting shifts in the group chat?",
+    "Create a shared shift schedule with attendance and leave",
+    "One schedule the whole team can see",
+    "Build what you need with Lovable"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:01",
+      "visual_detail": "A group chat notification interface showing messages about shift swaps on a gradient background.",
+      "on_screen_text": "Still sorting shifts in the group chat?"
+    },
+    {
+      "start_ts": "00:01",
+      "end_ts": "00:06",
+      "visual_detail": "A text input box typing out a prompt to create a shared shift schedule and clicking send.",
+      "on_screen_text": "Create a shared shift schedule with attendance and leave"
+    },
+    {
+      "start_ts": "00:06",
+      "end_ts": "00:10",
+      "visual_detail": "A generated web dashboard showing a team schedule for Damson & Rye with shifts, attendance, and time off requests.",
+      "on_screen_text": "One schedule the whole team can see"
+    },
+    {
+      "start_ts": "00:10",
+      "end_ts": "00:14",
+      "visual_detail": "A transition to a black screen displaying the branding logo and closing statement.",
+      "on_screen_text": "Build what you need with Lovable"
+    }
+  ]
+}

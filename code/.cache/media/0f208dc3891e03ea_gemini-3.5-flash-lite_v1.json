@@ -1,0 +1,36 @@
+{
+  "media_type": "Video",
+  "summary": "A Cadbury Secret Santa Christmas advertisement with a purple snowy background, encouraging users to send a free gift secretly, featuring Santa peaking out and putting a finger to his lips.",
+  "visible_objects_and_counts": [
+    "1 Santa face graphic",
+    "1 Cadbury Secret Santa logo",
+    "multiple snowflakes",
+    "1 QR code"
+  ],
+  "on_screen_copy_and_cta": [
+    "Send a free gift secretly to someone special.",
+    "Cadbury Secret Santa",
+    "Search Cadbury Secret Santa",
+    "UK 18+. Ends 20/12/2020. Daily redemption cap applies. Scan QR code. Max 1 bar p mobile number. Visit www.cadbury.co.uk/terms-and-conditions for full T&Cs + privacy notice."
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:01",
+      "visual_detail": "Purple background with falling snowflakes and text at the top and bottom.",
+      "on_screen_text": "Send a free gift secretly to someone special."
+    },
+    {
+      "start_ts": "00:01",
+      "end_ts": "00:04",
+      "visual_detail": "Santa Claus peeks out from the right side of the frame.",
+      "on_screen_text": "Send a free gift secretly to someone special."
+    },
+    {
+      "start_ts": "00:04",
+      "end_ts": "00:09",
+      "visual_detail": "Santa moves to the center and places a finger to his lips in a shushing gesture.",
+      "on_screen_text": "Send a free gift secretly to someone special. Cadbury Secret Santa. Search Cadbury Secret Santa."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "media_type": "video",
+  "summary": "An advertisement for LinkedIn featuring a woman in an office setting holding a coffee mug behind a steaming glass beaker, with on-screen text that reads Cut the bull$pend.",
+  "visible_objects_and_counts": [
+    "1 woman",
+    "1 coffee mug",
+    "1 glass beaker",
+    "1 wooden tray with coffee beans",
+    "1 small food item on a plate"
+  ],
+  "on_screen_copy_and_cta": [
+    "Cut the bull$pend.",
+    "LinkedIn"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A woman wearing a rust-colored shirt is standing in an office kitchen or breakout area, waving away smoke rising from a glass beaker on a wooden tray with coffee beans. She is holding a white coffee mug in one hand.",
+      "on_screen_text": "Cut the bull$pend. LinkedIn"
+    }
+  ]
+}

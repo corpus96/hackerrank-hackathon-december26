@@ -1,0 +1,23 @@
+{
+  "media_type": "video",
+  "summary": "A Puma promotional video featuring a young woman leaning on a white counter in a purple-lit studio while holding a smartphone, with the Puma logo visible in the upper right corner.",
+  "visible_objects_and_counts": [
+    "1 woman",
+    "1 smartphone",
+    "1 Puma logo",
+    "1 white counter",
+    "1 black and white jacket",
+    "1 white t-shirt"
+  ],
+  "on_screen_copy_and_cta": [
+    "Puma logo"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A young woman wearing a black and white Puma jacket leans on a white counter in a studio with purple lighting, holding a smartphone and looking at the camera.",
+      "on_screen_text": "Puma logo in the top right corner"
+    }
+  ]
+}

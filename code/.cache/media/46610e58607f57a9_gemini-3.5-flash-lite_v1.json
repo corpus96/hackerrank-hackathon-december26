@@ -1,0 +1,35 @@
+{
+  "media_type": "video",
+  "summary": "An animated Christmas-themed Red Bull commercial featuring people and reindeer dancing, ending with a shot of Red Bull Zero and Red Bull The Pink Edition cans in a sleigh with the tagline.",
+  "visible_objects_and_counts": [
+    "2 people",
+    "2 reindeer",
+    "1 string of lights",
+    "1 Red Bull Zero can",
+    "1 Red Bull The Pink Edition can",
+    "1 sleigh"
+  ],
+  "on_screen_copy_and_cta": [
+    "Red Bull gives you wiiings."
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:02",
+      "visual_detail": "An animated scene showing two people with angel wings and reindeer dancing under festive lights.",
+      "on_screen_text": ""
+    },
+    {
+      "start_ts": "00:02",
+      "end_ts": "00:04",
+      "visual_detail": "A reindeer holding a Red Bull can is shown from behind.",
+      "on_screen_text": ""
+    },
+    {
+      "start_ts": "00:04",
+      "end_ts": "00:06",
+      "visual_detail": "A Red Bull Zero can and a Red Bull The Pink Edition can sitting inside a small sleigh.",
+      "on_screen_text": "Red Bull gives you wiiings."
+    }
+  ]
+}

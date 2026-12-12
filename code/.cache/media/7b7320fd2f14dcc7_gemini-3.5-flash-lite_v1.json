@@ -1,0 +1,42 @@
+{
+  "media_type": "video",
+  "summary": "An ad featuring a therapeutic group session for Android users dealing with green bubble anxiety, promoting the Samsung Galaxy Z Fold8 Ultra and Fold8 with RCS Messaging.",
+  "visible_objects_and_counts": [
+    "1 woman therapist",
+    "2 men on couch",
+    "1 blue couch",
+    "1 smartphone",
+    "2 Galaxy Z Fold8 phones at the end"
+  ],
+  "on_screen_copy_and_cta": [
+    "SAMSUNG presents",
+    "The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging",
+    "SAMSUNG"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:03",
+      "visual_detail": "A therapist listens to a man talking about green bubble anxiety while another man comforts him on a blue couch.",
+      "on_screen_text": "SAMSUNG presents"
+    },
+    {
+      "start_ts": "00:03",
+      "end_ts": "00:11",
+      "visual_detail": "The therapist and men discuss clear photos, videos, emoji reactions, and three little dots in text messaging.",
+      "on_screen_text": ""
+    },
+    {
+      "start_ts": "00:11",
+      "end_ts": "00:13",
+      "visual_detail": "Close up of the new Samsung Galaxy Z Fold8 Ultra and Fold8 smartphones displayed on a wooden surface.",
+      "on_screen_text": "The all-new Galaxy Z Fold8 Ultra | Fold8 with RCS Messaging"
+    },
+    {
+      "start_ts": "00:13",
+      "end_ts": "00:14",
+      "visual_detail": "Black screen with the Samsung logo.",
+      "on_screen_text": "SAMSUNG"
+    }
+  ]
+}

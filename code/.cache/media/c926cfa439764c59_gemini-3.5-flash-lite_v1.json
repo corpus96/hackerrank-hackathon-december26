@@ -1,0 +1,31 @@
+{
+  "media_type": "image",
+  "summary": "An ad creative by Puma featuring two models posing in a retro-styled room with a Puma logo in the top left corner.",
+  "visible_objects_and_counts": [
+    "1 Puma logo",
+    "2 people",
+    "1 boombox",
+    "1 wooden table",
+    "1 metal rolling cart",
+    "1 electric fan",
+    "4 wall posters",
+    "2 speakers",
+    "1 pair of red and black track pants",
+    "1 red shirt",
+    "1 cap",
+    "1 long-sleeve crop top",
+    "1 red plaid skirt",
+    "2 pairs of sneakers"
+  ],
+  "on_screen_copy_and_cta": [
+    "Puma logo"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static image showing two models in a room decorated with vintage items, a boombox, posters, and a Puma logo in the upper left corner.",
+      "on_screen_text": ""
+    }
+  ]
+}

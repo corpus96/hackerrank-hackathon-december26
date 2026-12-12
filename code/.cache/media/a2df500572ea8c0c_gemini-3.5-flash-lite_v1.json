@@ -1,0 +1,19 @@
+{
+  "media_type": "Image",
+  "summary": "An advertisement showcasing multiple AirPods Max 2 headphones nested together in different colors against a white background with the Apple logo and text AirPods Max 2.",
+  "visible_objects_and_counts": [
+    "5 pairs of AirPods Max 2 headphones",
+    "1 Apple logo"
+  ],
+  "on_screen_copy_and_cta": [
+    "AirPods Max 2"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static image showing multiple stacked AirPods Max 2 headphones in various colors.",
+      "on_screen_text": "AirPods Max 2"
+    }
+  ]
+}

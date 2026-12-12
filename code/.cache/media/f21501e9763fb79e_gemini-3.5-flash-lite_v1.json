@@ -1,0 +1,19 @@
+{
+  "media_type": "image",
+  "summary": "An image displaying a cluster of metallic shiny balloons in purple and gold colors.",
+  "visible_objects_and_counts": [
+    "4 purple balloons",
+    "4 gold balloons"
+  ],
+  "on_screen_copy_and_cta": [
+    "s-100891401"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A cluster of shiny metallic purple and gold balloons against a white background.",
+      "on_screen_text": "s-100891401"
+    }
+  ]
+}

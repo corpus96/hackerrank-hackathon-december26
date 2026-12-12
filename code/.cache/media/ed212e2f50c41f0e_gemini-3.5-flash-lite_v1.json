@@ -1,0 +1,22 @@
+{
+  "media_type": "Image",
+  "summary": "An advertisement for the Apple Watch Series 12 highlighting its accurate heart rate sensing capabilities, showcasing two watches against a light background.",
+  "visible_objects_and_counts": [
+    "2 Apple Watches",
+    "1 red promotional tag"
+  ],
+  "on_screen_copy_and_cta": [
+    "New",
+    "The most accurate heart rate sensing in a wearable.",
+    "Apple WATCH SERIES 12",
+    "Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later. Apple-conducted study of heart rate accuracy, July-Aug. 2026, using wearables commercially available as of June 2026. Visit http://apple.com/HRAccuracy"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static ad showing two Apple Watch Series 12 units floating on a white background with product features and small print text.",
+      "on_screen_text": "New, The most accurate heart rate sensing in a wearable., Apple WATCH SERIES 12, Apple Watch Series 12 requires iPhone 11 or later with iOS 27 or later..."
+    }
+  ]
+}

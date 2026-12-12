@@ -1,0 +1,18 @@
+{
+  "media_type": "image",
+  "summary": "An image showing three smartphones in cases resting on a red round table against a white background.",
+  "visible_objects_and_counts": [
+    "3 phones in cases",
+    "1 round table",
+    "1 white background"
+  ],
+  "on_screen_copy_and_cta": [],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Three phones in colored cases are displayed on a round red table.",
+      "on_screen_text": ""
+    }
+  ]
+}

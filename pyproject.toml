@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marketing-agent"
+version = "1.0.0"
+description = "An agent to analyze marketing campaigns and determine if they are working."
+readme = "README.md"
+authors = [{ name = "Emmanuel Corpus" }]
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai",
+    "pydantic>=2",
+    "python-dotenv",
+    "pytest",
+    "ruff"
+]
+
+
+[tool.setuptools]
+packages = []

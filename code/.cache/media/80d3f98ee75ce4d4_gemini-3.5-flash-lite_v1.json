@@ -1,0 +1,25 @@
+{
+  "media_type": "image",
+  "summary": "An advertisement for the All-Electric Ford E-Transit Custom featuring two women unloading a white electric delivery van in front of a shop at dusk, with bold blue promotional text at the bottom.",
+  "visible_objects_and_counts": [
+    "1 white electric van",
+    "2 women",
+    "several delivery boxes inside the van",
+    "1 building with a shop entrance",
+    "1 street"
+  ],
+  "on_screen_copy_and_cta": [
+    "CLOCK IN, FULLY CHARGED",
+    "Discover more today",
+    "ALL-ELECTRIC FORD E-TRANSIT CUSTOM",
+    "READY SET Ford"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Two women loading or unloading items from the back of an illuminated white electric van parked on a city street at twilight.",
+      "on_screen_text": "CLOCK IN, FULLY CHARGED. Discover more today. ALL-ELECTRIC FORD E-TRANSIT CUSTOM. READY SET Ford."
+    }
+  ]
+}

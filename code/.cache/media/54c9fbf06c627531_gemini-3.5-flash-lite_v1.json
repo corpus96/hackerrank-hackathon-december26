@@ -1,0 +1,70 @@
+{
+  "media_type": "Video",
+  "summary": "A Samsung commercial highlighting the Quick Share feature on the Galaxy Z Fold8, showing how it enables easy file sharing with anyone.",
+  "visible_objects_and_counts": [
+    "1 woman with long curly hair",
+    "1 man sitting on a blue couch",
+    "1 woman with brown hair",
+    "2 Samsung Galaxy Z Fold smartphones",
+    "1 table",
+    "1 globe lamp",
+    "2 framed art pieces",
+    "1 book"
+  ],
+  "on_screen_copy_and_cta": [
+    "SAMSUNG presents switchers",
+    "Quick Share",
+    "The all-new Galaxy Z Fold8 Ultra | Fold8 with Quick Share",
+    "SAMSUNG"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:02",
+      "visual_detail": "A woman with curly hair sits on a blue couch holding a phone while text appears on screen.",
+      "on_screen_text": "SAMSUNG presents switchers"
+    },
+    {
+      "start_ts": "00:02",
+      "end_ts": "00:04",
+      "visual_detail": "A man in a green shirt talks excitedly while sitting on the couch next to the woman.",
+      "on_screen_text": ""
+    },
+    {
+      "start_ts": "00:04",
+      "end_ts": "00:06",
+      "visual_detail": "A woman with brown hair looks seriously towards the camera.",
+      "on_screen_text": ""
+    },
+    {
+      "start_ts": "00:06",
+      "end_ts": "00:08",
+      "visual_detail": "The man takes off his green shirt, revealing a white tank top.",
+      "on_screen_text": ""
+    },
+    {
+      "start_ts": "00:08",
+      "end_ts": "00:10",
+      "visual_detail": "Hands are shown holding and interacting with an unfolded purple Samsung foldable phone.",
+      "on_screen_text": "Quick Share"
+    },
+    {
+      "start_ts": "00:10",
+      "end_ts": "00:12",
+      "visual_detail": "The man is now shirtless on the couch, looking satisfied.",
+      "on_screen_text": ""
+    },
+    {
+      "start_ts": "00:12",
+      "end_ts": "00:14",
+      "visual_detail": "Two Samsung Galaxy Z Fold phones stand upright on a wooden table.",
+      "on_screen_text": "The all-new Galaxy Z Fold8 Ultra | Fold8 with Quick Share"
+    },
+    {
+      "start_ts": "00:14",
+      "end_ts": "00:15",
+      "visual_detail": "The Samsung logo appears on a solid black screen.",
+      "on_screen_text": "SAMSUNG"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "media_type": "video",
+  "summary": "An advertisement for Cadbury Secret Santa Postal Service featuring a man standing in a postal window booth holding a sign that says Send a free gift secretly.",
+  "visible_objects_and_counts": [
+    "1 man",
+    "1 postal window booth",
+    "1 sign",
+    "1 Christmas tree",
+    "2 fairy light strings"
+  ],
+  "on_screen_copy_and_cta": [
+    "Cadbury Secret Santa Postal Service",
+    "Send a free gift secretly",
+    "UK 18+. Ends 20/12/2026. Daily redemption cap applies. Scan QR code. Max 1 bar p/ mobile number. Visit www.cadbury.co.uk/terms and conditions for full T&Cs + privacy notice."
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:01",
+      "visual_detail": "A purple postal service window rolls down to reveal a smiling man inside wearing a vest and tie.",
+      "on_screen_text": "Cadbury Secret Santa Postal Service"
+    },
+    {
+      "start_ts": "00:01",
+      "end_ts": "00:04",
+      "visual_detail": "The man holds up a purple sign with text and talks to the camera inside the festive booth.",
+      "on_screen_text": "Send a free gift secretly"
+    },
+    {
+      "start_ts": "00:04",
+      "end_ts": "00:05",
+      "visual_detail": "The postal window rolls back up, closing the booth view.",
+      "on_screen_text": "Cadbury Secret Santa"
+    }
+  ]
+}

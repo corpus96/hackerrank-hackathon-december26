@@ -1,0 +1,39 @@
+{
+  "media_type": "video",
+  "summary": "An ad featuring a person holding Hershey's Salted Caramel and Affogato creme bars on a subway, followed by three women dancing inside the subway car with on-screen text introducing new Hershey's Creme Bars.",
+  "visible_objects_and_counts": [
+    "1 hand",
+    "1 Hershey's Salted Caramel Creme bar",
+    "1 Hershey's Affogato creme bar",
+    "3 women"
+  ],
+  "on_screen_copy_and_cta": [
+    "NEW HERSHEY'S Creme Bars"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:01",
+      "visual_detail": "A hand holds a Hershey's Salted Caramel Creme bar against a blurred subway background.",
+      "on_screen_text": "none"
+    },
+    {
+      "start_ts": "00:01",
+      "end_ts": "00:02",
+      "visual_detail": "The hand switches to hold a Hershey's Affogato creme bar.",
+      "on_screen_text": "none"
+    },
+    {
+      "start_ts": "00:02",
+      "end_ts": "00:03",
+      "visual_detail": "The hand points upward holding the Affogato bar.",
+      "on_screen_text": "none"
+    },
+    {
+      "start_ts": "00:03",
+      "end_ts": "00:05",
+      "visual_detail": "Three women dance and raise their hands inside a moving subway car.",
+      "on_screen_text": "NEW HERSHEY'S Creme Bars"
+    }
+  ]
+}

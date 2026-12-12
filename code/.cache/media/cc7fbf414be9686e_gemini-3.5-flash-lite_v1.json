@@ -1,0 +1,18 @@
+{
+  "media_type": "image",
+  "summary": "An image of a male model wearing a black Nike polo shirt against a plain light gray background.",
+  "visible_objects_and_counts": [
+    "1 person",
+    "1 black polo shirt",
+    "1 pair of black pants"
+  ],
+  "on_screen_copy_and_cta": [],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A male model stands against a plain background, posing in a black Nike polo shirt.",
+      "on_screen_text": ""
+    }
+  ]
+}

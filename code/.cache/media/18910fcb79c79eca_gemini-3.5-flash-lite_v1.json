@@ -1,0 +1,23 @@
+{
+  "media_type": "image",
+  "summary": "An informational image showing an adult woman holding a power drill with her arms crossed, standing in front of a child playing with wooden blocks on the floor, promoting furniture anchoring for home safety.",
+  "visible_objects_and_counts": [
+    "1 woman",
+    "1 child",
+    "1 power drill",
+    "1 white dresser",
+    "1 white table lamp",
+    "1 set of wooden blocks"
+  ],
+  "on_screen_copy_and_cta": [
+    "Anchoring furniture keeps homes safer"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A woman stands with arms crossed holding a drill, while a child plays with blocks in front of a white dresser with a lamp.",
+      "on_screen_text": "Anchoring furniture keeps homes safer"
+    }
+  ]
+}

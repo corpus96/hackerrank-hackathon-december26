@@ -1,0 +1,21 @@
+{
+  "media_type": "image",
+  "summary": "A young man holds a Dunkin croissant sandwich and a Dunkin iced coffee while reviewing the $6 Meal Deal.",
+  "visible_objects_and_counts": [
+    "1 man",
+    "1 sandwich",
+    "1 coffee cup",
+    "1 straw"
+  ],
+  "on_screen_copy_and_cta": [
+    "trying Dunkin's $6 Meal Deal"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A young man in a blue shirt holds up a Dunkin breakfast sandwich in a paper bag and an iced coffee with a straw, preparing to take a bite.",
+      "on_screen_text": "trying Dunkin's $6 Meal Deal"
+    }
+  ]
+}

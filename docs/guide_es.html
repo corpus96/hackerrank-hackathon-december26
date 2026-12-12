@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Están Funcionando las Campañas? :: Guía de Supervivencia Dic 2026 [ES]</title>
+  <style>
+    /* === TEMA PORTAL WEB PRINCIPIOS DE LOS 2000 (WINDOWS 98 / GEOCITIES) === */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 10px 40px;
+      background-color: #008080;
+      background-image: radial-gradient(#006666 1px, transparent 1px);
+      background-size: 16px 16px;
+      font-family: Verdana, Tahoma, Geneva, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #111111;
+    }
+
+    a { color: #0000cc; text-decoration: underline; }
+    a:visited { color: #551a8b; }
+    a:hover { color: #cc0000; background: #ffff99; }
+
+    /* Marco principal estilo ventana Win98 */
+    .win-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: #c0c0c0;
+      border: 3px outset #ffffff;
+      box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.45);
+    }
+
+    .title-bar {
+      background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+      color: #ffffff;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+    }
+
+    .title-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .win-controls {
+      display: flex;
+      gap: 4px;
+    }
+
+    .win-btn {
+      display: inline-block;
+      width: 20px;
+      height: 18px;
+      line-height: 14px;
+      text-align: center;
+      background: #c0c0c0;
+      color: #000;
+      border: 2px outset #ffffff;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      font-size: 11px;
+      user-select: none;
+    }
+
+    /* Barra superior y selector de idioma */
+    .menu-bar {
+      background: #d4d0c8;
+      border-bottom: 2px groove #ffffff;
+      padding: 6px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lang-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .retro-btn {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #c0c0c0;
+      color: #000000 !important;
+      text-decoration: none !important;
+      border: 2px outset #ffffff;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .retro-btn:hover { background: #dfdfdf; }
+    .retro-btn:active { border-style: inset; }
+    .retro-btn.active {
+      background: #000080;
+      color: #ffff00 !important;
+      border-style: inset;
+    }
+
+    /* Cinta tipo marquee retro */
+    .ticker-wrap {
+      background: #000000;
+      color: #00ff66;
+      border-top: 2px inset #808080;
+      border-bottom: 2px inset #808080;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 5px 0;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .ticker-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker-scroll 30s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-text { animation-play-state: paused; }
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Hero Banner */
+    .hero-box {
+      background: #001a4d;
+      color: #ffffff;
+      padding: 14px;
+      border-bottom: 3px ridge #808080;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .hero-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 3px ridge #c0c0c0;
+    }
+    .hero-title {
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 24px;
+      color: #ffff00;
+      margin: 0 0 8px;
+      text-shadow: 2px 2px 0px #000000;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      margin: 0 0 10px;
+      color: #cceeff;
+      font-size: 13px;
+    }
+    .blink-tag {
+      display: inline-block;
+      background: #ff0000;
+      color: #ffff00;
+      font-weight: bold;
+      padding: 2px 6px;
+      font-size: 11px;
+      border: 1px solid #ffff00;
+      animation: soft-blink 1.2s steps(2, start) infinite;
+    }
+    @keyframes soft-blink {
+      50% { opacity: 0.35; }
+    }
+
+    /* Layout clásico 2 columnas */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 12px;
+      padding: 12px;
+      background: #c0c0c0;
+    }
+
+    /* Barra lateral */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .side-box {
+      background: #f4f4ec;
+      border: 2px inset #ffffff;
+      padding: 8px;
+    }
+    .side-header {
+      background: #000080;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 4px 6px;
+      margin: -8px -8px 8px -8px;
+    }
+    .nav-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12px;
+    }
+    .nav-list li { margin-bottom: 5px; }
+
+    /* Barra de progreso */
+    .progress-outer {
+      background: #ffffff;
+      border: 2px inset #808080;
+      height: 18px;
+      padding: 2px;
+      margin: 6px 0;
+    }
+    .progress-inner {
+      background: repeating-linear-gradient(
+        90deg,
+        #000080 0px,
+        #000080 10px,
+        #1084d0 10px,
+        #1084d0 12px
+      );
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Contador de visitas y badges */
+    .hit-counter {
+      background: #000000;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-align: center;
+      padding: 4px;
+      border: 2px inset #808080;
+      margin-top: 4px;
+    }
+    .badge-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .pixel-badge {
+      display: inline-block;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 5px;
+      border: 2px outset #ffffff;
+      background: #003366;
+      color: #ffff00;
+    }
+    .pixel-badge.green { background: #006633; color: #ffffff; }
+    .pixel-badge.red { background: #990000; color: #ffff99; }
+    .pixel-badge.purple { background: #4b0082; color: #ffccff; }
+
+    /* Paneles principales */
+    .content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: #ffffff;
+      border: 2px inset #808080;
+      padding: 14px 16px;
+    }
+
+    .section-bar {
+      background: linear-gradient(90deg, #003399 0%, #3366cc 100%);
+      color: #ffffff;
+      padding: 6px 10px;
+      margin: -14px -16px 12px -16px;
+      font-size: 15px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #000044;
+    }
+    .step-pill {
+      background: #ffff00;
+      color: #000000;
+      font-size: 11px;
+      padding: 2px 6px;
+      border: 1px solid #000000;
+      font-family: "Courier New", monospace;
+    }
+
+    h3 {
+      color: #000080;
+      margin: 12px 0 6px;
+      font-size: 14px;
+      border-bottom: 1px dashed #999999;
+      padding-bottom: 2px;
+    }
+
+    ul, ol {
+      margin: 6px 0 10px;
+      padding-left: 22px;
+    }
+    li { margin-bottom: 5px; }
+
+    /* Cajas callout retro */
+    .callout {
+      border: 2px groove #808080;
+      background: #ffffdd;
+      padding: 8px 12px;
+      margin: 10px 0;
+    }
+    .callout.danger {
+      background: #ffe6e6;
+      border-color: #cc0000;
+    }
+    .callout.info {
+      background: #e6f2ff;
+      border-color: #0055aa;
+    }
+    .callout.success {
+      background: #e8ffe8;
+      border-color: #007700;
+    }
+    .callout legend {
+      font-weight: bold;
+      font-size: 12px;
+      padding: 1px 6px;
+      background: #000080;
+      color: #ffffff;
+    }
+    .callout.danger legend { background: #cc0000; color: #ffff00; }
+    .callout.success legend { background: #006600; color: #ffffff; }
+
+    /* Tablas HTML clásicas */
+    table.retro-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 12px;
+    }
+    table.retro-table th {
+      background: #000080;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 8px;
+      border: 1px solid #444444;
+    }
+    table.retro-table td {
+      padding: 5px 8px;
+      border: 1px solid #808080;
+      vertical-align: top;
+    }
+    table.retro-table tr:nth-child(even) td { background: #f2f5fa; }
+
+    /* Grids de imágenes y texto */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 14px;
+      align-items: start;
+    }
+    .two-col-even {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .img-frame {
+      background: #d4d0c8;
+      border: 2px outset #ffffff;
+      padding: 6px;
+      text-align: center;
+      font-size: 11px;
+      color: #333333;
+    }
+    .img-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 2px inset #808080;
+      margin-bottom: 5px;
+    }
+
+    /* Bloques de código */
+    .code-box {
+      border: 2px inset #808080;
+      background: #101820;
+      color: #e6f2ff;
+      margin: 8px 0 12px;
+      overflow: hidden;
+    }
+    .code-head {
+      background: #c0c0c0;
+      color: #000000;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px groove #ffffff;
+    }
+    .code-box pre {
+      margin: 0;
+      padding: 10px;
+      overflow-x: auto;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #d8f8ff;
+    }
+    code.inline {
+      background: #ececec;
+      border: 1px solid #bbbbbb;
+      padding: 0 4px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      color: #8b0000;
+    }
+
+    /* Contenedor SVG */
+    .svg-box {
+      background: #fafafa;
+      border: 2px inset #808080;
+      padding: 10px;
+      margin: 8px 0 12px;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Checklist interactivo */
+    .checklist {
+      list-style: none;
+      padding-left: 4px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 4px 6px;
+      border-bottom: 1px dotted #cccccc;
+    }
+    .checklist li.checked {
+      background: #eaffea;
+      text-decoration: line-through;
+      color: #446644;
+    }
+    .checklist input[type="checkbox"] {
+      margin-top: 3px;
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    /* Pie de ventana */
+    .win-footer {
+      background: #d4d0c8;
+      border-top: 2px groove #ffffff;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #222222;
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .layout-grid, .hero-box, .two-col, .two-col-even {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="win-shell">
+  <!-- Barra de título Win98 -->
+  <div class="title-bar">
+    <div class="title-bar-left">
+      <span>&#128187;</span>
+      <span>C:\HACKERRANK\DIC2026\GUIA_ESTAN_FUNCIONANDO_LAS_CAMPANAS.EXE</span>
+    </div>
+    <div class="win-controls">
+      <span class="win-btn">_</span>
+      <span class="win-btn">&#9633;</span>
+      <span class="win-btn">X</span>
+    </div>
+  </div>
+
+  <!-- Menú y Selector Bilingüe -->
+  <div class="menu-bar">
+    <div>
+      <strong>HackerRank Orchestrate · Dic 2026</strong> |
+      <a href="https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working" target="_blank">Reto Oficial</a> |
+      <a href="DATA_AND_TRAPS.md">DATA_AND_TRAPS.md</a> |
+      <a href="BUILD_ROADMAP.md">BUILD_ROADMAP.md</a>
+    </div>
+    <div class="lang-bar">
+      <span><strong>Idioma / Language:</strong></span>
+      <a class="retro-btn" href="guide_en.html">&#127482;&#127480; English</a>
+      <a class="retro-btn active" href="guide_es.html">&#127474;&#127485; Espa&ntilde;ol</a>
+    </div>
+  </div>
+
+  <!-- Cinta Retro Deslizante -->
+  <div class="ticker-wrap">
+    <div class="ticker-text">
+      *** ALERTA: HAY 181 FILAS DEL FUTURO DESPU&Eacute;S DE as_of EN SQLITE — &iexcl;PROHIBIDO VIAJAR EN EL TIEMPO! ***
+      &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+      *** ZONA CERO VIBE CODING: PYTHON CONTROLA LAS CUENTAS, GEMINI EL CRITERIO ***
+      &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+      *** 30 CAMPA&Ntilde;AS · 500 SOLICITUDES · 88 ARCHIVOS MEDIA (&iexcl;SOLO 23.4 MB!) ***
+      &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+      *** RECUERDA: ACTUALIZA log.txt EN CADA TURNO O EL DUENDE DE LA DESCALIFICACI&Oacute;N SE COME TU PUNTAJE ***
+    </div>
+  </div>
+
+  <!-- Hero Banner -->
+  <div class="hero-box">
+    <div>
+      <span class="blink-tag">&iexcl;NUEVO! EDICI&Oacute;N WEB 2001</span>
+      <h1 class="hero-title">&iquest;Est&aacute;n Funcionando las Campa&ntilde;as?<br>Gu&iacute;a Humana de Supervivencia</h1>
+      <p class="hero-sub">
+        Manual directo, sin rodeos y libre de <em>vibe coding</em> para romperla en HackerRank Orchestrate Dic 2026 con <strong>Python 3.12 + API Directa de Google Gemini</strong> — inspirado en el Playbook <strong>Top 4% (79 / 1,983)</strong> de agosto.
+      </p>
+      <ul>
+        <li><strong>Objetivo:</strong> Entender cada regla, tener 100% el control, evitar trampas de descalificaci&oacute;n y divertirte en el proceso.</li>
+        <li><strong>Regla de Oro:</strong> Python determinista controla fechas, topes y aritm&eacute;tica. Gemini lee briefs, ve videos, detecta pruebas A/B contaminadas y justifica decisiones.</li>
+      </ul>
+    </div>
+    <div>
+      <img src="assets/banner-2000s.jpg" alt="Monitor CRT retro de los 2000 con gr&aacute;ficas y billetes volando">
+    </div>
+  </div>
+
+  <!-- Layout de 2 Columnas -->
+  <div class="layout-grid">
+
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+      <div class="side-box">
+        <div class="side-header">&#128204; Mapa del Sitio (Ir R&aacute;pido)</div>
+        <ol class="nav-list">
+          <li><a href="#paso1">El Reto en 30 Segundos</a></li>
+          <li><a href="#paso2">Tu Universo de Datos</a></li>
+          <li><a href="#paso3">10 Trampas Mortales (Reales)</a></li>
+          <li><a href="#paso4">Los 3 Pilares HuggingFace</a></li>
+          <li><a href="#paso5">Plan Paso a Paso + C&oacute;digo</a></li>
+          <li><a href="#paso6">4 Casos Reales Explicados</a></li>
+          <li><a href="#paso7">Evaluador + Reporte de Costos</a></li>
+          <li><a href="#paso8">Entrega sin DQ + Entrevista IA</a></li>
+        </ol>
+      </div>
+
+      <div class="side-box">
+        <div class="side-header">&#9989; Progreso de la Misi&oacute;n</div>
+        <div style="font-size:11px;">Marca cada casilla al avanzar (&iexcl;se guarda en tu navegador y se sincroniza con la gu&iacute;a en ingl&eacute;s!).</div>
+        <div class="progress-outer">
+          <div id="progressFill" class="progress-inner"></div>
+        </div>
+        <div id="progressLabel" style="font-size:11px; font-weight:bold; text-align:center;">0 / 0 tareas listas</div>
+        <div style="text-align:center; margin-top:6px;">
+          <button class="retro-btn" onclick="resetChecks()">Reiniciar Checklist</button>
+        </div>
+      </div>
+
+      <div class="side-box">
+        <div class="side-header">&#129302; Memoria para Agentes</div>
+        <ul style="padding-left:16px; margin:4px 0; font-size:11px;">
+          <li><a href="DATA_AND_TRAPS.md">DATA_AND_TRAPS.md</a> — Esquemas SQLite y trampas</li>
+          <li><a href="BUILD_ROADMAP.md">BUILD_ROADMAP.md</a> — Arquitectura y fases</li>
+          <li><a href="AGENT_IMPLEMENTATION_PLAYBOOK.md">Playbook Top 4% (Agosto)</a></li>
+        </ul>
+        <div style="font-size:11px; background:#ffffcc; border:1px solid #999; padding:4px; margin-top:6px;">
+          <strong>Regla de Auto-Memoria:</strong> Todo agente en este repo puede crear subagentes y DEBE guardar cada decisi&oacute;n + <em>por qu&eacute;</em> en <code class="inline">docs/*.md</code>.
+        </div>
+      </div>
+
+      <div class="side-box">
+        <div class="side-header">&#128190; Estad&iacute;sticas Retro</div>
+        <div style="font-size:11px; text-align:center;">Eres el Analista #</div>
+        <div class="hit-counter">001337</div>
+        <div class="badge-grid">
+          <span class="pixel-badge">PYTHON 3.12</span>
+          <span class="pixel-badge green">GEMINI API</span>
+          <span class="pixel-badge red">CERO VIBE CODE</span>
+          <span class="pixel-badge purple">ADN TOP 4%</span>
+          <span class="pixel-badge">UTF-8 LF</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="content-col">
+
+      <!-- PASO 1 -->
+      <section class="panel" id="paso1">
+        <div class="section-bar">
+          <span>1. El Problema en 30 Segundos (Sin Humo de Marketing)</span>
+          <span class="step-pill">PASO 01</span>
+        </div>
+
+        <ol>
+          <li><strong>El Escenario:</strong> Es d&iacute;a de revisi&oacute;n de presupuesto para <strong>30 campa&ntilde;as de clientes</strong> (Starbucks, IKEA, Target, AT&amp;T, Nike, GitHub, etc.). Tienes <strong>500 preguntas</strong> en <code class="inline">dataset/marketing_requests.csv</code>.</li>
+          <li><strong>Tu Trabajo:</strong> Para cada fila, elige <strong>qu&eacute; anuncio</strong> pagar, <strong>en qu&eacute; ciudad/audiencia</strong> correrlo, <strong>cu&aacute;ntos d&oacute;lares</strong> gastar y si conviene sugerir un <strong>cambio al anuncio</strong> o una <strong>nueva prueba</strong>.</li>
+          <li><strong>La Regla de "No Adivines":</strong> Si faltan datos, un reporte sigue pendiente o se rompe una regla del cliente, <strong>&iexcl;NO ADIVINES!</strong> Deja ese dinero sin gastar en <code class="inline">unallocated_budget_usd</code> y explica por qu&eacute;.</li>
+          <li><strong>Nada de Scripts Puros:</strong> Un script de puro if/else o regex pierde puntos. Necesitas un agente de IA real que lea texto, vea im&aacute;genes y vea videos — &iexcl;revisado por cuentas exactas en Python!</li>
+        </ol>
+
+        <fieldset class="callout info">
+          <legend>&iquest;En Qu&eacute; Cambi&oacute; respecto al Reto Top 4% de Agosto?</legend>
+          <ul>
+            <li><strong>Agosto (Router de Mensajes):</strong> 11 CSVs, im&aacute;genes + audio, 110 mensajes &rarr; elegir <code class="inline">notify</code>, <code class="inline">digest</code> o <code class="inline">mute</code>.</li>
+            <li><strong>Diciembre (Presupuestos de Campa&ntilde;a):</strong> <strong>8 bases SQLite + 30 briefs de texto + 60 JPG + 28 videos MP4</strong>, 500 preguntas &rarr; entregar planes JSON con montos, m&eacute;tricas, mejoras creativas, pruebas A/B y citas.</li>
+            <li><strong>Mismo Truco Ganador:</strong> Deja que <em>Python</em> cuide fechas, dinero y topes, y que <em>Gemini</em> lea briefs, vea videos y use el criterio.</li>
+          </ul>
+        </fieldset>
+      </section>
+
+      <!-- PASO 2 -->
+      <section class="panel" id="paso2">
+        <div class="section-bar">
+          <span>2. Conoce Tu Universo de Datos (&iexcl;Ya Auditado!)</span>
+          <span class="step-pill">PASO 02</span>
+        </div>
+
+        <table class="retro-table">
+          <thead>
+            <tr>
+              <th>Archivo / Carpeta</th>
+              <th>Conteo Real</th>
+              <th>Qu&eacute; Hay Aqu&iacute; (Traducci&oacute;n Humana)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="inline">marketing_requests.csv</code></td>
+              <td><strong>500</strong> casos evaluados</td>
+              <td>&iexcl;El examen! Pregunta, fecha de corte <code class="inline">as_of</code>, presupuesto, objetivo y l&iacute;mite secundario.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">sample_marketing_requests.csv</code> y <code class="inline">sample_output.csv</code></td>
+              <td><strong>37</strong> pares resueltos</td>
+              <td>Tu laboratorio de pruebas. <strong>A&iacute;slalo estrictamente</strong> (&iexcl;nunca hardcodees respuestas!).</td>
+            </tr>
+            <tr>
+              <td><code class="inline">campaign_briefs/*.md</code></td>
+              <td><strong>30</strong> briefs</td>
+              <td>Meta de campa&ntilde;a, audiencia, ventanas de atribuci&oacute;n (ej. 24h install + 48h pedido) y plazos.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">ads.sqlite</code> + <code class="inline">media/</code></td>
+              <td><strong>221</strong> anuncios / <strong>88</strong> archivos</td>
+              <td>207 de campa&ntilde;a + <strong>14 de competidores (peer)</strong>. 60 <code class="inline">.jpg</code> + 28 <code class="inline">.mp4</code> = solo <strong>23.41 MB</strong> (8 solo texto).</td>
+            </tr>
+            <tr>
+              <td><code class="inline">case_scopes.sqlite</code></td>
+              <td><strong>1,239</strong> filas</td>
+              <td>Mercados, audiencias, canales, <code class="inline">eligible</code> (726 s&iacute; / 468 no / 45 peer) y tope por scope.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">ad_limits.sqlite</code></td>
+              <td><strong>792</strong> filas</td>
+              <td>Topes por anuncio, bloqueos en <code class="inline">$0</code> &iexcl;y reglas secretas de precios/bloques/arte dentro de <code class="inline">reason</code>!</td>
+            </tr>
+            <tr>
+              <td><code class="inline">delivery_report.sqlite</code></td>
+              <td><strong>2,155</strong> filas</td>
+              <td>Qu&eacute; corri&oacute;, d&oacute;nde, cu&aacute;ndo, impresiones, clics, reproducciones y gasto <code class="inline">spend_usd</code>.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">outcome_reports.sqlite</code></td>
+              <td><strong>4,571</strong> filas</td>
+              <td>2,289 filas <code class="inline">funnel</code> (&iexcl;vanidad!) + 2,282 filas <code class="inline">outcome</code> (&iexcl;lo que importa!). 62 pendientes (<code class="inline">NULL</code>).</td>
+            </tr>
+            <tr>
+              <td><code class="inline">secondary_reports.sqlite</code></td>
+              <td><strong>2,193</strong> filas</td>
+              <td>Guardrails (devoluciones, desinstalaciones, fallos, tasas de &eacute;xito). 77 pendientes (<code class="inline">NULL</code>).</td>
+            </tr>
+            <tr>
+              <td><code class="inline">ab_tests.sqlite</code></td>
+              <td><strong>210</strong> filas (98 tests)</td>
+              <td>Comparaciones cerradas, brazos (14 brazos con m&uacute;ltiples entregas), <code class="inline">changed_element</code> y <code class="inline">held_fixed</code>.</td>
+            </tr>
+            <tr>
+              <td><code class="inline">video_segment_metrics.sqlite</code></td>
+              <td><strong>594</strong> filas</td>
+              <td>Rangos en milisegundos (<code class="inline">segment_start_ms</code>.. <code class="inline">end_ms</code>), reproducciones y clics al CTA.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Mapa Visual: C&oacute;mo Se Conectan las 8 Bases SQLite</h3>
+        <div class="svg-box">
+          <svg viewBox="0 0 820 265" width="100%" style="max-width:800px; font-family:Verdana,sans-serif;">
+            <defs>
+              <marker id="arr-es" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#000080"/>
+              </marker>
+            </defs>
+            <!-- Request Box -->
+            <rect x="10" y="95" width="170" height="72" fill="#ffffcc" stroke="#000080" stroke-width="2"/>
+            <rect x="10" y="95" width="170" height="20" fill="#000080"/>
+            <text x="95" y="109" text-anchor="middle" fill="#ffff00" font-size="11" font-weight="bold">marketing_requests.csv</text>
+            <text x="95" y="132" text-anchor="middle" fill="#000" font-size="10">case_id, campaign_id</text>
+            <text x="95" y="146" text-anchor="middle" fill="#cc0000" font-size="10" font-weight="bold">&iexcl;MURO DE CORTE as_of!</text>
+            <text x="95" y="160" text-anchor="middle" fill="#333" font-size="9">presupuesto, meta, l&iacute;mite</text>
+
+            <!-- Briefs & Ads -->
+            <rect x="235" y="12" width="165" height="44" fill="#e6f2ff" stroke="#0055aa" stroke-width="2"/>
+            <text x="317" y="30" text-anchor="middle" fill="#000080" font-size="11" font-weight="bold">campaign_briefs/*.md</text>
+            <text x="317" y="45" text-anchor="middle" fill="#333" font-size="9">30 briefs de clientes</text>
+
+            <rect x="235" y="70" width="165" height="52" fill="#e6f2ff" stroke="#0055aa" stroke-width="2"/>
+            <text x="317" y="88" text-anchor="middle" fill="#000080" font-size="11" font-weight="bold">ads.sqlite + media/</text>
+            <text x="317" y="103" text-anchor="middle" fill="#333" font-size="9">copy/CTA propios y peer</text>
+            <text x="317" y="115" text-anchor="middle" fill="#006600" font-size="9">60 .jpg + 28 .mp4</text>
+
+            <!-- Case Scopes -->
+            <rect x="235" y="142" width="165" height="58" fill="#ffe6e6" stroke="#cc0000" stroke-width="2"/>
+            <text x="317" y="160" text-anchor="middle" fill="#990000" font-size="11" font-weight="bold">case_scopes.sqlite</text>
+            <text x="317" y="175" text-anchor="middle" fill="#000" font-size="9">scope_id, mercado, canal</text>
+            <text x="317" y="189" text-anchor="middle" fill="#cc0000" font-size="9" font-weight="bold">eligible (0/1) y tope scope</text>
+
+            <!-- Ad Limits -->
+            <rect x="445" y="205" width="165" height="50" fill="#fff0d9" stroke="#cc6600" stroke-width="2"/>
+            <text x="527" y="222" text-anchor="middle" fill="#994400" font-size="11" font-weight="bold">ad_limits.sqlite</text>
+            <text x="527" y="236" text-anchor="middle" fill="#000" font-size="9">max_spend_usd + reason</text>
+            <text x="527" y="248" text-anchor="middle" fill="#cc0000" font-size="9">&iexcl;effective_on y reported_on!</text>
+
+            <!-- Delivery Report -->
+            <rect x="445" y="110" width="165" height="58" fill="#e8ffe8" stroke="#006600" stroke-width="2"/>
+            <text x="527" y="128" text-anchor="middle" fill="#006600" font-size="11" font-weight="bold">delivery_report.sqlite</text>
+            <text x="527" y="143" text-anchor="middle" fill="#000" font-size="9">delivery_id, spend_usd</text>
+            <text x="527" y="157" text-anchor="middle" fill="#333" font-size="9">impresiones, clics, inicios</text>
+
+            <!-- 4 Delivery Children -->
+            <rect x="650" y="14" width="160" height="44" fill="#f2f5fa" stroke="#000080" stroke-width="1.5"/>
+            <text x="730" y="32" text-anchor="middle" fill="#000080" font-size="10" font-weight="bold">outcome_reports.sqlite</text>
+            <text x="730" y="47" text-anchor="middle" fill="#333" font-size="9">funnel vs outcome (&uacute;ltimo)</text>
+
+            <rect x="650" y="72" width="160" height="44" fill="#f2f5fa" stroke="#000080" stroke-width="1.5"/>
+            <text x="730" y="90" text-anchor="middle" fill="#000080" font-size="10" font-weight="bold">secondary_reports.sqlite</text>
+            <text x="730" y="105" text-anchor="middle" fill="#333" font-size="9">num / denom + pendiente</text>
+
+            <rect x="650" y="130" width="160" height="44" fill="#f2f5fa" stroke="#000080" stroke-width="1.5"/>
+            <text x="730" y="148" text-anchor="middle" fill="#000080" font-size="10" font-weight="bold">ab_tests.sqlite</text>
+            <text x="730" y="163" text-anchor="middle" fill="#333" font-size="9">brazos, cambios y fijos</text>
+
+            <rect x="650" y="188" width="160" height="44" fill="#f2f5fa" stroke="#000080" stroke-width="1.5"/>
+            <text x="730" y="206" text-anchor="middle" fill="#000080" font-size="10" font-weight="bold">video_segment_metrics</text>
+            <text x="730" y="221" text-anchor="middle" fill="#333" font-size="9">timestamps ms y CTA</text>
+
+            <!-- Arrows -->
+            <path d="M 180 112 L 232 36" fill="none" stroke="#000080" stroke-width="1.5" marker-end="url(#arr-es)"/>
+            <path d="M 180 124 L 232 95" fill="none" stroke="#000080" stroke-width="1.5" marker-end="url(#arr-es)"/>
+            <path d="M 180 142 L 232 168" fill="none" stroke="#cc0000" stroke-width="2" marker-end="url(#arr-es)"/>
+            <path d="M 400 100 L 442 128" fill="none" stroke="#006600" stroke-width="1.5" marker-end="url(#arr-es)"/>
+            <path d="M 400 165 L 442 145" fill="none" stroke="#006600" stroke-width="2" marker-end="url(#arr-es)"/>
+            <path d="M 400 182 L 442 225" fill="none" stroke="#cc6600" stroke-width="1.5" marker-end="url(#arr-es)"/>
+            <path d="M 610 122 L 647 38" fill="none" stroke="#000080" stroke-width="1.5" marker-end="url(#arr-es)"/>
+            <path d="M 610 132 L 647 94" fill="none" stroke="#000080" stroke-width="1.5" marker-end="url(#arr-es)"/>
+            <path d="M 610 144 L 647 152" fill="none" stroke="#000080" stroke-width="1.5" marker-end="url(#arr-es)"/>
+            <path d="M 610 156 L 647 208" fill="none" stroke="#000080" stroke-width="1.5" marker-end="url(#arr-es)"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- PASO 3 -->
+      <section class="panel" id="paso3">
+        <div class="section-bar">
+          <span>3. &iexcl;PELIGRO! 10 Trampas Reales que Ya Cachamos en la Base</span>
+          <span class="step-pill">PASO 03</span>
+        </div>
+
+        <div class="two-col">
+          <ol>
+            <li><strong>Fuga Temporal (&iexcl;181 filas del futuro!):</strong> En los 500 casos evaluados hay <strong>54</strong> filas de outcomes, <strong>11</strong> de secundarias y <strong>116</strong> de <code class="inline">ad_limits</code> con <code class="inline">reported_on &gt; as_of</code>. &iexcl;Filtra SIEMPRE en SQL!</li>
+            <li><strong>Revisiones de Snapshots (&iexcl;NUNCA las sumes!):</strong> Hay <strong>167</strong> pares <code class="inline">(delivery, event)</code> y <strong>76</strong> pares secundarios con m&uacute;ltiples cortes (ej. <code class="inline">delivery_1000</code> baj&oacute; de 140 a 70). Toma SOLO el <strong>&uacute;ltimo</strong> con <code class="inline">reported_on &lt;= as_of</code>.</li>
+            <li><strong>Topes <code class="inline">$0</code> Traicioneros en <code class="inline">ad_limits</code> (194 pares m&uacute;ltiples):</strong> Un anuncio puede iniciar con $125 provisionales, bajar a <strong>$0.00</strong> por operaciones el 16 dic y tener otro lote el 21 dic. Revisa <code class="inline">reported_on</code> Y <code class="inline">effective_on</code>.</li>
+            <li><strong>Contratos Ocultos dentro de <code class="inline">ad_limits.reason</code>:</strong> Ah&iacute; viven precios de pruebas ($22/brazo + $6 setup), cupos diarios, bloques indivisibles (<em>"No partial placement"</em>) y reglas de arte. Pasa <code class="inline">reason</code> intacto a Gemini.</li>
+            <li><strong>3 Objetivos Distintos:</strong> <code class="inline">cost_per_outcome</code> (418), <code class="inline">net_value</code> (52 — &iexcl;ojo con valores por unidad e incentivos escritos dentro de la pregunta!) y <code class="inline">max_confirmed_outcomes</code> (30).</li>
+            <li><strong>Operadores <code class="inline">&gt;=</code> Sorpresa:</strong> 490 casos usan <code class="inline">&lt;=</code> (m&aacute;x. devoluciones/desinstalaciones), pero <strong>10 casos usan <code class="inline">&gt;=</code></strong> (piso m&iacute;nimo de &eacute;xito, ej. <code class="inline">&gt;= 94%</code> — &iexcl;el borde exacto S&Iacute; pasa!).</li>
+            <li><strong>Pendiente = Manos Quietas:</strong> Si el reporte secundario est&aacute; <code class="inline">pending</code> (<code class="inline">NULL</code>) en <code class="inline">as_of</code>, pon <code class="inline">meets_limit: null</code> y <strong>NO</strong> lo fondees hoy.</li>
+            <li><strong>Anzuelos de Vanidad (Funnel):</strong> Clics, instalaciones y formularios viven en <code class="inline">stage='funnel'</code>. Solo <code class="inline">stage='outcome'</code> que coincide con <code class="inline">success_event</code> paga las cuentas.</li>
+            <li><strong>Tests A/B Contaminados y Competidores No Comparables:</strong> Si un test cambi&oacute; 2 cosas a la vez (sabor + n&uacute;mero de vasos), NO le des cr&eacute;dito a un solo elemento. Los n&uacute;meros <code class="inline">peer</code> solo sirven de benchmark si coinciden meta, audiencia y ventana.</li>
+            <li><strong>Trampa Contable de Tests Futuros:</strong> <code class="inline">unallocated_budget_usd</code> se calcula SOLO con el rollout actual. NO restes el costo de una prueba propuesta — comp&aacute;ralo en <code class="inline">comparisons_json</code> (<code class="inline">estimated_cost_usd</code> vs <code class="inline">available_for_test_usd</code>).</li>
+          </ol>
+
+          <div class="img-frame">
+            <img src="assets/data-traps-2000s.jpg" alt="Advertencia pixel art: reloj explotando, se&ntilde;al de alto sobre monedas y matraces con cables enredados">
+            <strong>Aviso Oficial de Agencia:</strong><br>
+            &iexcl;No fondees topes vencidos, datos del futuro ni pruebas A/B enredadas!
+          </div>
+        </div>
+      </section>
+
+      <!-- PASO 4 -->
+      <section class="panel" id="paso4">
+        <div class="section-bar">
+          <span>4. Arquitectura del Agente: 3 Pilares HuggingFace + ADN Top 4%</span>
+          <span class="step-pill">PASO 04</span>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <p style="margin-top:0;">HuggingFace dice que todo agente real necesita <strong>3 piezas</strong>. As&iacute; las conectamos para que T&Uacute; mantengas el control (cero <em>vibe coding</em>):</p>
+            <ol>
+              <li><strong>&#129504; El Cerebro (API de Google Gemini):</strong>
+                <ul>
+                  <li>Lee el brief, reglas especiales de la pregunta (como bloques todo-o-nada) y los n&uacute;meros de reportes.</li>
+                  <li>Ve los videos <code class="inline">.mp4</code> y fotos <code class="inline">.jpg</code> <em>directamente</em> — &iexcl;sin scripts fr&aacute;giles cortando cuadros!</li>
+                  <li>Responde en JSON estricto con Pydantic para que nada se rompa.</li>
+                </ul>
+              </li>
+              <li><strong>&#128295; Acciones (7 Herramientas de Solo Lectura):</strong>
+                <ul>
+                  <li><code class="inline">get_campaign_brief</code> — lee las metas del cliente y reglas de conteo.</li>
+                  <li><code class="inline">query_case_performance</code> — trae mercados permitidos hasta <code class="inline">as_of</code>, m&eacute;tricas finales y <code class="inline">ad_limits</code>.</li>
+                  <li><code class="inline">get_ab_comparisons</code> — carga tests A/B terminados (y junta brazos con varias entregas).</li>
+                  <li><code class="inline">inspect_creative_media</code> — lee las notas cacheadas de Gemini sobre fotos y videos.</li>
+                  <li><code class="inline">get_video_segments</code> — convierte ms a <code class="inline">MM:SS–MM:SS</code> + clics al bot&oacute;n por cada 100 vistas.</li>
+                  <li><code class="inline">get_peer_benchmarks</code> — trae anuncios de competidores para ver si son comparables.</li>
+                  <li><code class="inline">verify_plan_math</code> — calculadora en Python para revisar sumas, topes y fechas de pruebas.</li>
+                </ul>
+              </li>
+              <li><strong>&#128269; Autochequeo (Observabilidad):</strong>
+                <ul>
+                  <li>Topes de vueltas (<code class="inline">max_tool_calls=8</code>, <code class="inline">max_rounds=4</code>) para que no se cicle ni gaste de m&aacute;s.</li>
+                  <li><strong>Lista Cerrada de IDs:</strong> &iexcl;impide que invente <code class="inline">source_id</code>s falsos!</li>
+                  <li><strong>Revisi&oacute;n Python + 1 Reintento:</strong> si fallan cuentas o topes, Python le avisa una vez para que lo corrija.</li>
+                  <li>Guarda cada llamada y tokens usados para <code class="inline">evaluation.md</code> y <code class="inline">usage_report.md</code>.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <div class="img-frame">
+            <img src="assets/agent-pillars-2000s.jpg" alt="Diagrama pixel art de cerebro IA, llave con base de datos y lupa de observabilidad">
+            <strong>3 Pilares HuggingFace:</strong><br>
+            Cerebro (Gemini) + Acciones (SQLite/Media) + Observabilidad (Validador y Trazas)
+          </div>
+        </div>
+
+        <h3>Plano Visual: Flujo Completo de Cada Solicitud</h3>
+        <div class="svg-box">
+          <svg viewBox="0 0 820 190" width="100%" style="max-width:800px; font-family:Verdana,sans-serif;">
+            <defs>
+              <marker id="arr2-es" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#000080"/>
+              </marker>
+            </defs>
+            <!-- Caja 1 -->
+            <rect x="8" y="25" width="155" height="95" fill="#ffe6e6" stroke="#cc0000" stroke-width="2"/>
+            <rect x="8" y="25" width="155" height="20" fill="#cc0000"/>
+            <text x="85" y="39" text-anchor="middle" fill="#ffff00" font-size="10" font-weight="bold">1. MURO PYTHON</text>
+            <text x="85" y="60" text-anchor="middle" fill="#000" font-size="9">Filtra reported_on &lt;= as_of</text>
+            <text x="85" y="75" text-anchor="middle" fill="#000" font-size="9">Solo &uacute;ltimo snapshot</text>
+            <text x="85" y="90" text-anchor="middle" fill="#000" font-size="9">Arma EvidenceCatalog</text>
+            <text x="85" y="105" text-anchor="middle" fill="#990000" font-size="9" font-weight="bold">0% Fuga del Futuro</text>
+
+            <!-- Caja 2 -->
+            <rect x="195" y="25" width="175" height="95" fill="#e6f2ff" stroke="#000080" stroke-width="2"/>
+            <rect x="195" y="25" width="175" height="20" fill="#000080"/>
+            <text x="282" y="39" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">2. CEREBRO GEMINI</text>
+            <text x="282" y="60" text-anchor="middle" fill="#000" font-size="9">Llama 7 tools solo lectura</text>
+            <text x="282" y="75" text-anchor="middle" fill="#000" font-size="9">Lee cach&eacute; SHA-256 media</text>
+            <text x="282" y="90" text-anchor="middle" fill="#000" font-size="9">Analiza A/B, peers y copy</text>
+            <text x="282" y="105" text-anchor="middle" fill="#0055aa" font-size="9" font-weight="bold">JSON Pydantic Estricto</text>
+
+            <!-- Caja 3 -->
+            <rect x="405" y="25" width="175" height="95" fill="#ffffdd" stroke="#cc6600" stroke-width="2"/>
+            <rect x="405" y="25" width="175" height="20" fill="#cc6600"/>
+            <text x="492" y="39" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">3. AUDITOR DETERMINISTA</text>
+            <text x="492" y="60" text-anchor="middle" fill="#000" font-size="9">Gasto + sobrante == budget</text>
+            <text x="492" y="75" text-anchor="middle" fill="#000" font-size="9">Respeta eligible y topes</text>
+            <text x="492" y="90" text-anchor="middle" fill="#000" font-size="9">L&iacute;mite secundario (&lt;= / &gt;=)</text>
+            <text x="492" y="105" text-anchor="middle" fill="#994400" font-size="9" font-weight="bold">Solo source_ids reales</text>
+
+            <!-- Caja 4 -->
+            <rect x="615" y="25" width="195" height="95" fill="#e8ffe8" stroke="#006600" stroke-width="2"/>
+            <rect x="615" y="25" width="195" height="20" fill="#006600"/>
+            <text x="712" y="39" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">4. SALIDAS Y EVALUADOR</text>
+            <text x="712" y="60" text-anchor="middle" fill="#000" font-size="9">output.csv at&oacute;mico (500)</text>
+            <text x="712" y="75" text-anchor="middle" fill="#000" font-size="9">Checkpoint y traza por caso</text>
+            <text x="712" y="90" text-anchor="middle" fill="#000" font-size="9">evaluation/evaluation.md</text>
+            <text x="712" y="105" text-anchor="middle" fill="#006600" font-size="9" font-weight="bold">evaluation/usage_report.md</text>
+
+            <!-- Flechas -->
+            <path d="M 163 72 L 192 72" fill="none" stroke="#000080" stroke-width="2" marker-end="url(#arr2-es)"/>
+            <path d="M 370 72 L 402 72" fill="none" stroke="#000080" stroke-width="2" marker-end="url(#arr2-es)"/>
+            <path d="M 580 72 L 612 72" fill="none" stroke="#006600" stroke-width="2" marker-end="url(#arr2-es)"/>
+
+            <!-- Lazo de corrección -->
+            <path d="M 492 120 L 492 162 L 282 162 L 282 124" fill="none" stroke="#cc0000" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr2-es)"/>
+            <rect x="295" y="149" width="185" height="22" fill="#ffe6e6" stroke="#cc0000"/>
+            <text x="387" y="164" text-anchor="middle" fill="#cc0000" font-size="9" font-weight="bold">&iquest;Fall&oacute;? &iexcl;1 Turno de Correcci&oacute;n!</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- PASO 5 -->
+      <section class="panel" id="paso5">
+        <div class="section-bar">
+          <span>5. Plan de Construcci&oacute;n + Snippets Listos de Python y Gemini</span>
+          <span class="step-pill">PASO 05</span>
+        </div>
+
+        <h3>Fase A — Entorno y Prueba Viva de la API (&iexcl;Haz Esto Primero!)</h3>
+        <div class="code-box">
+          <div class="code-head">
+            <span>code/probe_models.py — Ver Qu&eacute; Modelos Gemini Est&aacute;n Activos</span>
+            <button class="retro-btn" onclick="copyCode(this)">Copiar C&oacute;digo</button>
+          </div>
+<pre><code>import os
+from dotenv import load_dotenv
+from google import genai
+
+load_dotenv("code/.env")
+client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+for m in client.models.list():
+    if "generateContent" in (m.supported_actions or []):
+        print(m.name)</code></pre>
+        </div>
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="p0-1"><span>Inicializa <code class="inline">code/pyproject.toml</code> con <code class="inline">uv</code> (Python 3.12, <code class="inline">google-genai</code>, <code class="inline">pydantic&gt;=2</code>, <code class="inline">python-dotenv</code>, <code class="inline">pytest</code>, <code class="inline">ruff</code>).</span></li>
+          <li><input type="checkbox" data-key="p0-2"><span>Guarda <code class="inline">GEMINI_API_KEY</code> y tus modelos (<code class="inline">GEMINI_REASONING_MODEL</code>, <code class="inline">GEMINI_MEDIA_MODEL</code>) en <code class="inline">code/.env</code> — &iexcl;NUNCA subas ni comprimas <code class="inline">.env</code>!</span></li>
+          <li><input type="checkbox" data-key="p0-3"><span>Corre un script corto con <code class="inline">client.models.list()</code> para elegir los IDs activos de Gemini Flash y Pro (&iexcl;evita nombres deprecados!).</span></li>
+        </ul>
+
+        <h3>Fase B — Construye el Escudo Temporal <code class="inline">as_of</code> (Cero Fugas del Futuro)</h3>
+        <div class="code-box">
+          <div class="code-head">
+            <span>code/src/campaign_agent/data/repository.py — Consulta SQL del &Uacute;ltimo Snapshot</span>
+            <button class="retro-btn" onclick="copyCode(this)">Copiar C&oacute;digo</button>
+          </div>
+<pre><code>def get_latest_outcomes(conn, delivery_ids: list[str], as_of: str) -&gt; list[dict]:
+    """&iexcl;Nunca sumes snapshots y nunca mires despu&eacute;s de as_of!"""
+    placeholders = ",".join("?" for _ in delivery_ids)
+    sql = f"""
+        WITH ranked AS (
+            SELECT report_id, delivery_id, event, stage, count,
+                   reported_on, settles_on, measurement_definition,
+                   ROW_NUMBER() OVER (
+                       PARTITION BY delivery_id, event
+                       ORDER BY reported_on DESC, report_id DESC
+                   ) AS rn
+            FROM outcome_reports
+            WHERE delivery_id IN ({placeholders})
+              AND reported_on &lt;= ?
+        )
+        SELECT * FROM ranked WHERE rn = 1;
+    """
+    rows = conn.execute(sql, [*delivery_ids, as_of]).fetchall()
+    return [dict(r) for r in rows]</code></pre>
+        </div>
+
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="p1-1"><span>Aplica el mismo filtro <code class="inline">ROW_NUMBER()</code> + <code class="inline">reported_on &lt;= as_of</code> en <code class="inline">secondary_reports</code> y <code class="inline">ad_limits</code> (validando tambi&eacute;n <code class="inline">effective_on &lt;= as_of</code> para topes activos).</span></li>
+          <li><input type="checkbox" data-key="p1-2"><span>Escribe pruebas en <code class="inline">pytest</code> demostrando que las 181 filas futuras quedan bloqueadas y que <code class="inline">scope_1017 / ad_50</code> ve el freno de <code class="inline">$0</code> del 16 dic.</span></li>
+        </ul>
+
+        <h3>Fase C — Precalienta los 88 Archivos Media Una Sola Vez con Gemini + Cach&eacute; SHA-256</h3>
+        <p style="margin:4px 0;">Son solo <strong>60 JPG + 28 MP4 (23.4 MB en total)</strong> compartidos entre los 500 casos. Anal&iacute;zalos una sola vez y gu&aacute;rdalos en cach&eacute; SHA-256 para no pagar 500 veces por el mismo video de Starbucks.</p>
+
+        <div class="code-box">
+          <div class="code-head">
+            <span>code/src/campaign_agent/media/gemini_inspector.py — Cach&eacute; Nativo de Video e Imagen</span>
+            <button class="retro-btn" onclick="copyCode(this)">Copiar C&oacute;digo</button>
+          </div>
+<pre><code>import hashlib, os, time
+from pathlib import Path
+from google import genai
+from google.genai import types
+from pydantic import BaseModel
+
+class SceneMoment(BaseModel):
+    start_ts: str          # ej. "00:03"
+    end_ts: str            # ej. "00:04"
+    visual_detail: str     # ej. "Pantalla de tel&eacute;fono mostrando Order ahead in the app"
+    on_screen_text: str
+
+class MediaObservation(BaseModel):
+    media_type: str        # "image" o "video"
+    summary: str
+    visible_objects_and_counts: list[str]  # &iexcl;detecta 1 vaso vs 2 vasos!
+    on_screen_copy_and_cta: list[str]      # &iexcl;detecta ofertas mezcladas en peers!
+    scenes: list[SceneMoment]              # vac&iacute;o en im&aacute;genes fijas
+
+def inspect_media_cached(client: genai.Client, path: Path, cache_dir: Path) -&gt; dict:
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+    model = os.environ["GEMINI_MEDIA_MODEL"]
+    cache_file = cache_dir / f"{sha}_{model.replace('/', '_')}_v1.json"
+    if cache_file.exists():
+        return MediaObservation.model_validate_json(cache_file.read_text()).model_dump()
+
+    if path.suffix.lower() == ".mp4":
+        uploaded = client.files.upload(file=str(path))
+        while uploaded.state.name == "PROCESSING":
+            time.sleep(2)
+            uploaded = client.files.get(name=uploaded.name)
+        media_part = uploaded
+    else:
+        media_part = types.Part.from_bytes(data=path.read_bytes(), mime_type="image/jpeg")
+
+    resp = client.models.generate_content(
+        model=model,
+        contents=[media_part, "Inspecciona este creativo con hechos: texto exacto, conteo de objetos, CTA y timestamps (MM:SS)."],
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_schema=MediaObservation,
+            temperature=0.1,
+        ),
+    )
+    # &iexcl;Registra siempre resp.usage_metadata para evaluation/usage_report.md!
+    cache_file.write_text(resp.text, encoding="utf-8")
+    if path.suffix.lower() == ".mp4":
+        client.files.delete(name=uploaded.name)
+    return MediaObservation.model_validate_json(resp.text).model_dump()</code></pre>
+        </div>
+
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="p2-1"><span>Precalienta los 88 archivos y revisa a mano 3 videos (ej. Starbucks <code class="inline">ad_13</code>) y 3 im&aacute;genes (CHAGEE <code class="inline">ad_102</code>, peer Meesho) para verificar timestamps y objetos.</span></li>
+        </ul>
+
+        <h3>Fase D — Bucle de Herramientas, Revisi&oacute;n Python y Escritor CSV</h3>
+        <div class="code-box">
+          <div class="code-head">
+            <span>code/src/campaign_agent/agent/loop.py — Bucle Simple de Herramientas con Gemini</span>
+            <button class="retro-btn" onclick="copyCode(this)">Copiar C&oacute;digo</button>
+          </div>
+<pre><code>from google.genai import types
+
+# Pasa funciones Python como tools: &iexcl;Gemini las llama cuando ocupa datos!
+resp = client.models.generate_content(
+    model=os.environ["GEMINI_REASONING_MODEL"],
+    contents=f"Resuelve {case_id} al corte {as_of}. Pregunta: {question}",
+    config=types.GenerateContentConfig(
+        tools=[get_campaign_brief, query_case_performance, inspect_creative_media],
+        temperature=0.1,
+    ),
+)
+# Luego corre validate_plan(plan, ...). Si hay errores, manda 1 turno de arreglo.</code></pre>
+        </div>
+
+        <div class="code-box">
+          <div class="code-head">
+            <span>code/src/campaign_agent/agent/validator.py — Guardrails No Negociables</span>
+            <button class="retro-btn" onclick="copyCode(this)">Copiar C&oacute;digo</button>
+          </div>
+<pre><code>def validate_plan(plan, req, scopes, active_limits, metrics_by_key, valid_source_ids) -&gt; list[str]:
+    errors = []
+    spent = sum(a.allocation_usd for a in plan.allocations)
+    if abs((spent + plan.unallocated_budget_usd) - req.budget_usd) &gt; 0.01:
+        errors.append(f"BUDGET_MISMATCH: gastado({spent}) + libre({plan.unallocated_budget_usd}) != {req.budget_usd}")
+
+    scope_totals = {}
+    for alloc in plan.allocations:
+        sid, aid = alloc.scope.scope_id, alloc.ad_variant_id
+        sc = scopes.get(sid)
+        if not sc or sc["eligible"] != 1:
+            errors.append(f"INELIGIBLE_SCOPE: {sid}")
+        scope_totals[sid] = scope_totals.get(sid, 0.0) + alloc.allocation_usd
+        if sc and sc["max_spend_usd"] is not None and scope_totals[sid] &gt; sc["max_spend_usd"] + 0.01:
+            errors.append(f"SCOPE_CAP_EXCEEDED: {sid}")
+        lim = active_limits.get((sid, aid))
+        if lim and lim["max_spend_usd"] is not None and alloc.allocation_usd &gt; lim["max_spend_usd"] + 0.01:
+            errors.append(f"AD_LIMIT_EXCEEDED: ({sid}, {aid}) &gt; {lim['max_spend_usd']}")
+        m = metrics_by_key.get((sid, aid))
+        if not m or m["secondary_status"] != "confirmed" or m["meets_limit"] is not True:
+            errors.append(f"UNVERIFIED_OR_FAILED_GUARDRAIL: ({sid}, {aid})")
+
+    for ref in plan.evidence_refs:
+        if ref.source_id not in valid_source_ids:
+            errors.append(f"HALLUCINATED_SOURCE_ID: {ref.source_id}")
+    return errors</code></pre>
+        </div>
+
+        <div class="code-box">
+          <div class="code-head">
+            <span>code/src/campaign_agent/runtime/output_writer.py — Escritor Seguro de CSV y JSON Compacto</span>
+            <button class="retro-btn" onclick="copyCode(this)">Copiar C&oacute;digo</button>
+          </div>
+<pre><code>import csv, json
+
+def write_output_csv(rows: list[dict], out_path: str = "output.csv") -&gt; None:
+    cols = [
+        "case_id", "allocations_json", "unallocated_budget_usd",
+        "decision_metrics_json", "creative_recommendations_json",
+        "comparisons_json", "evidence_refs_json", "rationale",
+    ]
+    with open(out_path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+        writer.writeheader()
+        for r in rows:
+            for jcol in cols:
+                if jcol.endswith("_json") and not isinstance(r[jcol], str):
+                    r[jcol] = json.dumps(r[jcol], separators=(",", ":"))
+            writer.writerow(r)</code></pre>
+        </div>
+
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="p3-1"><span>Construye las 7 tools + <code class="inline">EvidenceCatalog</code> + bucle Gemini con m&aacute;ximo 1 turno de autocorrecci&oacute;n cuando <code class="inline">validate_plan()</code> encuentre fallas.</span></li>
+          <li><input type="checkbox" data-key="p3-2"><span>Agrega checkpoints JSON at&oacute;micos por caso (<code class="inline">cases/case_XX.json</code>): si muere tu Wi-Fi en el caso 349, al reiniciar te saltas del 1 al 348 sin pagar doble.</span></li>
+          <li><input type="checkbox" data-key="p3-3"><span>Itera sobre los <strong>37 casos de muestra</strong> (<code class="inline">sample_marketing_requests.csv</code>) — mide v1 &rarr; v2 &rarr; v3 sin hardcodear NUNCA un ID de muestra.</span></li>
+        </ul>
+      </section>
+
+      <!-- PASO 6 -->
+      <section class="panel" id="paso6">
+        <div class="section-bar">
+          <span>6. 4 Ejemplos Reales Explicados en Espa&ntilde;ol Simple</span>
+          <span class="step-pill">PASO 06</span>
+        </div>
+
+        <p style="margin-top:0;">Imagina que tu agente es un amigo cuidadoso ayudando a un negocio a decidir en qu&eacute; anuncios gastar su dinero. Aqu&iacute; tienes 4 historias reales de los datos:</p>
+
+        <div class="two-col-even">
+          <fieldset class="callout info">
+            <legend>Ejemplo 1 · Starbucks (Lo Barato No Siempre Es Seguro)</legend>
+            <ul>
+              <li><strong>La meta:</strong> Gastar $180 entre Boston y Seattle, pero sin pasar de <strong>10% de desinstalaciones</strong>.</li>
+              <li><strong>Boston:</strong> El video sale m&aacute;s barato ($6/pedido), <em>pero</em> 12% borr&oacute; la app (&iexcl;rompe la regla del 10%!). El anuncio de texto s&iacute; es seguro (4%), as&iacute; que le ponemos <strong>$55</strong> (su m&aacute;ximo permitido).</li>
+              <li><strong>Seattle:</strong> El reporte del anuncio de texto llega 3 d&iacute;as despu&eacute;s de nuestra fecha l&iacute;mite &rarr; &iexcl;lo ignoramos hoy! El video s&iacute; est&aacute; comprobado y seguro, as&iacute; que le ponemos <strong>$110</strong> (su tope).</li>
+              <li><strong>Dinero sobrante:</strong> <code class="inline">$180 - $55 - $110 = $15</code> se queda sin gastar.</li>
+              <li><strong>Idea extra:</strong> La gente dio m&aacute;s clics en los segundos <strong>00:03–00:04</strong> (cuando sale el tel&eacute;fono con "Order ahead"), as&iacute; que sugerimos probar un video que abra con esa toma.</li>
+            </ul>
+          </fieldset>
+
+          <fieldset class="callout danger">
+            <legend>Ejemplo 2 · IKEA (&iexcl;No Conf&iacute;es en un N&uacute;mero Bonito!)</legend>
+            <ul>
+              <li><strong>La trampa:</strong> Alguien del equipo anot&oacute; "&iexcl;Chicago tuvo 30 solicitudes de kit!" y quiere gastar ah&iacute;.</li>
+              <li><strong>Lo que revisamos:</strong> En la base de datos, esa audiencia aparece marcada como <strong>no permitida para comprar</strong> (<code class="inline">eligible = 0</code>).</li>
+              <li><strong>La decisi&oacute;n correcta:</strong> Ignora esas 30 solicitudes y elige los mejores anuncios que <em>s&iacute; est&aacute;n permitidos</em>: <strong>$77</strong> en Chicago + <strong>$77</strong> en Nueva York, y deja <strong>$17</strong> sin gastar.</li>
+              <li><strong>Lecci&oacute;n:</strong> Nunca elijas por el puro nombre de la ciudad — revisa siempre si ese grupo est&aacute; permitido.</li>
+            </ul>
+          </fieldset>
+
+          <fieldset class="callout">
+            <legend>Ejemplo 3 · CHAGEE (No Cambies 2 Cosas a la Vez)</legend>
+            <ul>
+              <li><strong>La afirmaci&oacute;n:</strong> Un dise&ntilde;ador asegura que la foto de 1 vaso vendi&oacute; 50% m&aacute;s que la de 2 vasos.</li>
+              <li><strong>Lo que revisamos:</strong> Los dos anuncios no solo cambiaron la cantidad de vasos — &iexcl;tambi&eacute;n cambiaron el <strong>sabor de la bebida</strong> (oolong vs. matcha)!</li>
+              <li><strong>La decisi&oacute;n correcta:</strong> Gasta los <strong>$40</strong> en el anuncio ganador de oolong, explica con calma que no podemos culpar solo al n&uacute;mero de vasos, y prop&oacute;n una prueba justa: <em>mismo sabor oolong, 1 vaso vs. 2 vasos</em>.</li>
+            </ul>
+          </fieldset>
+
+          <fieldset class="callout success">
+            <legend>Ejemplo 4 · GitHub Copilot (Dinero Sobrante vs. Pruebas Futuras)</legend>
+            <ul>
+              <li><strong>El escenario:</strong> Tienes <strong>$150</strong> en total. Una prueba A/B futura cuesta m&iacute;nimo <strong>$50</strong> ($25 por versi&oacute;n).</li>
+              <li><strong>Caso 636:</strong> El anuncio de hoy solo acepta <strong>$90</strong>, dejando <strong>$60</strong> libres. &iquest;Alcanza para la prueba de $50? <strong>&iexcl;S&iacute;!</strong> ($60 &ge; $50).</li>
+              <li><strong>Caso 637:</strong> El anuncio de hoy toma <strong>$120</strong>, dejando solo <strong>$30</strong> libres. &iquest;Alcanza para la prueba de $50? <strong>&iexcl;No!</strong> (faltan $20).</li>
+              <li><strong>Regla clave:</strong> Nunca restes una prueba <em>futura</em> de <code class="inline">unallocated_budget_usd</code> — esa columna solo cuenta lo que sobra despu&eacute;s de los anuncios de <em>hoy</em> ($60 y $30).</li>
+            </ul>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- PASO 7 -->
+      <section class="panel" id="paso7">
+        <div class="section-bar">
+          <span>7. Evaluador Integral + Reporte de Tokens y Costos</span>
+          <span class="step-pill">PASO 07</span>
+        </div>
+
+        <p style="margin-top:0;">HackerRank exige AMBOS reportes dentro de <code class="inline">code.zip</code>: <code class="inline">evaluation/evaluation.md</code> y <code class="inline">evaluation/usage_report.md</code>. No los improvises a las 2 AM — dis&eacute;&ntilde;alos bien desde ya.</p>
+
+        <ol>
+          <li><strong><code class="inline">code/evaluation/evaluation.md</code> — Un Veredicto por Cada <code class="inline">case_id</code> (Los 500):</strong>
+            <ul>
+              <li><strong>Chequeo 1 · Evidencia:</strong> &iquest;Recuper&oacute; el brief, scopes elegibles, <code class="inline">ad_limits</code> activos y respet&oacute; <code class="inline">reported_on &lt;= as_of</code>? &iquest;Inspeccion&oacute; imagen/video cuando hac&iacute;a falta?</li>
+              <li><strong>Chequeo 2 · Razonamiento:</strong> &iquest;Coinciden los n&uacute;meros con el rec&aacute;lculo determinista? &iquest;Detect&oacute; tests contaminados? &iquest;Calcul&oacute; bien costos y fechas de pruebas?</li>
+              <li><strong>Chequeo 3 · Decisi&oacute;n:</strong> &iquest;Optimiz&oacute; la m&eacute;trica correcta (<code class="inline">cost_per_outcome</code> / <code class="inline">net_value</code> / <code class="inline">max_confirmed_outcomes</code>), respet&oacute; topes y l&iacute;mite secundario (<code class="inline">&lt;=</code> o <code class="inline">&gt;=</code>), y dej&oacute; sin asignar lo no respaldado?</li>
+              <li><strong>Tip Pro:</strong> Combina <em>aserciones deterministas en Python</em> (matem&aacute;tica/corte 100% objetiva) + un <em>LLM-as-a-Judge</em> (eval&uacute;a coherencia de textos/creativos/tests) para un veredicto s&oacute;lido por caso.</li>
+            </ul>
+          </li>
+          <li><strong><code class="inline">code/evaluation/usage_report.md</code> — Telemetr&iacute;a Real de la Corrida de 500 Casos:</strong>
+            <ul>
+              <li>Captura <code class="inline">response.usage_metadata</code> en CADA llamada a Gemini (precalentado de media + turnos del agente + correcciones).</li>
+              <li>Reporta: proveedor (<code class="inline">Google Gemini API</code>), modelos exactos, n&uacute;mero de llamadas, tokens de entrada, salida y cach&eacute;, <strong>desglose por modelo + totales globales</strong>.</li>
+              <li>Incluye promedios sobre los 500 casos: <code class="inline">avg_tokens = total_tokens / 500</code>, <code class="inline">est_total_cost_usd</code> y <code class="inline">est_cost_per_request = est_total_cost_usd / 500</code>.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="p5-1"><span>Ejecuta <code class="inline">python3 code/main.py</code> sobre los 500 casos &rarr; verifica <code class="inline">output.csv</code> en ra&iacute;z + trazas + <code class="inline">code/evaluation/usage_report.md</code>.</span></li>
+          <li><input type="checkbox" data-key="p5-2"><span>Ejecuta <code class="inline">python3 code/evaluation/main.py</code> &rarr; confirma que los 500 <code class="inline">case_id</code> tienen veredicto y motivo en <code class="inline">code/evaluation/evaluation.md</code>.</span></li>
+        </ul>
+      </section>
+
+      <!-- PASO 8 -->
+      <section class="panel" id="paso8">
+        <div class="section-bar">
+          <span>8. Entrega a Prueba de Descalificaci&oacute;n + Entrevista IA (30 min)</span>
+          <span class="step-pill">PASO 08</span>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3>Los 4 Pasos de la Entrega (Cero Errores Tontos)</h3>
+            <ol>
+              <li><strong><code class="inline">code.zip</code> (Contenido de <code class="inline">code/</code>):</strong>
+                <ul>
+                  <li><strong>INCLUIR:</strong> agente ejecutable, tools, evaluador, prompts, <code class="inline">pyproject.toml</code>/<code class="inline">uv.lock</code>, <code class="inline">.env.example</code>, <code class="inline">README.md</code> (instalaci&oacute;n + 1 comando para reproducir), trazas de corrida evaluada, <code class="inline">evaluation/evaluation.md</code> y <code class="inline">evaluation/usage_report.md</code>.</li>
+                  <li><strong>EXCLUIR:</strong> <code class="inline">.env</code> / API keys, <code class="inline">.venv/</code>, <code class="inline">__pycache__/</code>, <code class="inline">node_modules/</code>, <code class="inline">dataset/</code>, <code class="inline">docs/</code> y ZIPs anidados.</li>
+                </ul>
+              </li>
+              <li><strong><code class="inline">output.csv</code> (En la Ra&iacute;z del Repo):</strong>
+                <ul>
+                  <li>Generado 100% por tu API — <strong>&iexcl;JAM&Aacute;S lo edites ni parches filas a mano!</strong></li>
+                  <li>Valida: encabezado exacto de 8 columnas, UTF-8, saltos LF, <strong>500 filas de datos</strong>, arreglos JSON compactos en una l&iacute;nea, <code class="inline">null</code> para pendientes, <code class="inline">0</code> para ceros medidos.</li>
+                </ul>
+              </li>
+              <li><strong><code class="inline">chat_transcript.zip</code> (&iexcl;SOLO 2 archivos en la ra&iacute;z!):</strong>
+                <ul>
+                  <li><code class="inline">log.txt</code> (bit&aacute;cora append-only junto a <code class="inline">AGENTS.md</code> con <code class="inline">SESSION START</code> + entradas fechadas).</li>
+                  <li><code class="inline">agent-trace.zip</code> (sesiones crudas de tus agentes desde <code class="inline">~/.gemini/antigravity/brain/&lt;id&gt;/.system_generated/logs/transcript.jsonl</code> bajo <code class="inline">agent-trace/antigravity/</code>, &iexcl;limpias de secretos!).</li>
+                </ul>
+              </li>
+              <li><strong>Subir y Romperla en la Entrevista de Voz IA (30 min):</strong>
+                <ul>
+                  <li>Sube manualmente en la p&aacute;gina oficial de diciembre en HackerRank <em>o</em> usando Orchestrate MCP.</li>
+                  <li>Repasa el acorde&oacute;n de abajo para defender tus decisiones con seguridad.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <div class="img-frame">
+            <img src="assets/submission-quest-2000s.jpg" alt="Disquete pixel art, carpeta zip dorada, hoja de c&aacute;lculo con estrella y micr&oacute;fono retro">
+            <strong>Bot&iacute;n Final de la Misi&oacute;n:</strong><br>
+            1) code.zip &nbsp; 2) output.csv<br>
+            3) chat_transcript.zip &nbsp; 4) Entrevista IA
+          </div>
+        </div>
+
+        <div class="code-box">
+          <div class="code-head">
+            <span>Comandos de Empaquetado y Verificaci&oacute;n (Ejecutar desde la Ra&iacute;z del Repo)</span>
+            <button class="retro-btn" onclick="copyCode(this)">Copiar C&oacute;digo</button>
+          </div>
+<pre><code># 1. Empaquetar code.zip limpio (&iexcl;sin .env, .venv, dataset/, docs/ ni cach&eacute;s!)
+(cd code &amp;&amp; zip -r ../code.zip . \
+  -x '.env' '*.env' '.venv/*' '*/.venv/*' '__pycache__/*' '*/__pycache__/*' '.pytest_cache/*' '*/.pytest_cache/*')
+
+# 2. Crear agent-trace.zip y chat_transcript.zip (ra&iacute;z con log.txt + agent-trace.zip)
+python3 -m zipfile -c agent-trace.zip agent-trace/
+python3 -m zipfile -t agent-trace.zip
+python3 -m zipfile -c chat_transcript.zip log.txt agent-trace.zip
+python3 -m zipfile -l chat_transcript.zip
+
+# 3. Validar que output.csv tiene encabezado exacto, 500 filas y JSON compacto v&aacute;lido
+python3 -c "
+import csv, json
+with open('output.csv', encoding='utf-8') as f:
+    rows = list(csv.DictReader(f))
+assert len(rows) == 500, f'Se esperaban 500 filas, salieron {len(rows)}'
+for r in rows:
+    for col in ['allocations_json','decision_metrics_json','creative_recommendations_json','comparisons_json','evidence_refs_json']:
+        val = json.loads(r[col])
+        assert isinstance(val, list), f'{r[\"case_id\"]} {col} no es lista!'
+print('LAS 500 FILAS PASARON LA VALIDACION DE CSV Y JSON!')
+"</code></pre>
+        </div>
+
+        <fieldset class="callout success">
+          <legend>&#127908; Acorde&oacute;n para la Entrevista de Voz IA (30 Minutos)</legend>
+          <ol>
+            <li><strong>"&iquest;Por qu&eacute; no usar solo Python/SQL o un solo prompt gigante?"</strong> — El c&oacute;digo puramente determinista falla en criterio creativo/video/A/B (y pierde puntaje); un prompt gigante filtra datos futuros y alucina presupuestos o IDs. Separar guardrails deterministas + razonamiento Gemini combina lo mejor de ambos mundos.</li>
+            <li><strong>"&iquest;C&oacute;mo evitaste fugas de datos y malas asignaciones?"</strong> — SQL <code class="inline">reported_on &lt;= as_of</code> bloque&oacute; 181 filas futuras; <code class="inline">ROW_NUMBER()</code> evit&oacute; sumar 167 revisiones de snapshots; las fechas activas de <code class="inline">ad_limits</code> cacharon bloqueos de $0; y el validador post-decisi&oacute;n + <code class="inline">EvidenceCatalog</code> cerrado impidieron exceder topes o inventar citas.</li>
+            <li><strong>"&iquest;Por qu&eacute; API Directa de Google Gemini + cach&eacute; SHA-256?"</strong> — Soporta <code class="inline">.mp4</code> y <code class="inline">.jpg</code> nativamente con precisi&oacute;n de timestamps (<code class="inline">00:03–00:04</code>) sin hacks fr&aacute;giles; cachear los 88 archivos una sola vez redujo dr&aacute;sticamente tokens, costo y variabilidad.</li>
+            <li><strong>"&iquest;Qu&eacute; limitaciones y trade-offs reconoces honestamente?"</strong> — (1) Los 37 ejemplos validan la arquitectura pero no cubren cada caso raro de los 500 finales; (2) Las reglas deterministas prueban <em>cumplimiento matem&aacute;tico y de restricciones</em>, mientras el LLM-as-a-Judge eval&uacute;a razonamiento subjetivo; (3) Mitigamos el no-determinismo con temperatura baja, Pydantic estricto, cach&eacute; de media y checkpoints por caso.</li>
+          </ol>
+        </fieldset>
+
+        <ul class="checklist">
+          <li><input type="checkbox" data-key="p6-1"><span>Descomprim&iacute; <code class="inline">code.zip</code> en una carpeta temporal limpia y verifiqu&eacute; cero secretos, <code class="inline">README.md</code>, <code class="inline">evaluation/evaluation.md</code> y <code class="inline">evaluation/usage_report.md</code>.</span></li>
+          <li><input type="checkbox" data-key="p6-2"><span>Verifiqu&eacute; que <code class="inline">chat_transcript.zip</code> tiene SOLO <code class="inline">log.txt</code> y <code class="inline">agent-trace.zip</code> en su ra&iacute;z.</span></li>
+          <li><input type="checkbox" data-key="p6-3"><span>Sub&iacute; los 3 archivos y complet&eacute; la entrevista de voz IA de 30 minutos. &#127942;</span></li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Pie de Ventana -->
+  <div class="win-footer">
+    <div><strong>Estado:</strong> Listo para construir | Mejor visto en Netscape 6.0 / Chrome moderno a 1024&times;768</div>
+    <div><a href="guide_en.html">&larr; Switch to English (guide_en.html)</a></div>
+  </div>
+</div>
+
+<script>
+  // Checklist persistente en localStorage (sincronizado entre EN y ES)
+  const STORAGE_KEY = "hr_dec2026_guide_checks_v1";
+  const boxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+
+  function loadChecks() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) {}
+    boxes.forEach(cb => {
+      const k = cb.dataset.key;
+      cb.checked = Boolean(saved[k]);
+      cb.closest("li").classList.toggle("checked", cb.checked);
+    });
+    updateProgress();
+  }
+
+  function saveChecks() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) {}
+    boxes.forEach(cb => {
+      saved[cb.dataset.key] = cb.checked;
+      cb.closest("li").classList.toggle("checked", cb.checked);
+    });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = boxes.length;
+    const done = Array.from(boxes).filter(b => b.checked).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressLabel").textContent = done + " / " + total + " tareas listas (" + pct + "%)";
+  }
+
+  function resetChecks() {
+    boxes.forEach(cb => { cb.checked = false; });
+    saveChecks();
+  }
+
+  function copyCode(btn) {
+    const code = btn.closest(".code-box").querySelector("pre").innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = "¡Copiado!";
+      setTimeout(() => { btn.textContent = orig; }, 1200);
+    });
+  }
+
+  boxes.forEach(cb => cb.addEventListener("change", saveChecks));
+  loadChecks();
+</script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+{
+  "media_type": "Video",
+  "summary": "Two sisters showcase a road trip featuring JBL Soundgear Clips, running a 5K, and attending a music festival.",
+  "visible_objects_and_counts": [
+    "2 women",
+    "1 JBL Soundgear Clip",
+    "1 tablet",
+    "1 car",
+    "1 luggage",
+    "1 DJ setup"
+  ],
+  "on_screen_copy_and_cta": [
+    "Being a long distance sister is not for the weak",
+    "JBL Soundgear Clips",
+    "TAP TO START"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:01",
+      "visual_detail": "A woman jumps in joy at an airport.",
+      "on_screen_text": "Being a long distance sister is not for the weak"
+    },
+    {
+      "start_ts": "00:01",
+      "end_ts": "00:02",
+      "visual_detail": "The two sisters hug each other tightly.",
+      "on_screen_text": "not for the weak"
+    },
+    {
+      "start_ts": "00:02",
+      "end_ts": "00:03",
+      "visual_detail": "Driving in a car at night with a dashcam visible.",
+      "on_screen_text": "actually be illegal"
+    },
+    {
+      "start_ts": "00:03",
+      "end_ts": "00:04",
+      "visual_detail": "Carrying a travel bag towards a car.",
+      "on_screen_text": "actually be illegal"
+    },
+    {
+      "start_ts": "00:04",
+      "end_ts": "00:05",
+      "visual_detail": "Looking out the window of a plane at sunset.",
+      "on_screen_text": "ask her to do"
+    },
+    {
+      "start_ts": "00:05",
+      "end_ts": "00:06",
+      "visual_detail": "Sitting in the back of a car and talking.",
+      "on_screen_text": "things with me"
+    },
+    {
+      "start_ts": "00:06",
+      "end_ts": "00:07",
+      "visual_detail": "Sitting at a restaurant table holding a purse.",
+      "on_screen_text": "know I'm bringing"
+    },
+    {
+      "start_ts": "00:07",
+      "end_ts": "00:09",
+      "visual_detail": "Styling hair in front of a floral background.",
+      "on_screen_text": "Soundgear Clips because road trip with the sis"
+    },
+    {
+      "start_ts": "00:09",
+      "end_ts": "00:10",
+      "visual_detail": "Two women smiling outdoors near a tent.",
+      "on_screen_text": "time let's go to Salt Lake City"
+    },
+    {
+      "start_ts": "00:10",
+      "end_ts": "00:11",
+      "visual_detail": "Putting on wireless open ear style earbuds.",
+      "on_screen_text": "let's go to Salt Lake City"
+    },
+    {
+      "start_ts": "00:11",
+      "end_ts": "00:12",
+      "visual_detail": "Running on a street in athletic gear.",
+      "on_screen_text": "and do a 5K"
+    },
+    {
+      "start_ts": "00:12",
+      "end_ts": "00:13",
+      "visual_detail": "Dancing and enjoying at a music festival at night.",
+      "on_screen_text": "music festival after"
+    },
+    {
+      "start_ts": "00:13",
+      "end_ts": "00:14",
+      "visual_detail": "Dancing wearing a Brazil themed crop top.",
+      "on_screen_text": "And she was like"
+    },
+    {
+      "start_ts": "00:14",
+      "end_ts": "00:15",
+      "visual_detail": "Showing off hairstyle and outfit in a hotel room.",
+      "on_screen_text": "She also cooked with this hairstyle"
+    },
+    {
+      "start_ts": "00:15",
+      "end_ts": "00:16",
+      "visual_detail": "Styling hair with gel and brush.",
+      "on_screen_text": "stuff like this more?"
+    },
+    {
+      "start_ts": "00:16",
+      "end_ts": "00:18",
+      "visual_detail": "Applying lip gloss and adjusting earbuds.",
+      "on_screen_text": "I feel like I'm so basic with my hair"
+    },
+    {
+      "start_ts": "00:18",
+      "end_ts": "00:19",
+      "visual_detail": "Taking a selfie video together at night.",
+      "on_screen_text": "But JBL actually"
+    },
+    {
+      "start_ts": "00:19",
+      "end_ts": "00:20",
+      "visual_detail": "A tablet screen displaying 'TAP TO START' for JBL open earbuds.",
+      "on_screen_text": "had an activation which was so"
+    },
+    {
+      "start_ts": "00:20",
+      "end_ts": "00:22",
+      "visual_detail": "Showing a photo taken at the festival with fireworks.",
+      "on_screen_text": "which was so"
+    },
+    {
+      "start_ts": "00:22",
+      "end_ts": "00:23",
+      "visual_detail": "Browsing a container filled with jewelry and charms.",
+      "on_screen_text": "We literally just played and quite literally"
+    },
+    {
+      "start_ts": "00:23",
+      "end_ts": "00:24",
+      "visual_detail": "Dancing the night away at a loud concert.",
+      "on_screen_text": "danced the night away"
+    },
+    {
+      "start_ts": "00:24",
+      "end_ts": "00:25",
+      "visual_detail": "Walking and smiling in casual clothes at night.",
+      "on_screen_text": "And then the next day"
+    },
+    {
+      "start_ts": "00:25",
+      "end_ts": "00:26",
+      "visual_detail": "Holding up JBL earbuds and cheering in a room.",
+      "on_screen_text": "And then the next day"
+    },
+    {
+      "start_ts": "00:26",
+      "end_ts": "00:27",
+      "visual_detail": "Getting out of a car and laughing.",
+      "on_screen_text": "I was terrified"
+    },
+    {
+      "start_ts": "00:27",
+      "end_ts": "00:28",
+      "visual_detail": "A DJ mixing music on a soundboard.",
+      "on_screen_text": "because my sister is"
+    },
+    {
+      "start_ts": "00:28",
+      "end_ts": "00:29",
+      "visual_detail": "Outdoor festival area with people gathering under a pergola.",
+      "on_screen_text": "really good"
+    },
+    {
+      "start_ts": "00:29",
+      "end_ts": "00:30",
+      "visual_detail": "Running down a sunny suburban street.",
+      "on_screen_text": "at running and I'm definitely a beginner"
+    },
+    {
+      "start_ts": "00:30",
+      "end_ts": "00:31",
+      "visual_detail": "Filming a run from a first-person angle.",
+      "on_screen_text": "but we were able"
+    },
+    {
+      "start_ts": "00:31",
+      "end_ts": "00:33",
+      "visual_detail": "Running while pointing and listening to music.",
+      "on_screen_text": "to talk and listen to our music because of the open sound technology"
+    },
+    {
+      "start_ts": "00:33",
+      "end_ts": "00:34",
+      "visual_detail": "Giving high fives after finishing the run.",
+      "on_screen_text": "on these Soundgear Clips"
+    },
+    {
+      "start_ts": "00:34",
+      "end_ts": "00:36",
+      "visual_detail": "Selecting accessories and charms from a compartmentalized tray.",
+      "on_screen_text": "which is why I'm obsessed with them"
+    },
+    {
+      "start_ts": "00:36",
+      "end_ts": "00:37",
+      "visual_detail": "Hand gesture showing excitement near a DJ booth.",
+      "on_screen_text": "And then sadly"
+    },
+    {
+      "start_ts": "00:37",
+      "end_ts": "00:39",
+      "visual_detail": "Embracing each other outdoors before parting ways.",
+      "on_screen_text": "it was time to say goodbye. My fiancé picked"
+    },
+    {
+      "start_ts": "00:39",
+      "end_ts": "00:40",
+      "visual_detail": "Pulling luggage at an airport terminal.",
+      "on_screen_text": "me up from the airport"
+    },
+    {
+      "start_ts": "00:40",
+      "end_ts": "00:42",
+      "visual_detail": "Hugging sister goodbye inside the airport.",
+      "on_screen_text": "I'm just grateful I have a yes sister"
+    }
+  ]
+}

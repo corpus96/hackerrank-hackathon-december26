@@ -1,0 +1,49 @@
+{
+  "media_type": "video",
+  "summary": "Kathryn Hahn introduces Amazon Grocery as an affordable way to feed hungry kids and their sports team, concluding with the tagline 'Spend less. Smile more.'",
+  "visible_objects_and_counts": [
+    "3 paper grocery bags on the porch",
+    "1 smartphone",
+    "1 woman",
+    "3 children",
+    "1 dining table",
+    "1 plate of sandwiches",
+    "1 bowl of apples",
+    "1 plate of strawberries",
+    "1 plate of oranges",
+    "1 bowl of green grapes",
+    "1 paper grocery bag with produce"
+  ],
+  "on_screen_copy_and_cta": [
+    "amazon",
+    "Low prices, every day.",
+    "amazon grocery",
+    "Spend less. Smile more."
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:02",
+      "visual_detail": "Kathryn Hahn steps out of her front door towards three Amazon Grocery paper bags delivered to her porch.",
+      "on_screen_text": "amazon grocery"
+    },
+    {
+      "start_ts": "00:02",
+      "end_ts": "00:04",
+      "visual_detail": "Close-up of a hand holding a smartphone displaying the Amazon Grocery app interface promoting low everyday prices.",
+      "on_screen_text": "amazon Low prices, every day. amazon grocery"
+    },
+    {
+      "start_ts": "00:04",
+      "end_ts": "00:10",
+      "visual_detail": "Kathryn Hahn stands behind a dining table covered in snacks and fruit as kids in athletic jerseys eagerly grab food.",
+      "on_screen_text": ""
+    },
+    {
+      "start_ts": "00:11",
+      "end_ts": "00:15",
+      "visual_detail": "An Amazon Grocery paper bag filled with fresh vegetables and a baguette rests on a wooden table beneath the brand tagline.",
+      "on_screen_text": "Spend less. Smile more. amazon grocery"
+    }
+  ]
+}

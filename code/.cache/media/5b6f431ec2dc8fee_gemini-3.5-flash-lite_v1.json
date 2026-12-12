@@ -1,0 +1,16 @@
+{
+  "media_type": "image",
+  "summary": "An isolated product shot of a black Nike Monarch sneaker against a plain white background.",
+  "visible_objects_and_counts": [
+    "1 sneaker"
+  ],
+  "on_screen_copy_and_cta": [],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "Static product shot of a black Nike Monarch sneaker viewed from the side on a white background.",
+      "on_screen_text": ""
+    }
+  ]
+}

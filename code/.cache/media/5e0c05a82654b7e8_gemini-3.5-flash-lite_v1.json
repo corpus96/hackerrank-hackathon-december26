@@ -1,0 +1,59 @@
+{
+  "media_type": "video",
+  "summary": "An advertisement for GitHub Copilot App demonstrating how to set up automations for repetitive work like changelog drafts.",
+  "visible_objects_and_counts": [
+    "1 mouse cursor",
+    "1 application window",
+    "1 green button"
+  ],
+  "on_screen_copy_and_cta": [
+    "GitHub Copilot App",
+    "Put repetitive work on auto-repeat.",
+    "New automation",
+    "Set up automations"
+  ],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:01",
+      "visual_detail": "Initial view of GitHub Copilot App interface showing the automations dashboard.",
+      "on_screen_text": "GitHub Copilot App Put repetitive work on auto-repeat."
+    },
+    {
+      "start_ts": "00:01",
+      "end_ts": "00:02",
+      "visual_detail": "Mouse cursor hovers over the New automation button.",
+      "on_screen_text": "GitHub Copilot App Put repetitive work on auto-repeat."
+    },
+    {
+      "start_ts": "00:02",
+      "end_ts": "00:04",
+      "visual_detail": "A modal window pops up for creating a new automation with fields for name, trigger, and prompt.",
+      "on_screen_text": "GitHub Copilot App Put repetitive work on auto-repeat."
+    },
+    {
+      "start_ts": "00:04",
+      "end_ts": "00:06",
+      "visual_detail": "The modal is filled out with 'Changelog Draft' and a prompt, then clicked create.",
+      "on_screen_text": "GitHub Copilot App Put repetitive work on auto-repeat."
+    },
+    {
+      "start_ts": "00:06",
+      "end_ts": "00:08",
+      "visual_detail": "The newly created automation is displayed with its scheduled task running.",
+      "on_screen_text": "GitHub Copilot App Put repetitive work on auto-repeat."
+    },
+    {
+      "start_ts": "00:08",
+      "end_ts": "00:10",
+      "visual_detail": "The automation executes and lists git commands and progress.",
+      "on_screen_text": "GitHub Copilot App Put repetitive work on auto-repeat."
+    },
+    {
+      "start_ts": "00:10",
+      "end_ts": "00:11",
+      "visual_detail": "Final release notes draft generated successfully.",
+      "on_screen_text": "GitHub Copilot App Put repetitive work on auto-repeat."
+    }
+  ]
+}

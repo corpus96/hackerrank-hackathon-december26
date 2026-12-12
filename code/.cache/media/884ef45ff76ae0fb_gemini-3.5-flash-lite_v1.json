@@ -1,0 +1,21 @@
+{
+  "media_type": "image",
+  "summary": "A person dressed in a tan jacket, dark trousers, and black boots holds a black smartphone against a light gray background.",
+  "visible_objects_and_counts": [
+    "1 person",
+    "1 smartphone",
+    "1 jacket",
+    "1 pair of trousers",
+    "1 pair of boots",
+    "1 chair"
+  ],
+  "on_screen_copy_and_cta": [],
+  "scenes": [
+    {
+      "start_ts": "00:00",
+      "end_ts": "00:05",
+      "visual_detail": "A person in a tan jacket and dark trousers sitting and holding a black smartphone with three camera lenses.",
+      "on_screen_text": ""
+    }
+  ]
+}
