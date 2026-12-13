@@ -61,6 +61,9 @@ def test_seven_tools_and_evidence_catalog_on_case_01() -> None:
 
     peers = toolkit.get_peer_benchmarks()
     assert "peers" in peers
+    # Extra unexpected kwargs from model tool calls must be ignored safely, never crash.
+    peers_extra = toolkit.dispatch("get_peer_benchmarks", {"case_id": "case_01", "extra": 123})
+    assert "peers" in peers_extra
 
     math_ok = toolkit.verify_plan_math(
         json.dumps(

@@ -1,6 +1,7 @@
 """7 bounded read-only case tools + duplicate-call caching + trace recording."""
 
 import hashlib
+import inspect
 import json
 from collections.abc import Callable
 from pathlib import Path
@@ -335,4 +336,10 @@ class CaseToolkit:
         fn_map: dict[str, Callable] = {fn.__name__: fn for fn in self.as_functions()}
         if name not in fn_map:
             return {"error": f"Unknown tool: {name}"}
-        return fn_map[name](**(args or {}))
+        fn = fn_map[name]
+        accepted = set(inspect.signature(fn).parameters.keys())
+        filtered_args = {k: v for k, v in (args or {}).items() if k in accepted}
+        try:
+            return fn(**filtered_args)
+        except TypeError as exc:
+            return {"error": f"Invalid arguments for {name}: {exc}"}
