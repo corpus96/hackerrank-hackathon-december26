@@ -1,0 +1,174 @@
+{
+  "case_id": "case_518",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "{\"scope_594\": {\"ad_127\": 0.0, \"ad_128\": 160.0}}",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_594\", \"ad_id\": \"ad_128\", \"allocation_usd\": 160.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 14264,
+    "candidates_tokens": 1402,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 15666
+  },
+  "plan": {
+    "case_id": "case_518",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_594"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_594"
+        },
+        "spend_usd": 630.14,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_594"
+        },
+        "spend_usd": 630.14,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_594",
+        "detail": "Eligible Northeast Creme Bar scope."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "Affogato Creme Bar ad variant."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "Salted Caramel / Affogato Creme Bar ad variant."
+      },
+      {
+        "source_id": "ad-limit_764",
+        "detail": "Signed account terms for ad_127."
+      },
+      {
+        "source_id": "ad-limit_766",
+        "detail": "Signed account terms for ad_128."
+      }
+    ],
+    "rationale": "Both ad_127 and ad_128 meet the secondary substitution limit of <= 10.0%. Ad_128 projects 39 qualifying outcomes with a net value contribution of $163.41, outperforming ad_127's net value of $156.16. Therefore, the full $160 budget is allocated to ad_128."
+  },
+  "csv_row": {
+    "case_id": "case_518",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_594\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":630.14,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":630.14,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_594\",\"detail\":\"Eligible Northeast Creme Bar scope.\"},{\"source_id\":\"ad_127\",\"detail\":\"Affogato Creme Bar ad variant.\"},{\"source_id\":\"ad_128\",\"detail\":\"Salted Caramel / Affogato Creme Bar ad variant.\"},{\"source_id\":\"ad-limit_764\",\"detail\":\"Signed account terms for ad_127.\"},{\"source_id\":\"ad-limit_766\",\"detail\":\"Signed account terms for ad_128.\"}]",
+    "rationale": "Both ad_127 and ad_128 meet the secondary substitution limit of <= 10.0%. Ad_128 projects 39 qualifying outcomes with a net value contribution of $163.41, outperforming ad_127's net value of $156.16. Therefore, the full $160 budget is allocated to ad_128."
+  }
+}

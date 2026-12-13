@@ -1,0 +1,169 @@
+{
+  "case_id": "case_468",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_947\", \"ad_id\": \"ad_123\", \"allocation_usd\": 155.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 9263,
+    "candidates_tokens": 1523,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 10786
+  },
+  "plan": {
+    "case_id": "case_468",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "spend_usd": 804.1,
+        "qualifying_outcomes": 253,
+        "primary": {
+          "name": "retained_eligible_coastal_collection_order",
+          "value": 1892.68,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.76,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_948"
+        },
+        "spend_usd": 804.1,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "retained_eligible_coastal_collection_order",
+          "value": 0.0,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.35,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_468",
+        "detail": "Case budget and objectives for campaign 26"
+      },
+      {
+        "source_id": "scope_947",
+        "detail": "Eligible scope for New York Instagram stories"
+      },
+      {
+        "source_id": "scope_948",
+        "detail": "Eligible scope for Massachusetts Instagram stories"
+      },
+      {
+        "source_id": "ad-limit_365",
+        "detail": "Operations approval for ad 123"
+      },
+      {
+        "source_id": "ad-limit_367",
+        "detail": "Local backup capacity limit for ad 124"
+      },
+      {
+        "source_id": "outcome-report_3707",
+        "detail": "Confirmed qualifying outcomes for ad 123"
+      },
+      {
+        "source_id": "secondary-report_1833",
+        "detail": "Confirmed return rate for ad 123 meeting limit"
+      }
+    ],
+    "rationale": "Scope_947 (New York) is fully funded up to its $155.00 limit since its return rate of 4.76% meets the <=8.0% guardrail and delivers strong net contribution (cost per outcome $3.18 against $42.00 outcome value). Scope_948 (Massachusetts) is constrained to a maximum spend of $77.00 by ad-limit_367, but because our available budget_usd is $155.00 and we allocate all of it to the more cost-effective New York scope ($3.18 vs $4.30 cost per outcome), Massachusetts receives $0.00."
+  },
+  "csv_row": {
+    "case_id": "case_468",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"spend_usd\":804.1,\"qualifying_outcomes\":253,\"primary\":{\"name\":\"retained_eligible_coastal_collection_order\",\"value\":1892.68,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.76,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_948\"},\"spend_usd\":804.1,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"retained_eligible_coastal_collection_order\",\"value\":0.0,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.35,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_468\",\"detail\":\"Case budget and objectives for campaign 26\"},{\"source_id\":\"scope_947\",\"detail\":\"Eligible scope for New York Instagram stories\"},{\"source_id\":\"scope_948\",\"detail\":\"Eligible scope for Massachusetts Instagram stories\"},{\"source_id\":\"ad-limit_365\",\"detail\":\"Operations approval for ad 123\"},{\"source_id\":\"ad-limit_367\",\"detail\":\"Local backup capacity limit for ad 124\"},{\"source_id\":\"outcome-report_3707\",\"detail\":\"Confirmed qualifying outcomes for ad 123\"},{\"source_id\":\"secondary-report_1833\",\"detail\":\"Confirmed return rate for ad 123 meeting limit\"}]",
+    "rationale": "Scope_947 (New York) is fully funded up to its $155.00 limit since its return rate of 4.76% meets the <=8.0% guardrail and delivers strong net contribution (cost per outcome $3.18 against $42.00 outcome value). Scope_948 (Massachusetts) is constrained to a maximum spend of $77.00 by ad-limit_367, but because our available budget_usd is $155.00 and we allocate all of it to the more cost-effective New York scope ($3.18 vs $4.30 cost per outcome), Massachusetts receives $0.00."
+  }
+}

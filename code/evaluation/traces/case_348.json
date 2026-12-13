@@ -1,0 +1,164 @@
+{
+  "case_id": "case_348",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_506\", \"ad_id\": \"ad_33\", \"allocation_usd\": 75.0}, {\"scope_id\": \"scope_506\", \"ad_id\": \"ad_34\", \"allocation_usd\": 75.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 9524,
+    "candidates_tokens": 1503,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 11027
+  },
+  "plan": {
+    "case_id": "case_348",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_506"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_506"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_506"
+        },
+        "spend_usd": 135.61,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.41,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_506"
+        },
+        "spend_usd": 135.61,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.43,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_506",
+        "detail": "Eligible Mumbai Instagram mobile scope"
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "Proven performer with 22 confirmed outcomes at $6.16 CPO"
+      },
+      {
+        "source_id": "ad_34",
+        "detail": "Proven performer with 13 confirmed outcomes (exceeds 11 minimum threshold)"
+      },
+      {
+        "source_id": "ad-limit_105",
+        "detail": "Ad_34 capped at $75.00 spend limit"
+      }
+    ],
+    "rationale": "Both ad options meet the return rate limit and exceed the 11 confirmed outcomes threshold. Ad_33 delivers superior efficiency, while ad_34 is capped at $75.00 by ad limit 105. Allocating $75.00 to ad_34 and the remaining $75.00 to ad_33 fully exhausts the $150.00 budget efficiently within guardrails."
+  },
+  "csv_row": {
+    "case_id": "case_348",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_506\"},\"allocation_usd\":75.0},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_506\"},\"allocation_usd\":75.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_506\"},\"spend_usd\":135.61,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.41,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_506\"},\"spend_usd\":135.61,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.43,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.0,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_506\",\"detail\":\"Eligible Mumbai Instagram mobile scope\"},{\"source_id\":\"ad_33\",\"detail\":\"Proven performer with 22 confirmed outcomes at $6.16 CPO\"},{\"source_id\":\"ad_34\",\"detail\":\"Proven performer with 13 confirmed outcomes (exceeds 11 minimum threshold)\"},{\"source_id\":\"ad-limit_105\",\"detail\":\"Ad_34 capped at $75.00 spend limit\"}]",
+    "rationale": "Both ad options meet the return rate limit and exceed the 11 confirmed outcomes threshold. Ad_33 delivers superior efficiency, while ad_34 is capped at $75.00 by ad limit 105. Allocating $75.00 to ad_34 and the remaining $75.00 to ad_33 fully exhausts the $150.00 budget efficiently within guardrails."
+  }
+}

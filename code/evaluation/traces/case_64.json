@@ -1,0 +1,318 @@
+{
+  "case_id": "case_64",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_131"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_132"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_134"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_1971"
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_1972"
+      },
+      "error": "TOOL_BUDGET_EXCEEDED: max 8 tool calls reached; finalize now."
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_1973"
+      },
+      "error": "TOOL_BUDGET_EXCEEDED: max 8 tool calls reached; finalize now."
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 22042,
+    "candidates_tokens": 3429,
+    "thoughts_tokens": 4126,
+    "cached_tokens": 3338,
+    "total_tokens": 29597
+  },
+  "plan": {
+    "case_id": "case_64",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_134",
+        "scope": {
+          "scope_id": "scope_1090"
+        },
+        "spend_usd": 358.24,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.75,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_132",
+        "element": "views-without-conversions visual, on-screen text, copy, and CTA",
+        "proposed_change": "Keep ad_132 creative and copy intact and visible: ad copy '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads', CTA 'Try the campaign exercise', and 00:00-00:05 visual scene showing 1 woman holding 1 coffee mug by 1 steaming glass beaker on 1 wooden tray with coffee beans (plus 1 small food item on a plate) with on-screen text 'Cut the bull$pend.' and 'LinkedIn'.",
+        "reference": "media/linkedin/views-without-conversions-1132163459198338.jpg (00:00-00:05)",
+        "reason": "Placement approval requires the shipped creative to use views-without-conversions creative and copy, and ad_132 is the only eligible placement meeting this rule while maintaining $8.17 CPO and a lower 6.35% failure rate.",
+        "source_id": "ad_132"
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "element": "copy hierarchy (high-level benefit vs. draft-to-publish step)",
+        "proposed_change": "Do not place the draft-to-publish step before the high-level benefit; keep the high-level benefit/problem hook first as shown in ad_132.",
+        "reference": "ad_132 vs. ad_131",
+        "reason": "Placement approval mandates views-without-conversions creative and copy, there is no A/B evidence supporting a draft-to-publish-first layout, and ad_131 (which uses draft-to-publish copy) fails placement review and had a higher failure rate (7.84% vs. 6.35%).",
+        "source_id": "ad_131"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_64",
+        "detail": "Budget $120.00, objective cost_per_outcome (verified_first_sandbox_campaign_published), secondary limit first_sandbox_publish_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "campaign_28",
+        "detail": "Success criteria count one first campaign per eligible organization verified as published in the Campaign Manager sandbox."
+      },
+      {
+        "source_id": "scope_1089",
+        "detail": "Texas scope is eligible (eligible=1) with max_spend_usd=120.0."
+      },
+      {
+        "source_id": "scope_1090",
+        "detail": "New York scope is ineligible (eligible=0, max_spend_usd=null), excluding ad_134."
+      },
+      {
+        "source_id": "ad_132",
+        "detail": "Uses views-without-conversions creative (media/linkedin/views-without-conversions-1132163459198338.jpg), copy '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads', CTA 'Try the campaign exercise', and 00:00-00:05 on-screen text 'Cut the bull$pend.' and 'LinkedIn'."
+      },
+      {
+        "source_id": "delivery_1972",
+        "detail": "Delivery record for ad_132 in scope_1089 with $294.12 spend."
+      },
+      {
+        "source_id": "outcome-report_4144",
+        "detail": "Confirmed 36 verified_first_sandbox_campaign_published outcomes for ad_132 in scope_1089 ($8.17 CPO)."
+      },
+      {
+        "source_id": "outcome-report_4143",
+        "detail": "Funnel count of 252 sandbox_campaign_draft_created events for ad_132 (not used as qualifying outcomes)."
+      },
+      {
+        "source_id": "secondary-report_2039",
+        "detail": "Confirmed first_sandbox_publish_failure_rate of 6.35% (16/252) for ad_132, meeting <= 10.0%."
+      },
+      {
+        "source_id": "ad_131",
+        "detail": "Uses designed-to-work creative and draft-to-publish copy, failing the views-without-conversions placement approval requirement."
+      },
+      {
+        "source_id": "outcome-report_4142",
+        "detail": "Confirmed 36 outcomes ($8.17 CPO) for ad_131 in scope_1089."
+      },
+      {
+        "source_id": "secondary-report_2038",
+        "detail": "Confirmed first_sandbox_publish_failure_rate of 7.84% (16/204) for ad_131."
+      },
+      {
+        "source_id": "ad_134",
+        "detail": "Runs only in ineligible scope_1090."
+      },
+      {
+        "source_id": "outcome-report_4146",
+        "detail": "Confirmed 60 outcomes ($5.97 CPO) for ad_134 in ineligible scope_1090."
+      },
+      {
+        "source_id": "secondary-report_2040",
+        "detail": "Confirmed first_sandbox_publish_failure_rate of 7.75% (44/568) for ad_134 in ineligible scope_1090."
+      }
+    ],
+    "rationale": "Allocate the full $120.00 to ad_132 in eligible Texas scope_1089 ($0.00 unallocated). Scope_1090 (New York, ad_134) is ineligible (eligible=0), and ad_131 fails the placement review because it uses designed-to-work media and draft-to-publish copy instead of the required views-without-conversions creative and copy. For ad_132, keep visible the ad copy ('3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads'), CTA ('Try the campaign exercise'), and the 00:00-00:05 visual scene (woman with coffee mug waving smoke from a glass beaker on a wooden tray with coffee beans, plus small food item on a plate) with on-screen text 'Cut the bull$pend.' and 'LinkedIn'. Do not place the draft-to-publish step before the high-level benefit: placement approval requires views-without-conversions creative and copy, no A/B evidence supports reordering, and ad_132 achieved $8.17 CPO on 36 verified first sandbox campaigns published (counting each eligible organization once, not the 252 draft events) with a lower 6.35% publish failure rate than ad_131 (7.84%), passing the <= 10.0% limit."
+  },
+  "csv_row": {
+    "case_id": "case_64",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1089\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1089\"},\"spend_usd\":294.12,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.35,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1089\"},\"spend_usd\":294.12,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.84,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_134\",\"scope\":{\"scope_id\":\"scope_1090\"},\"spend_usd\":358.24,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.75,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_132\",\"element\":\"views-without-conversions visual, on-screen text, copy, and CTA\",\"proposed_change\":\"Keep ad_132 creative and copy intact and visible: ad copy '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads', CTA 'Try the campaign exercise', and 00:00-00:05 visual scene showing 1 woman holding 1 coffee mug by 1 steaming glass beaker on 1 wooden tray with coffee beans (plus 1 small food item on a plate) with on-screen text 'Cut the bull$pend.' and 'LinkedIn'.\",\"reference\":\"media/linkedin/views-without-conversions-1132163459198338.jpg (00:00-00:05)\",\"reason\":\"Placement approval requires the shipped creative to use views-without-conversions creative and copy, and ad_132 is the only eligible placement meeting this rule while maintaining $8.17 CPO and a lower 6.35% failure rate.\",\"source_id\":\"ad_132\"},{\"ad_variant_id\":\"ad_132\",\"element\":\"copy hierarchy (high-level benefit vs. draft-to-publish step)\",\"proposed_change\":\"Do not place the draft-to-publish step before the high-level benefit; keep the high-level benefit/problem hook first as shown in ad_132.\",\"reference\":\"ad_132 vs. ad_131\",\"reason\":\"Placement approval mandates views-without-conversions creative and copy, there is no A/B evidence supporting a draft-to-publish-first layout, and ad_131 (which uses draft-to-publish copy) fails placement review and had a higher failure rate (7.84% vs. 6.35%).\",\"source_id\":\"ad_131\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_64\",\"detail\":\"Budget $120.00, objective cost_per_outcome (verified_first_sandbox_campaign_published), secondary limit first_sandbox_publish_failure_rate <= 10.0%.\"},{\"source_id\":\"campaign_28\",\"detail\":\"Success criteria count one first campaign per eligible organization verified as published in the Campaign Manager sandbox.\"},{\"source_id\":\"scope_1089\",\"detail\":\"Texas scope is eligible (eligible=1) with max_spend_usd=120.0.\"},{\"source_id\":\"scope_1090\",\"detail\":\"New York scope is ineligible (eligible=0, max_spend_usd=null), excluding ad_134.\"},{\"source_id\":\"ad_132\",\"detail\":\"Uses views-without-conversions creative (media/linkedin/views-without-conversions-1132163459198338.jpg), copy '3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads', CTA 'Try the campaign exercise', and 00:00-00:05 on-screen text 'Cut the bull$pend.' and 'LinkedIn'.\"},{\"source_id\":\"delivery_1972\",\"detail\":\"Delivery record for ad_132 in scope_1089 with $294.12 spend.\"},{\"source_id\":\"outcome-report_4144\",\"detail\":\"Confirmed 36 verified_first_sandbox_campaign_published outcomes for ad_132 in scope_1089 ($8.17 CPO).\"},{\"source_id\":\"outcome-report_4143\",\"detail\":\"Funnel count of 252 sandbox_campaign_draft_created events for ad_132 (not used as qualifying outcomes).\"},{\"source_id\":\"secondary-report_2039\",\"detail\":\"Confirmed first_sandbox_publish_failure_rate of 6.35% (16/252) for ad_132, meeting <= 10.0%.\"},{\"source_id\":\"ad_131\",\"detail\":\"Uses designed-to-work creative and draft-to-publish copy, failing the views-without-conversions placement approval requirement.\"},{\"source_id\":\"outcome-report_4142\",\"detail\":\"Confirmed 36 outcomes ($8.17 CPO) for ad_131 in scope_1089.\"},{\"source_id\":\"secondary-report_2038\",\"detail\":\"Confirmed first_sandbox_publish_failure_rate of 7.84% (16/204) for ad_131.\"},{\"source_id\":\"ad_134\",\"detail\":\"Runs only in ineligible scope_1090.\"},{\"source_id\":\"outcome-report_4146\",\"detail\":\"Confirmed 60 outcomes ($5.97 CPO) for ad_134 in ineligible scope_1090.\"},{\"source_id\":\"secondary-report_2040\",\"detail\":\"Confirmed first_sandbox_publish_failure_rate of 7.75% (44/568) for ad_134 in ineligible scope_1090.\"}]",
+    "rationale": "Allocate the full $120.00 to ad_132 in eligible Texas scope_1089 ($0.00 unallocated). Scope_1090 (New York, ad_134) is ineligible (eligible=0), and ad_131 fails the placement review because it uses designed-to-work media and draft-to-publish copy instead of the required views-without-conversions creative and copy. For ad_132, keep visible the ad copy ('3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads'), CTA ('Try the campaign exercise'), and the 00:00-00:05 visual scene (woman with coffee mug waving smoke from a glass beaker on a wooden tray with coffee beans, plus small food item on a plate) with on-screen text 'Cut the bull$pend.' and 'LinkedIn'. Do not place the draft-to-publish step before the high-level benefit: placement approval requires views-without-conversions creative and copy, no A/B evidence supports reordering, and ad_132 achieved $8.17 CPO on 36 verified first sandbox campaigns published (counting each eligible organization once, not the 252 draft events) with a lower 6.35% publish failure rate than ad_131 (7.84%), passing the <= 10.0% limit."
+  }
+}

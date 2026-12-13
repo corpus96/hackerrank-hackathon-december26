@@ -1,0 +1,130 @@
+{
+  "case_id": "case_589",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": true,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1037\", \"ad_id\": \"ad_50\", \"allocation_usd\": 125.0}, {\"scope_id\": \"scope_1038\", \"ad_id\": \"ad_51\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 13984,
+    "candidates_tokens": 2163,
+    "thoughts_tokens": 0,
+    "cached_tokens": 1496,
+    "total_tokens": 16147
+  },
+  "plan": {
+    "case_id": "case_589",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1037"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1037"
+        },
+        "spend_usd": 1646.88,
+        "qualifying_outcomes": 352,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_589",
+        "detail": "Campaign case for net value objective"
+      },
+      {
+        "source_id": "scope_1037",
+        "detail": "Eligible scope in Northeast region"
+      },
+      {
+        "source_id": "ad-limit_461",
+        "detail": "Ad limit for ad_50 with max spend 125.0 USD"
+      }
+    ],
+    "rationale": "Allocated the full $125.00 budget to scope_1037 (ad_50) because its active ad limit supports the $125.00 spend and delivers a superior net value per outcome with a late gift delivery rate of 5.19%, safely meeting the <=8.0% limit."
+  },
+  "csv_row": {
+    "case_id": "case_589",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1037\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1037\"},\"spend_usd\":1646.88,\"qualifying_outcomes\":352,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_589\",\"detail\":\"Campaign case for net value objective\"},{\"source_id\":\"scope_1037\",\"detail\":\"Eligible scope in Northeast region\"},{\"source_id\":\"ad-limit_461\",\"detail\":\"Ad limit for ad_50 with max spend 125.0 USD\"}]",
+    "rationale": "Allocated the full $125.00 budget to scope_1037 (ad_50) because its active ad limit supports the $125.00 spend and delivers a superior net value per outcome with a late gift delivery rate of 5.19%, safely meeting the <=8.0% limit."
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "case_id": "case_498",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_583\", \"ad_id\": \"ad_68\", \"allocation_usd\": 72.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 8418,
+    "candidates_tokens": 1220,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 9638
+  },
+  "plan": {
+    "case_id": "case_498",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "spend_usd": 111.76,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.41,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "spend_usd": 111.76,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.25,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_498",
+        "detail": "Campaign case ID and budget constraint."
+      },
+      {
+        "source_id": "ad-limit_115",
+        "detail": "Max spend ceiling of USD 72.00 for ad_68."
+      },
+      {
+        "source_id": "delivery_1202",
+        "detail": "Ad 68 confirmed outcomes meet requirement."
+      },
+      {
+        "source_id": "secondary-report_1271",
+        "detail": "Ad 68 meets secondary cancellation limit."
+      }
+    ],
+    "rationale": "We can allocate the maximum remaining ad limit of $72.00 to ad_68 because it has achieved 13 confirmed qualifying outcomes (exceeding the 11-outcome requirement) and satisfies the secondary cancellation rate limit at 5.41%. Ad_67 remains unproven with pending outcomes and receives no budget, leaving $73.00 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_498",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_583\"},\"allocation_usd\":72.0}]",
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_583\"},\"spend_usd\":111.76,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.41,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_583\"},\"spend_usd\":111.76,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.25,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_498\",\"detail\":\"Campaign case ID and budget constraint.\"},{\"source_id\":\"ad-limit_115\",\"detail\":\"Max spend ceiling of USD 72.00 for ad_68.\"},{\"source_id\":\"delivery_1202\",\"detail\":\"Ad 68 confirmed outcomes meet requirement.\"},{\"source_id\":\"secondary-report_1271\",\"detail\":\"Ad 68 meets secondary cancellation limit.\"}]",
+    "rationale": "We can allocate the maximum remaining ad limit of $72.00 to ad_68 because it has achieved 13 confirmed qualifying outcomes (exceeding the 11-outcome requirement) and satisfies the secondary cancellation rate limit at 5.41%. Ad_67 remains unproven with pending outcomes and receives no budget, leaving $73.00 unallocated."
+  }
+}

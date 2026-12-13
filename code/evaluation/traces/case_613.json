@@ -1,0 +1,195 @@
+{
+  "case_id": "case_613",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_113"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_180"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 13207,
+    "candidates_tokens": 1025,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 14232
+  },
+  "plan": {
+    "case_id": "case_613",
+    "allocations": [],
+    "unallocated_budget_usd": 145.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "spend_usd": 783.37,
+        "qualifying_outcomes": 77,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "spend_usd": 783.37,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "copy and cta",
+        "proposed_change": "Test opening copy line and button change separately in an isolated follow-up test.",
+        "reference": null,
+        "reason": "Previous test varied multiple elements simultaneously.",
+        "source_id": "ab-test_613"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_613",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "media asset",
+          "audience",
+          "delivery dates"
+        ],
+        "finding": "Arm B outperformed Arm A, but multiple elements were varied at once.",
+        "decision_rule": "Propose isolated follow-up test.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_613",
+        "detail": "Test varied multiple elements at once."
+      }
+    ],
+    "rationale": "The account team cannot claim credit for a single creative edit because the completed A/B test varied both the opening copy line and the CTA simultaneously. We propose an isolated follow-up test to determine the exact driver, and leave current funds unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_613",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 145,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"element\":\"copy and cta\",\"proposed_change\":\"Test opening copy line and button change separately in an isolated follow-up test.\",\"reason\":\"Previous test varied multiple elements simultaneously.\",\"source_id\":\"ab-test_613\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_613\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening copy\",\"cta\"],\"held_fixed\":[\"media asset\",\"audience\",\"delivery dates\"],\"finding\":\"Arm B outperformed Arm A, but multiple elements were varied at once.\",\"decision_rule\":\"Propose isolated follow-up test.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_613\",\"detail\":\"Test varied multiple elements at once.\"}]",
+    "rationale": "The account team cannot claim credit for a single creative edit because the completed A/B test varied both the opening copy line and the CTA simultaneously. We propose an isolated follow-up test to determine the exact driver, and leave current funds unallocated."
+  }
+}

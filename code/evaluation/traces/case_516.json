@@ -1,0 +1,244 @@
+{
+  "case_id": "case_516",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_09"
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_11"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_145"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1325\", \"ad_id\": \"ad_11\", \"allocation_usd\": 125.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 12503,
+    "candidates_tokens": 2015,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 14518
+  },
+  "plan": {
+    "case_id": "case_516",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "spend_usd": 721.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "value": 170.0,
+          "unit": "units",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "spend_usd": 721.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "value": 170.0,
+          "unit": "units",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_1326"
+        },
+        "spend_usd": 836.2,
+        "qualifying_outcomes": 230,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "value": 230.0,
+          "unit": "units",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "headline_and_lead",
+        "proposed_change": "Retain AirPods Max 2 focus",
+        "reference": "ad_11 copy",
+        "reason": "Placement approval requires AirPods Max 2 creative",
+        "source_id": "ad_11"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1325",
+        "detail": "Eligible scope in Twin Cities with max spend $125.0"
+      },
+      {
+        "source_id": "scope_1326",
+        "detail": "Ineligible scope in Chicago (eligible: 0)"
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "Features AirPods Max 2 creative required for placement approval"
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Features Apple Watch Series 12 without AirPods Max 2 creative"
+      },
+      {
+        "source_id": "ad_145",
+        "detail": "Features Apple Watch Series 12 and holiday pickup availability text, located in ineligible scope"
+      }
+    ],
+    "rationale": "Only scope_1325 is eligible for funding. Placement approval requires the shipped creative to use AirPods Max 2 creative, pointing directly to ad_11. Ad_145 and ad_09 feature Apple Watch Series 12 rather than AirPods Max 2, and ad_145 is restricted to the ineligible Chicago scope (scope_1326). Therefore, we fund ad_11 in scope_1325 with the full $125.0 budget. Holiday pickup availability should not lead ad_11 because the copy and placement rules mandate AirPods Max 2 creative."
+  },
+  "csv_row": {
+    "case_id": "case_516",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1325\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1325\"},\"spend_usd\":721.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"value\":170.0,\"unit\":\"units\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1325\"},\"spend_usd\":721.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"value\":170.0,\"unit\":\"units\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_1326\"},\"spend_usd\":836.2,\"qualifying_outcomes\":230,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"value\":230.0,\"unit\":\"units\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_11\",\"element\":\"headline_and_lead\",\"proposed_change\":\"Retain AirPods Max 2 focus\",\"reference\":\"ad_11 copy\",\"reason\":\"Placement approval requires AirPods Max 2 creative\",\"source_id\":\"ad_11\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1325\",\"detail\":\"Eligible scope in Twin Cities with max spend $125.0\"},{\"source_id\":\"scope_1326\",\"detail\":\"Ineligible scope in Chicago (eligible: 0)\"},{\"source_id\":\"ad_11\",\"detail\":\"Features AirPods Max 2 creative required for placement approval\"},{\"source_id\":\"ad_09\",\"detail\":\"Features Apple Watch Series 12 without AirPods Max 2 creative\"},{\"source_id\":\"ad_145\",\"detail\":\"Features Apple Watch Series 12 and holiday pickup availability text, located in ineligible scope\"}]",
+    "rationale": "Only scope_1325 is eligible for funding. Placement approval requires the shipped creative to use AirPods Max 2 creative, pointing directly to ad_11. Ad_145 and ad_09 feature Apple Watch Series 12 rather than AirPods Max 2, and ad_145 is restricted to the ineligible Chicago scope (scope_1326). Therefore, we fund ad_11 in scope_1325 with the full $125.0 budget. Holiday pickup availability should not lead ad_11 because the copy and placement rules mandate AirPods Max 2 creative."
+  }
+}

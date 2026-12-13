@@ -1,0 +1,327 @@
+{
+  "case_id": "case_61",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_63"
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_64"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_164"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1087\", \"ad_id\": \"ad_64\", \"allocation_usd\": 140.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 24979,
+    "candidates_tokens": 4122,
+    "thoughts_tokens": 3971,
+    "cached_tokens": 5604,
+    "total_tokens": 33072
+  },
+  "plan": {
+    "case_id": "case_61",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "spend_usd": 635.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.27,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1087"
+        },
+        "spend_usd": 635.16,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 1.67,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_1088"
+        },
+        "spend_usd": 773.58,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.24,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_64",
+        "element": "compliance_disclaimer_and_logos",
+        "proposed_change": "Keep visible without cropping: GAMBLING PROBLEM? CALL 1-800-GAMBLER disclaimer, DraftKings logo, and NFL logo.",
+        "reference": "media/draftkings/football-season-app-1321092556798997.jpg",
+        "reason": "Mandatory legal gambling helpline disclosure and partner/brand marks observed in ad_64 creative.",
+        "source_id": "ad_64"
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "element": "football_season_first_session_creative",
+        "proposed_change": "Keep visible the football field background, smartphone displaying Winning lineup for NFL Play-Action contest, on-screen copy (THIS PLAYER WON $50,000 WITH ONE $3 LINEUP; Could your lineup be next? Play for BIG weekly prizes.), first-session ad copy, and Install Now CTA.",
+        "reference": "media/draftkings/football-season-app-1321092556798997.jpg",
+        "reason": "Placement approval requires the shipped creative to use the football-season first-app-session explainer.",
+        "source_id": "ad_64"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_64 (current football-season first-session copy + $50,000 winning lineup visual)",
+          "ad_64_plain_explainer (isolated variant explaining first-session steps more plainly)"
+        ],
+        "varied": [
+          "first_session_explainer_plainness"
+        ],
+        "held_fixed": [
+          "scope_1087 (US designated area A, Facebook feed, iOS, 18+)",
+          "football_season_visual_framing",
+          "DraftKings and NFL logos",
+          "GAMBLING PROBLEM? CALL 1-800-GAMBLER disclaimer",
+          "Install Now CTA"
+        ],
+        "finding": "No existing A/B comparison or peer benchmark isolates whether a plainer first-session explanation improves verified first app opens; ad_64 and ad_63 differed in both copy and visual and achieved identical 78 verified opens and $8.14 CPO.",
+        "decision_rule": "Fund the plainer explainer only if it achieves lower confirmed cost_per_outcome than ad_64 ($8.14) while keeping install_eligibility_rejection_rate <= 5.0%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_61",
+        "detail": "Budget USD 140.0, as_of 2026-09-17, objective cost_per_outcome (eligible_attributed_first_app_open), secondary limit install_eligibility_rejection_rate <= 5.0%."
+      },
+      {
+        "source_id": "campaign_14",
+        "detail": "DraftKings football-season first-app-session campaign; total budget USD 600, testing allowance up to USD 300, decision deadline within two days of cutoff."
+      },
+      {
+        "source_id": "scope_1087",
+        "detail": "Eligible US designated area A Facebook feed iOS 18+ scope with max_spend_usd 140.0."
+      },
+      {
+        "source_id": "scope_1088",
+        "detail": "Ineligible US designated area B Facebook feed Android 18+ scope (eligible=0), disqualifying ad_164."
+      },
+      {
+        "source_id": "ad_64",
+        "detail": "Uses football-season creative (football-season-app-1321092556798997.jpg) and first-session copy; keeps DraftKings/NFL logos, smartphone winning lineup visual, prize copy, and GAMBLING PROBLEM? CALL 1-800-GAMBLER disclaimer visible."
+      },
+      {
+        "source_id": "delivery_1969",
+        "detail": "ad_64 delivery in scope_1087 with $635.16 spend."
+      },
+      {
+        "source_id": "outcome-report_4138",
+        "detail": "ad_64 confirmed 78 eligible_attributed_first_app_open outcomes at $8.14 CPO."
+      },
+      {
+        "source_id": "outcome-report_4137",
+        "detail": "ad_64 recorded 264 eligible_app_install funnel events."
+      },
+      {
+        "source_id": "secondary-report_2036",
+        "detail": "ad_64 confirmed 2.27% install_eligibility_rejection_rate (6/264 <= 5.0%, meets_limit true)."
+      },
+      {
+        "source_id": "ad_63",
+        "detail": "Uses Battle Royale creative (battle-royale-app-1697032385453118.jpg) and copy, failing football-season first-app-session placement requirement."
+      },
+      {
+        "source_id": "outcome-report_4136",
+        "detail": "ad_63 confirmed 78 eligible_attributed_first_app_open outcomes at $8.14 CPO."
+      },
+      {
+        "source_id": "secondary-report_2035",
+        "detail": "ad_63 confirmed 1.67% install_eligibility_rejection_rate (6/360 <= 5.0%, meets_limit true)."
+      },
+      {
+        "source_id": "ad_164",
+        "detail": "Runs in ineligible scope_1088 and uses Battle Royale creative."
+      }
+    ],
+    "rationale": "Allocate the full $140.00 to ad_64 in eligible scope_1087. ad_64 is the only existing ad that satisfies the football-season first-app-session placement requirement, and it delivers confirmed $8.14 cost per eligible first app open (78 outcomes on $635.16 spend) while passing the 5.0% install eligibility rejection limit at 2.27%. ad_63 fails the placement review because it promotes Battle Royale rather than a football-season first-session explainer, and ad_164 is in ineligible scope_1088 (eligible=0) and also uses Battle Royale creative. Keep visible on ad_64 the GAMBLING PROBLEM? CALL 1-800-GAMBLER disclaimer, DraftKings and NFL logos, football field background, smartphone winning NFL Play-Action lineup graphic, prize headline/subcopy, first-session ad copy, and Install Now CTA. Current as_of evidence has no isolated A/B test or peer benchmark proving whether a plainer first-session explanation increases verified opens (ad_64 and ad_63 differed in both image and copy and yielded the same 78 opens and $8.14 CPO), so testing a plainer explainer requires a new isolated A/B test funded outside this $140.00 rollout."
+  },
+  "csv_row": {
+    "case_id": "case_61",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1087\"},\"allocation_usd\":140.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1087\"},\"spend_usd\":635.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.27,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1087\"},\"spend_usd\":635.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.67,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_1088\"},\"spend_usd\":773.58,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.24,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_64\",\"element\":\"compliance_disclaimer_and_logos\",\"proposed_change\":\"Keep visible without cropping: GAMBLING PROBLEM? CALL 1-800-GAMBLER disclaimer, DraftKings logo, and NFL logo.\",\"reference\":\"media/draftkings/football-season-app-1321092556798997.jpg\",\"reason\":\"Mandatory legal gambling helpline disclosure and partner/brand marks observed in ad_64 creative.\",\"source_id\":\"ad_64\"},{\"ad_variant_id\":\"ad_64\",\"element\":\"football_season_first_session_creative\",\"proposed_change\":\"Keep visible the football field background, smartphone displaying Winning lineup for NFL Play-Action contest, on-screen copy (THIS PLAYER WON $50,000 WITH ONE $3 LINEUP; Could your lineup be next? Play for BIG weekly prizes.), first-session ad copy, and Install Now CTA.\",\"reference\":\"media/draftkings/football-season-app-1321092556798997.jpg\",\"reason\":\"Placement approval requires the shipped creative to use the football-season first-app-session explainer.\",\"source_id\":\"ad_64\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_64 (current football-season first-session copy + $50,000 winning lineup visual)\",\"ad_64_plain_explainer (isolated variant explaining first-session steps more plainly)\"],\"varied\":[\"first_session_explainer_plainness\"],\"held_fixed\":[\"scope_1087 (US designated area A, Facebook feed, iOS, 18+)\",\"football_season_visual_framing\",\"DraftKings and NFL logos\",\"GAMBLING PROBLEM? CALL 1-800-GAMBLER disclaimer\",\"Install Now CTA\"],\"finding\":\"No existing A/B comparison or peer benchmark isolates whether a plainer first-session explanation improves verified first app opens; ad_64 and ad_63 differed in both copy and visual and achieved identical 78 verified opens and $8.14 CPO.\",\"decision_rule\":\"Fund the plainer explainer only if it achieves lower confirmed cost_per_outcome than ad_64 ($8.14) while keeping install_eligibility_rejection_rate <= 5.0%.\",\"estimated_cost_usd\":null,\"available_for_test_usd\":0.0,\"fits_budget\":false,\"fits_deadline\":null}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_61\",\"detail\":\"Budget USD 140.0, as_of 2026-09-17, objective cost_per_outcome (eligible_attributed_first_app_open), secondary limit install_eligibility_rejection_rate <= 5.0%.\"},{\"source_id\":\"campaign_14\",\"detail\":\"DraftKings football-season first-app-session campaign; total budget USD 600, testing allowance up to USD 300, decision deadline within two days of cutoff.\"},{\"source_id\":\"scope_1087\",\"detail\":\"Eligible US designated area A Facebook feed iOS 18+ scope with max_spend_usd 140.0.\"},{\"source_id\":\"scope_1088\",\"detail\":\"Ineligible US designated area B Facebook feed Android 18+ scope (eligible=0), disqualifying ad_164.\"},{\"source_id\":\"ad_64\",\"detail\":\"Uses football-season creative (football-season-app-1321092556798997.jpg) and first-session copy; keeps DraftKings/NFL logos, smartphone winning lineup visual, prize copy, and GAMBLING PROBLEM? CALL 1-800-GAMBLER disclaimer visible.\"},{\"source_id\":\"delivery_1969\",\"detail\":\"ad_64 delivery in scope_1087 with $635.16 spend.\"},{\"source_id\":\"outcome-report_4138\",\"detail\":\"ad_64 confirmed 78 eligible_attributed_first_app_open outcomes at $8.14 CPO.\"},{\"source_id\":\"outcome-report_4137\",\"detail\":\"ad_64 recorded 264 eligible_app_install funnel events.\"},{\"source_id\":\"secondary-report_2036\",\"detail\":\"ad_64 confirmed 2.27% install_eligibility_rejection_rate (6/264 <= 5.0%, meets_limit true).\"},{\"source_id\":\"ad_63\",\"detail\":\"Uses Battle Royale creative (battle-royale-app-1697032385453118.jpg) and copy, failing football-season first-app-session placement requirement.\"},{\"source_id\":\"outcome-report_4136\",\"detail\":\"ad_63 confirmed 78 eligible_attributed_first_app_open outcomes at $8.14 CPO.\"},{\"source_id\":\"secondary-report_2035\",\"detail\":\"ad_63 confirmed 1.67% install_eligibility_rejection_rate (6/360 <= 5.0%, meets_limit true).\"},{\"source_id\":\"ad_164\",\"detail\":\"Runs in ineligible scope_1088 and uses Battle Royale creative.\"}]",
+    "rationale": "Allocate the full $140.00 to ad_64 in eligible scope_1087. ad_64 is the only existing ad that satisfies the football-season first-app-session placement requirement, and it delivers confirmed $8.14 cost per eligible first app open (78 outcomes on $635.16 spend) while passing the 5.0% install eligibility rejection limit at 2.27%. ad_63 fails the placement review because it promotes Battle Royale rather than a football-season first-session explainer, and ad_164 is in ineligible scope_1088 (eligible=0) and also uses Battle Royale creative. Keep visible on ad_64 the GAMBLING PROBLEM? CALL 1-800-GAMBLER disclaimer, DraftKings and NFL logos, football field background, smartphone winning NFL Play-Action lineup graphic, prize headline/subcopy, first-session ad copy, and Install Now CTA. Current as_of evidence has no isolated A/B test or peer benchmark proving whether a plainer first-session explanation increases verified opens (ad_64 and ad_63 differed in both image and copy and yielded the same 78 opens and $8.14 CPO), so testing a plainer explainer requires a new isolated A/B test funded outside this $140.00 rollout."
+  }
+}

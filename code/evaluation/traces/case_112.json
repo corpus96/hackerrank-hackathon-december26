@@ -1,0 +1,358 @@
+{
+  "case_id": "case_112",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_85"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_172"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_86"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_204\", \"ad_id\": \"ad_172\", \"allocation_usd\": 120.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 36678,
+    "candidates_tokens": 4554,
+    "thoughts_tokens": 5336,
+    "cached_tokens": 10730,
+    "total_tokens": 46568
+  },
+  "plan": {
+    "case_id": "case_112",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.85,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_205"
+        },
+        "spend_usd": 733.6,
+        "qualifying_outcomes": 264,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.28,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_172",
+        "element": "Combined opening copy line and CTA",
+        "proposed_change": "Deploy the full ad_172 creative package in scope_204 as tested rather than attributing lift to a single edit.",
+        "reference": "ab-test_112",
+        "reason": "ab-test_112 varied both the opening PIN-code line and the CTA ('Shop Now' to 'Learn More') together, doubling confirmed qualifying outcomes from 112 to 224 at $3.85 CPO and 8.85% delivery failure rate.",
+        "source_id": "ab-test_112"
+      },
+      {
+        "ad_variant_id": null,
+        "element": "Single-variable isolation (CTA vs. opening copy line)",
+        "proposed_change": "Run a follow-up A/B test varying only one element at a time, such as testing 'Learn More' vs. 'Shop Now' with the PIN-code opening line held fixed.",
+        "reference": "ad_172 vs. ad_85",
+        "reason": "Isolating one edit is required before claiming credit for either the PIN-code opening line or the CTA change individually.",
+        "source_id": "ab-test_112"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_112",
+        "arms": [
+          "ad_85",
+          "ad_172"
+        ],
+        "varied": [
+          "Added opening line 'Check delivery for your PIN code before browsing the first-order offer.' before existing body copy",
+          "Changed CTA button from 'Shop Now' to 'Learn More'"
+        ],
+        "held_fixed": [
+          "scope_204 (Hyderabad, Google Ads google_display, mobile iOS, en-IN, ages 25-34)",
+          "Audience: New Flipkart app shoppers checking PIN-code delivery",
+          "Media asset media/flipkart/apparel-first-order-2747340085716616.jpg",
+          "Original body copy and first-order offer",
+          "Delivery date 2026-07-25 and arm spend $863.12 each"
+        ],
+        "finding": "The combined ad_172 package increased confirmed first_paid_delivered_eligible_app_order from 112 ($7.71 CPO) to 224 ($3.85 CPO) while keeping first_order_delivery_failure_rate at 8.85% (<= 10.0%), compared with 9.09% for ad_85. Individual element credit cannot be assigned because two elements changed together.",
+        "decision_rule": "Fund full ad_172 package in eligible scope_204; run a single-variable test to isolate CTA vs. opening copy line.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_172 (opening line + Learn More)",
+          "isolated_variant (opening line + Shop Now or original copy + Learn More vs. ad_85/ad_172 baselines for single-edit isolation; scope_204: Hyderabad iOS google_display, 25-34; note: case_112 budget fully allocated to rollout so test requires separate campaign_19 testing allowance if run before 2026-11-23)",
+          "ad_85 (baseline control if testing opening line alone with Shop Now fixed; single-variable test only)",
+          "isolated_cta_or_copy_arm (single-element variant against ad_172 or ad_85)"
+        ],
+        "varied": [
+          "Single creative element only: either CTA ('Shop Now' vs. 'Learn More') with copy fixed, or opening PIN-code copy line with CTA fixed"
+        ],
+        "held_fixed": [
+          "scope_204 audience, Google Ads google_display placement, mobile iOS, media/flipkart/apparel-first-order-2747340085716616.jpg, offer, and equal arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Adopt the single edit only if the isolated variant lowers confirmed cost_per_outcome while keeping first_order_delivery_failure_rate <= 10.0%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 0.0,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_112",
+        "detail": "Budget $120.00, objective cost_per_outcome for first_paid_delivered_eligible_app_order, secondary rule first_order_delivery_failure_rate <= 10.0%, as_of 2026-11-20."
+      },
+      {
+        "source_id": "campaign_19",
+        "detail": "Flipkart Hyderabad and Pune first app order campaign brief with 2026-11-23 decision deadline and campaign-level testing allowance."
+      },
+      {
+        "source_id": "scope_204",
+        "detail": "Eligible scope (eligible=1, max_spend_usd=120.0): Hyderabad, Google Ads google_display, mobile iOS, en-IN, ages 25-34."
+      },
+      {
+        "source_id": "scope_205",
+        "detail": "Ineligible scope (eligible=0, max_spend_usd=null): Pune, Google Ads google_display, mobile Android, en-IN, ages 25-34; cannot receive budget."
+      },
+      {
+        "source_id": "ab-test_112",
+        "detail": "Randomized Hyderabad test on 2026-07-25 comparing ad_85 vs. ad_172 at $863.12 each; varied both opening copy line and CTA simultaneously."
+      },
+      {
+        "source_id": "ad_85",
+        "detail": "Control creative with 'Shop Now' CTA and single-paragraph copy using apparel image."
+      },
+      {
+        "source_id": "ad_172",
+        "detail": "Treatment creative adding PIN-code opening line and changing CTA to 'Learn More' with identical apparel image."
+      },
+      {
+        "source_id": "delivery_640",
+        "detail": "ad_85 delivery in scope_204 with $863.12 spend."
+      },
+      {
+        "source_id": "outcome-report_1336",
+        "detail": "Confirmed 112 first_paid_delivered_eligible_app_order outcomes for delivery_640 ($7.71 CPO)."
+      },
+      {
+        "source_id": "secondary-report_734",
+        "detail": "Confirmed first_order_delivery_failure_rate 55/605 (9.09%, meets <= 10.0%) for delivery_640."
+      },
+      {
+        "source_id": "delivery_641",
+        "detail": "ad_172 delivery in scope_204 with $863.12 spend."
+      },
+      {
+        "source_id": "outcome-report_1338",
+        "detail": "Confirmed 224 first_paid_delivered_eligible_app_order outcomes for delivery_641 ($3.85 CPO)."
+      },
+      {
+        "source_id": "secondary-report_735",
+        "detail": "Confirmed first_order_delivery_failure_rate 80/904 (8.85%, meets <= 10.0%) for delivery_641."
+      },
+      {
+        "source_id": "ad_86",
+        "detail": "Ineligible scope_205 placement (delivery_642, Pune Android) using different home/fitness twist disc image and copy; $2.78 CPO (outcome-report_1340) and 9.28% failure rate (secondary-report_736)."
+      },
+      {
+        "source_id": "ad_91",
+        "detail": "Peer Meesho first-order ad on Facebook/Instagram (scope_1096, scope_1242, scope_273, scope_274); non-comparable platform, 18+ audience, offer, and cancellation-rate guardrail."
+      }
+    ],
+    "rationale": "We cannot credit a single creative edit because ab-test_112 changed two elements at once between ad_85 and ad_172: it added the opening line 'Check delivery for your PIN code before browsing the first-order offer.' and changed the CTA from 'Shop Now' to 'Learn More'. We can claim that the combined ad_172 creative package doubled confirmed first_paid_delivered_eligible_app_order in scope_204 from 112 ($7.71 CPO) to 224 ($3.85 CPO) at $863.12 spend while meeting the <= 10.0% first_order_delivery_failure_rate guardrail (8.85% vs. 9.09%). To isolate which edit drove the lift, an isolated single-variable follow-up test is needed. Regarding where to repeat it, only scope_204 (Hyderabad, Google Ads google_display, mobile iOS, 25-34) is eligible (eligible=1, max_spend_usd=120.0), so we allocate the full $120.00 budget to ad_172 in scope_204 ($0.00 unallocated). Scope_205 (Pune, Android) has eligible=0 and cannot be funded or assumed to replicate Hyderabad iOS results, and peer Meesho ads (ad_88, ad_91) are not directly comparable performance benchmarks due to different platforms, 18+ targeting, offers, and secondary metrics."
+  },
+  "csv_row": {
+    "case_id": "case_112",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_204\"},\"spend_usd\":863.12,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"spend_usd\":863.12,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.85,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_205\"},\"spend_usd\":733.6,\"qualifying_outcomes\":264,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.28,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_172\",\"element\":\"Combined opening copy line and CTA\",\"proposed_change\":\"Deploy the full ad_172 creative package in scope_204 as tested rather than attributing lift to a single edit.\",\"reference\":\"ab-test_112\",\"reason\":\"ab-test_112 varied both the opening PIN-code line and the CTA ('Shop Now' to 'Learn More') together, doubling confirmed qualifying outcomes from 112 to 224 at $3.85 CPO and 8.85% delivery failure rate.\",\"source_id\":\"ab-test_112\"},{\"element\":\"Single-variable isolation (CTA vs. opening copy line)\",\"proposed_change\":\"Run a follow-up A/B test varying only one element at a time, such as testing 'Learn More' vs. 'Shop Now' with the PIN-code opening line held fixed.\",\"reference\":\"ad_172 vs. ad_85\",\"reason\":\"Isolating one edit is required before claiming credit for either the PIN-code opening line or the CTA change individually.\",\"source_id\":\"ab-test_112\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_112\",\"arms\":[\"ad_85\",\"ad_172\"],\"varied\":[\"Added opening line 'Check delivery for your PIN code before browsing the first-order offer.' before existing body copy\",\"Changed CTA button from 'Shop Now' to 'Learn More'\"],\"held_fixed\":[\"scope_204 (Hyderabad, Google Ads google_display, mobile iOS, en-IN, ages 25-34)\",\"Audience: New Flipkart app shoppers checking PIN-code delivery\",\"Media asset media/flipkart/apparel-first-order-2747340085716616.jpg\",\"Original body copy and first-order offer\",\"Delivery date 2026-07-25 and arm spend $863.12 each\"],\"finding\":\"The combined ad_172 package increased confirmed first_paid_delivered_eligible_app_order from 112 ($7.71 CPO) to 224 ($3.85 CPO) while keeping first_order_delivery_failure_rate at 8.85% (<= 10.0%), compared with 9.09% for ad_85. Individual element credit cannot be assigned because two elements changed together.\",\"decision_rule\":\"Fund full ad_172 package in eligible scope_204; run a single-variable test to isolate CTA vs. opening copy line.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_172 (opening line + Learn More)\",\"isolated_variant (opening line + Shop Now or original copy + Learn More vs. ad_85/ad_172 baselines for single-edit isolation; scope_204: Hyderabad iOS google_display, 25-34; note: case_112 budget fully allocated to rollout so test requires separate campaign_19 testing allowance if run before 2026-11-23)\",\"ad_85 (baseline control if testing opening line alone with Shop Now fixed; single-variable test only)\",\"isolated_cta_or_copy_arm (single-element variant against ad_172 or ad_85)\"],\"varied\":[\"Single creative element only: either CTA ('Shop Now' vs. 'Learn More') with copy fixed, or opening PIN-code copy line with CTA fixed\"],\"held_fixed\":[\"scope_204 audience, Google Ads google_display placement, mobile iOS, media/flipkart/apparel-first-order-2747340085716616.jpg, offer, and equal arm spend\"],\"finding\":null,\"decision_rule\":\"Adopt the single edit only if the isolated variant lowers confirmed cost_per_outcome while keeping first_order_delivery_failure_rate <= 10.0%.\",\"estimated_cost_usd\":null,\"available_for_test_usd\":0.0,\"fits_budget\":null,\"fits_deadline\":null}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_112\",\"detail\":\"Budget $120.00, objective cost_per_outcome for first_paid_delivered_eligible_app_order, secondary rule first_order_delivery_failure_rate <= 10.0%, as_of 2026-11-20.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Flipkart Hyderabad and Pune first app order campaign brief with 2026-11-23 decision deadline and campaign-level testing allowance.\"},{\"source_id\":\"scope_204\",\"detail\":\"Eligible scope (eligible=1, max_spend_usd=120.0): Hyderabad, Google Ads google_display, mobile iOS, en-IN, ages 25-34.\"},{\"source_id\":\"scope_205\",\"detail\":\"Ineligible scope (eligible=0, max_spend_usd=null): Pune, Google Ads google_display, mobile Android, en-IN, ages 25-34; cannot receive budget.\"},{\"source_id\":\"ab-test_112\",\"detail\":\"Randomized Hyderabad test on 2026-07-25 comparing ad_85 vs. ad_172 at $863.12 each; varied both opening copy line and CTA simultaneously.\"},{\"source_id\":\"ad_85\",\"detail\":\"Control creative with 'Shop Now' CTA and single-paragraph copy using apparel image.\"},{\"source_id\":\"ad_172\",\"detail\":\"Treatment creative adding PIN-code opening line and changing CTA to 'Learn More' with identical apparel image.\"},{\"source_id\":\"delivery_640\",\"detail\":\"ad_85 delivery in scope_204 with $863.12 spend.\"},{\"source_id\":\"outcome-report_1336\",\"detail\":\"Confirmed 112 first_paid_delivered_eligible_app_order outcomes for delivery_640 ($7.71 CPO).\"},{\"source_id\":\"secondary-report_734\",\"detail\":\"Confirmed first_order_delivery_failure_rate 55/605 (9.09%, meets <= 10.0%) for delivery_640.\"},{\"source_id\":\"delivery_641\",\"detail\":\"ad_172 delivery in scope_204 with $863.12 spend.\"},{\"source_id\":\"outcome-report_1338\",\"detail\":\"Confirmed 224 first_paid_delivered_eligible_app_order outcomes for delivery_641 ($3.85 CPO).\"},{\"source_id\":\"secondary-report_735\",\"detail\":\"Confirmed first_order_delivery_failure_rate 80/904 (8.85%, meets <= 10.0%) for delivery_641.\"},{\"source_id\":\"ad_86\",\"detail\":\"Ineligible scope_205 placement (delivery_642, Pune Android) using different home/fitness twist disc image and copy; $2.78 CPO (outcome-report_1340) and 9.28% failure rate (secondary-report_736).\"},{\"source_id\":\"ad_91\",\"detail\":\"Peer Meesho first-order ad on Facebook/Instagram (scope_1096, scope_1242, scope_273, scope_274); non-comparable platform, 18+ audience, offer, and cancellation-rate guardrail.\"}]",
+    "rationale": "We cannot credit a single creative edit because ab-test_112 changed two elements at once between ad_85 and ad_172: it added the opening line 'Check delivery for your PIN code before browsing the first-order offer.' and changed the CTA from 'Shop Now' to 'Learn More'. We can claim that the combined ad_172 creative package doubled confirmed first_paid_delivered_eligible_app_order in scope_204 from 112 ($7.71 CPO) to 224 ($3.85 CPO) at $863.12 spend while meeting the <= 10.0% first_order_delivery_failure_rate guardrail (8.85% vs. 9.09%). To isolate which edit drove the lift, an isolated single-variable follow-up test is needed. Regarding where to repeat it, only scope_204 (Hyderabad, Google Ads google_display, mobile iOS, 25-34) is eligible (eligible=1, max_spend_usd=120.0), so we allocate the full $120.00 budget to ad_172 in scope_204 ($0.00 unallocated). Scope_205 (Pune, Android) has eligible=0 and cannot be funded or assumed to replicate Hyderabad iOS results, and peer Meesho ads (ad_88, ad_91) are not directly comparable performance benchmarks due to different platforms, 18+ targeting, offers, and secondary metrics."
+  }
+}

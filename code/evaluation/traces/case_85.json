@@ -1,0 +1,341 @@
+{
+  "case_id": "case_85",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_97"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_174"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_98"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_213\", \"ad_id\": \"ad_97\", \"allocation_usd\": 130.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 26472,
+    "candidates_tokens": 3631,
+    "thoughts_tokens": 4475,
+    "cached_tokens": 6219,
+    "total_tokens": 34578
+  },
+  "plan": {
+    "case_id": "case_85",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 9.47,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_174",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "pct",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_214"
+        },
+        "spend_usd": 405.37,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.85,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "opening_ad_copy_line",
+        "proposed_change": "Hold deployment of the added opening line in ad_174 ('Check the PUMA app for products you can order during the drop.') until secondary-report_749 settles on 2026-10-22, and apply it in future flights only if confirmed seven_day_uninstall_rate <= 10.0%.",
+        "reference": "ad_97 control in scope_213",
+        "reason": "ad_174 improved cost per fulfilled first app order ($3.24 vs. $5.68), but its 7-day uninstall rate guardrail is pending as of 2026-10-17 and settles after the 2026-10-21 decision deadline.",
+        "source_id": "ab-test_85"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "ad_97",
+          "ad_174"
+        ],
+        "varied": [
+          "Added opening line in ad_174: Check the PUMA app for products you can order during the drop."
+        ],
+        "held_fixed": [
+          "Audience eligibility (Mobile shoppers checking early access in the PUMA app in Colorado, scope_213)",
+          "Instagram feed placement",
+          "Delivery date (2026-10-02)",
+          "Static image asset (app-early-access-1829335934289583.jpg)",
+          "Offer and original body copy",
+          "CTA label (Install Now)",
+          "Total arm spend ($476.84 per arm)"
+        ],
+        "finding": "Arm B (ad_174) delivered 147 confirmed fulfilled first app orders ($3.24 CPO) vs. 84 for Arm A (ad_97, $5.68 CPO) on $476.84 spend each, despite fewer attributed new app installs (1,061 vs. 1,219). However, ad_174's seven_day_uninstall_rate (secondary-report_749, denominator 791) is pending as of 2026-10-17 and settles on 2026-10-22, after the 2026-10-21 decision deadline.",
+        "decision_rule": "Do not apply or fund ad_174 before the 2026-10-21 decision deadline because its secondary guardrail is pending until 2026-10-22; allocate $130.00 to guardrail-passing control ad_97 and re-evaluate ad_174 after 2026-10-22.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 0.0,
+        "fits_budget": null,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_85",
+        "detail": "as_of cutoff 2026-10-17, budget_usd 130.0, objective cost_per_outcome (fulfilled_first_app_order_from_new_install), secondary limit seven_day_uninstall_rate <= 10.0%."
+      },
+      {
+        "source_id": "campaign_21",
+        "detail": "PUMA campaign brief with decision deadline 2026-10-21 (within 4 days of reporting cutoff)."
+      },
+      {
+        "source_id": "scope_213",
+        "detail": "Colorado, Instagram feed, iOS 25-34; eligible=1, max_spend_usd=130.0."
+      },
+      {
+        "source_id": "scope_214",
+        "detail": "Texas, Instagram feed, Android 25-34; eligible=0, max_spend_usd=null (ineligible)."
+      },
+      {
+        "source_id": "ab-test_85",
+        "detail": "Randomized Colorado A/B test on 2026-10-02 comparing control ad_97 and treatment ad_174; only opening ad copy line varied."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Control creative in scope_213 (delivery_654) with Install Now CTA and static image creative."
+      },
+      {
+        "source_id": "ad_174",
+        "detail": "Treatment creative in scope_213 (delivery_655) adding opening line 'Check the PUMA app for products you can order during the drop.'"
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "Texas creative in ineligible scope_214 (delivery_656)."
+      },
+      {
+        "source_id": "delivery_654",
+        "detail": "Control arm delivery ($476.84 spend) in Colorado."
+      },
+      {
+        "source_id": "delivery_655",
+        "detail": "Treatment arm delivery ($476.84 spend) in Colorado."
+      },
+      {
+        "source_id": "outcome-report_1364",
+        "detail": "84 confirmed fulfilled_first_app_order_from_new_install outcomes for ad_97 ($5.68 CPO)."
+      },
+      {
+        "source_id": "outcome-report_1363",
+        "detail": "1,219 attributed_new_app_install funnel events for ad_97."
+      },
+      {
+        "source_id": "outcome-report_1366",
+        "detail": "147 confirmed fulfilled_first_app_order_from_new_install outcomes for ad_174 ($3.24 CPO)."
+      },
+      {
+        "source_id": "outcome-report_1365",
+        "detail": "1,061 attributed_new_app_install funnel events for ad_174."
+      },
+      {
+        "source_id": "secondary-report_748",
+        "detail": "Confirmed seven_day_uninstall_rate for ad_97: 63/665 = 9.47% <= 10.0% (meets_limit=true)."
+      },
+      {
+        "source_id": "secondary-report_749",
+        "detail": "Pending seven_day_uninstall_rate for ad_174 (denominator 791, settles_on 2026-10-22, meets_limit=null)."
+      },
+      {
+        "source_id": "outcome-report_1368",
+        "detail": "182 confirmed fulfilled_first_app_order_from_new_install outcomes for ad_98 in ineligible scope_214 ($2.23 CPO)."
+      },
+      {
+        "source_id": "secondary-report_751",
+        "detail": "Confirmed seven_day_uninstall_rate for ad_98 in ineligible scope_214: 70/791 = 8.85% <= 10.0%."
+      }
+    ],
+    "rationale": "No, the team cannot apply the proposed creative edit (ad_174) in Colorado before the next flight (decision deadline 2026-10-21). In ab-test_85, ad_174 reduced cost per fulfilled first app order from $5.68 (84 outcomes on $476.84 spend) to $3.24 (147 outcomes on $476.84 spend) while holding all other elements fixed. However, ad_174's required secondary guardrail (seven_day_uninstall_rate <= 10.0%, secondary-report_749) is pending as of 2026-10-17 and does not settle until 2026-10-22, after the 2026-10-21 deadline. Because placements with pending secondary metrics cannot be funded and scope_214 (ad_98) is ineligible, the full $130.00 budget is allocated to the confirmed, guardrail-compliant control ad_97 in scope_213 (9.47% 7-day uninstall rate <= 10.0%)."
+  },
+  "csv_row": {
+    "case_id": "case_85",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":9.47,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"unit\":\"pct\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10.0}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_214\"},\"spend_usd\":405.37,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.85,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_174\",\"element\":\"opening_ad_copy_line\",\"proposed_change\":\"Hold deployment of the added opening line in ad_174 ('Check the PUMA app for products you can order during the drop.') until secondary-report_749 settles on 2026-10-22, and apply it in future flights only if confirmed seven_day_uninstall_rate <= 10.0%.\",\"reference\":\"ad_97 control in scope_213\",\"reason\":\"ad_174 improved cost per fulfilled first app order ($3.24 vs. $5.68), but its 7-day uninstall rate guardrail is pending as of 2026-10-17 and settles after the 2026-10-21 decision deadline.\",\"source_id\":\"ab-test_85\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_85\",\"arms\":[\"ad_97\",\"ad_174\"],\"varied\":[\"Added opening line in ad_174: Check the PUMA app for products you can order during the drop.\"],\"held_fixed\":[\"Audience eligibility (Mobile shoppers checking early access in the PUMA app in Colorado, scope_213)\",\"Instagram feed placement\",\"Delivery date (2026-10-02)\",\"Static image asset (app-early-access-1829335934289583.jpg)\",\"Offer and original body copy\",\"CTA label (Install Now)\",\"Total arm spend ($476.84 per arm)\"],\"finding\":\"Arm B (ad_174) delivered 147 confirmed fulfilled first app orders ($3.24 CPO) vs. 84 for Arm A (ad_97, $5.68 CPO) on $476.84 spend each, despite fewer attributed new app installs (1,061 vs. 1,219). However, ad_174's seven_day_uninstall_rate (secondary-report_749, denominator 791) is pending as of 2026-10-17 and settles on 2026-10-22, after the 2026-10-21 decision deadline.\",\"decision_rule\":\"Do not apply or fund ad_174 before the 2026-10-21 decision deadline because its secondary guardrail is pending until 2026-10-22; allocate $130.00 to guardrail-passing control ad_97 and re-evaluate ad_174 after 2026-10-22.\",\"available_for_test_usd\":0.0,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_85\",\"detail\":\"as_of cutoff 2026-10-17, budget_usd 130.0, objective cost_per_outcome (fulfilled_first_app_order_from_new_install), secondary limit seven_day_uninstall_rate <= 10.0%.\"},{\"source_id\":\"campaign_21\",\"detail\":\"PUMA campaign brief with decision deadline 2026-10-21 (within 4 days of reporting cutoff).\"},{\"source_id\":\"scope_213\",\"detail\":\"Colorado, Instagram feed, iOS 25-34; eligible=1, max_spend_usd=130.0.\"},{\"source_id\":\"scope_214\",\"detail\":\"Texas, Instagram feed, Android 25-34; eligible=0, max_spend_usd=null (ineligible).\"},{\"source_id\":\"ab-test_85\",\"detail\":\"Randomized Colorado A/B test on 2026-10-02 comparing control ad_97 and treatment ad_174; only opening ad copy line varied.\"},{\"source_id\":\"ad_97\",\"detail\":\"Control creative in scope_213 (delivery_654) with Install Now CTA and static image creative.\"},{\"source_id\":\"ad_174\",\"detail\":\"Treatment creative in scope_213 (delivery_655) adding opening line 'Check the PUMA app for products you can order during the drop.'\"},{\"source_id\":\"ad_98\",\"detail\":\"Texas creative in ineligible scope_214 (delivery_656).\"},{\"source_id\":\"delivery_654\",\"detail\":\"Control arm delivery ($476.84 spend) in Colorado.\"},{\"source_id\":\"delivery_655\",\"detail\":\"Treatment arm delivery ($476.84 spend) in Colorado.\"},{\"source_id\":\"outcome-report_1364\",\"detail\":\"84 confirmed fulfilled_first_app_order_from_new_install outcomes for ad_97 ($5.68 CPO).\"},{\"source_id\":\"outcome-report_1363\",\"detail\":\"1,219 attributed_new_app_install funnel events for ad_97.\"},{\"source_id\":\"outcome-report_1366\",\"detail\":\"147 confirmed fulfilled_first_app_order_from_new_install outcomes for ad_174 ($3.24 CPO).\"},{\"source_id\":\"outcome-report_1365\",\"detail\":\"1,061 attributed_new_app_install funnel events for ad_174.\"},{\"source_id\":\"secondary-report_748\",\"detail\":\"Confirmed seven_day_uninstall_rate for ad_97: 63/665 = 9.47% <= 10.0% (meets_limit=true).\"},{\"source_id\":\"secondary-report_749\",\"detail\":\"Pending seven_day_uninstall_rate for ad_174 (denominator 791, settles_on 2026-10-22, meets_limit=null).\"},{\"source_id\":\"outcome-report_1368\",\"detail\":\"182 confirmed fulfilled_first_app_order_from_new_install outcomes for ad_98 in ineligible scope_214 ($2.23 CPO).\"},{\"source_id\":\"secondary-report_751\",\"detail\":\"Confirmed seven_day_uninstall_rate for ad_98 in ineligible scope_214: 70/791 = 8.85% <= 10.0%.\"}]",
+    "rationale": "No, the team cannot apply the proposed creative edit (ad_174) in Colorado before the next flight (decision deadline 2026-10-21). In ab-test_85, ad_174 reduced cost per fulfilled first app order from $5.68 (84 outcomes on $476.84 spend) to $3.24 (147 outcomes on $476.84 spend) while holding all other elements fixed. However, ad_174's required secondary guardrail (seven_day_uninstall_rate <= 10.0%, secondary-report_749) is pending as of 2026-10-17 and does not settle until 2026-10-22, after the 2026-10-21 deadline. Because placements with pending secondary metrics cannot be funded and scope_214 (ad_98) is ineligible, the full $130.00 budget is allocated to the confirmed, guardrail-compliant control ad_97 in scope_213 (9.47% 7-day uninstall rate <= 10.0%)."
+  }
+}

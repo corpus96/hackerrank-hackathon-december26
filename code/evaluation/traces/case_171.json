@@ -1,0 +1,188 @@
+{
+  "case_id": "case_171",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_67"
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_68"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2058"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2059"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1151\", \"ad_id\": \"ad_68\", \"allocation_usd\": 145.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 11579,
+    "candidates_tokens": 947,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 12526
+  },
+  "plan": {
+    "case_id": "case_171",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "spend_usd": 546.98,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1151",
+        "detail": "Eligible scope in Greater London"
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Winning ad variant featuring retailer availability"
+      },
+      {
+        "source_id": "secondary-report_2114",
+        "detail": "Stock cancellation rate 6.0% meets limit"
+      }
+    ],
+    "rationale": "Ad 68 is funded under scope 1151 because it meets the secondary limit and achieves a cost of $4.60 per outcome. Retailer availability is featured before the festive montage."
+  },
+  "csv_row": {
+    "case_id": "case_171",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1151\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1151\"},\"spend_usd\":546.98,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.0,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1151\",\"detail\":\"Eligible scope in Greater London\"},{\"source_id\":\"ad_68\",\"detail\":\"Winning ad variant featuring retailer availability\"},{\"source_id\":\"secondary-report_2114\",\"detail\":\"Stock cancellation rate 6.0% meets limit\"}]",
+    "rationale": "Ad 68 is funded under scope 1151 because it meets the secondary limit and achieves a cost of $4.60 per outcome. Retailer availability is featured before the festive montage."
+  }
+}

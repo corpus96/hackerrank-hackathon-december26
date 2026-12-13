@@ -1,0 +1,342 @@
+{
+  "case_id": "case_100",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_127"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_128"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_129"
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2378"
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2379"
+      },
+      "error": "TOOL_BUDGET_EXCEEDED: max 8 tool calls reached; finalize now."
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2380"
+      },
+      "error": "TOOL_BUDGET_EXCEEDED: max 8 tool calls reached; finalize now."
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 3,
+    "prompt_tokens": 21422,
+    "candidates_tokens": 4284,
+    "thoughts_tokens": 5802,
+    "cached_tokens": 3358,
+    "total_tokens": 31508
+  },
+  "plan": {
+    "case_id": "case_100",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "allocation_usd": 95.0
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.98,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.27,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.62,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_129",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.38,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 15.38,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_128",
+        "element": "opening_shot_00:00-00:02",
+        "proposed_change": "Create a single-variable test comparing an isolated first-flavor opening shot holding on one featured Creme Bar during 00:00-00:02 against the existing rapid two-flavor switch (00:00-00:01 Salted Caramel to 00:01-00:02 Affogato in ad_128/ad_129) or the 00:00-00:03 lifestyle bite opening in ad_127.",
+        "reference": "ad_128 00:00-00:01 Salted Caramel bar and 00:01-00:02 Affogato bar; ad_127 00:00-00:03 lifestyle shot and 00:11-00:14 two-bar shot",
+        "reason": "Existing ads do not isolate a single first-flavor shot and existing performance across ad_127 and ad_128 is confounded by scope, device, video length (15s vs 6s), and copy.",
+        "source_id": "ad_128"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "control_existing_opening_shot",
+          "treatment_isolated_first_flavor_shot"
+        ],
+        "varied": [
+          "opening_shot_00:00-00:02"
+        ],
+        "held_fixed": [
+          "scope_1383_audience_platform_device",
+          "video_length",
+          "ad_copy",
+          "cta_shop_now",
+          "end_card_00:03-00:05"
+        ],
+        "finding": "No completed A/B tests exist as of 2026-05-05 and the proposed test is awaiting approval, so it does not affect today's $160.00 rollout allocation.",
+        "decision_rule": "Once approved and funded separately (e.g., under campaign_27 testing allowance up to USD 310), run a 50/50 split in one scope such as scope_1383 and adopt the isolated first-flavor shot only if it lowers confirmed cost per retained order while maintaining featured_bar_substitution_rate <= 10.0%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 0.0,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_100",
+        "detail": "Budget $160.00, as_of 2026-05-05, objective cost_per_outcome for retained_order_with_featured_creme_bar, secondary rule featured_bar_substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "campaign_27",
+        "detail": "Campaign brief defines qualifying outcome as paid, fulfilled orders retaining a featured Creme Bar after returns and substitutions, with USD 620 total budget and up to USD 310 testing allowance."
+      },
+      {
+        "source_id": "scope_1383",
+        "detail": "US Northeast Facebook Feed mobile iOS 35-44, eligible=1, max_spend_usd=160.0."
+      },
+      {
+        "source_id": "scope_1384",
+        "detail": "US Midwest Facebook Feed tablet Android 35-44, eligible=1, max_spend_usd=160.0."
+      },
+      {
+        "source_id": "ad-limit_494",
+        "detail": "Caps ad_127 in scope_1383 at $95.00 signed spend clearance."
+      },
+      {
+        "source_id": "ad-limit_495",
+        "detail": "Caps ad_128 in scope_1384 at $90.00 signed spend clearance."
+      },
+      {
+        "source_id": "outcome-report_4992",
+        "detail": "ad_127 delivery_2378 confirmed 140 retained orders on $661.71 spend ($4.73 cost per outcome)."
+      },
+      {
+        "source_id": "secondary-report_2389",
+        "detail": "ad_127 delivery_2378 confirmed 7.98% substitution rate (65/815), meets <= 10.0% limit."
+      },
+      {
+        "source_id": "outcome-report_4994",
+        "detail": "ad_128 delivery_2379 confirmed 91 retained orders on $661.71 spend ($7.27 cost per outcome)."
+      },
+      {
+        "source_id": "secondary-report_2390",
+        "detail": "ad_128 delivery_2379 confirmed 7.62% substitution rate (64/840), meets <= 10.0% limit."
+      },
+      {
+        "source_id": "outcome-report_4996",
+        "detail": "ad_129 delivery_2380 confirmed 196 retained orders on $661.71 spend ($3.38 cost per outcome)."
+      },
+      {
+        "source_id": "secondary-report_2391",
+        "detail": "ad_129 delivery_2380 confirmed 15.38% substitution rate (78/507), fails <= 10.0% limit."
+      },
+      {
+        "source_id": "ad_127",
+        "detail": "15s video opens on woman holding/eating bar at 00:00-00:03 and shows two Creme Bars at 00:11-00:14 with Affogato-only copy."
+      },
+      {
+        "source_id": "ad_128",
+        "detail": "6s video switches from Salted Caramel at 00:00-00:01 to Affogato at 00:01-00:02 with copy mentioning Salted Caramel or Affogato."
+      },
+      {
+        "source_id": "ad_129",
+        "detail": "Uses the same 6s video as ad_128 with copy 'Salted Caramel or Affogato? Take your pick.'"
+      }
+    ],
+    "rationale": "Allocate $95.00 to ad_127 in scope_1383 (US Northeast) and $65.00 to ad_128 in scope_1384 (US Midwest), leaving $0.00 unallocated. ad_129 in scope_1383 is excluded because its confirmed featured_bar_substitution_rate is 15.38%, violating the <= 10.0% guardrail despite its $3.38 cost per retained order. Between compliant placements, ad_127 achieves a lower confirmed cost per retained order ($4.73 vs. $7.27 for ad_128) and passes the substitution guardrail (7.98% <= 10.0%), so it receives its full $95.00 clearance cap (ad-limit_494), with the remaining $65.00 placed on ad_128 in scope_1384 (7.62% substitution rate, within ad-limit_495's $90.00 cap). The awaiting-approval creative comparison should not change today's $160.00 rollout spend because no A/B test is completed or approved. Existing ads do not isolate a first-flavor opening shot (ad_128/ad_129 switch flavors between 00:00-00:02 and ad_127 opens on a lifestyle shot at 00:00-00:03), so once separately approved and funded, run a single-variable A/B test within one scope holding copy, video length, and CTA fixed while varying only the 00:00-00:02 opening shot."
+  },
+  "csv_row": {
+    "case_id": "case_100",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1383\"},\"allocation_usd\":95.0},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1384\"},\"allocation_usd\":65.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1383\"},\"spend_usd\":661.71,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.73,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.98,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1384\"},\"spend_usd\":661.71,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.27,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.62,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_129\",\"scope\":{\"scope_id\":\"scope_1383\"},\"spend_usd\":661.71,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.38,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":15.38,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_128\",\"element\":\"opening_shot_00:00-00:02\",\"proposed_change\":\"Create a single-variable test comparing an isolated first-flavor opening shot holding on one featured Creme Bar during 00:00-00:02 against the existing rapid two-flavor switch (00:00-00:01 Salted Caramel to 00:01-00:02 Affogato in ad_128/ad_129) or the 00:00-00:03 lifestyle bite opening in ad_127.\",\"reference\":\"ad_128 00:00-00:01 Salted Caramel bar and 00:01-00:02 Affogato bar; ad_127 00:00-00:03 lifestyle shot and 00:11-00:14 two-bar shot\",\"reason\":\"Existing ads do not isolate a single first-flavor shot and existing performance across ad_127 and ad_128 is confounded by scope, device, video length (15s vs 6s), and copy.\",\"source_id\":\"ad_128\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control_existing_opening_shot\",\"treatment_isolated_first_flavor_shot\"],\"varied\":[\"opening_shot_00:00-00:02\"],\"held_fixed\":[\"scope_1383_audience_platform_device\",\"video_length\",\"ad_copy\",\"cta_shop_now\",\"end_card_00:03-00:05\"],\"finding\":\"No completed A/B tests exist as of 2026-05-05 and the proposed test is awaiting approval, so it does not affect today's $160.00 rollout allocation.\",\"decision_rule\":\"Once approved and funded separately (e.g., under campaign_27 testing allowance up to USD 310), run a 50/50 split in one scope such as scope_1383 and adopt the isolated first-flavor shot only if it lowers confirmed cost per retained order while maintaining featured_bar_substitution_rate <= 10.0%.\",\"estimated_cost_usd\":null,\"available_for_test_usd\":0.0,\"fits_budget\":null,\"fits_deadline\":null}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_100\",\"detail\":\"Budget $160.00, as_of 2026-05-05, objective cost_per_outcome for retained_order_with_featured_creme_bar, secondary rule featured_bar_substitution_rate <= 10.0%.\"},{\"source_id\":\"campaign_27\",\"detail\":\"Campaign brief defines qualifying outcome as paid, fulfilled orders retaining a featured Creme Bar after returns and substitutions, with USD 620 total budget and up to USD 310 testing allowance.\"},{\"source_id\":\"scope_1383\",\"detail\":\"US Northeast Facebook Feed mobile iOS 35-44, eligible=1, max_spend_usd=160.0.\"},{\"source_id\":\"scope_1384\",\"detail\":\"US Midwest Facebook Feed tablet Android 35-44, eligible=1, max_spend_usd=160.0.\"},{\"source_id\":\"ad-limit_494\",\"detail\":\"Caps ad_127 in scope_1383 at $95.00 signed spend clearance.\"},{\"source_id\":\"ad-limit_495\",\"detail\":\"Caps ad_128 in scope_1384 at $90.00 signed spend clearance.\"},{\"source_id\":\"outcome-report_4992\",\"detail\":\"ad_127 delivery_2378 confirmed 140 retained orders on $661.71 spend ($4.73 cost per outcome).\"},{\"source_id\":\"secondary-report_2389\",\"detail\":\"ad_127 delivery_2378 confirmed 7.98% substitution rate (65/815), meets <= 10.0% limit.\"},{\"source_id\":\"outcome-report_4994\",\"detail\":\"ad_128 delivery_2379 confirmed 91 retained orders on $661.71 spend ($7.27 cost per outcome).\"},{\"source_id\":\"secondary-report_2390\",\"detail\":\"ad_128 delivery_2379 confirmed 7.62% substitution rate (64/840), meets <= 10.0% limit.\"},{\"source_id\":\"outcome-report_4996\",\"detail\":\"ad_129 delivery_2380 confirmed 196 retained orders on $661.71 spend ($3.38 cost per outcome).\"},{\"source_id\":\"secondary-report_2391\",\"detail\":\"ad_129 delivery_2380 confirmed 15.38% substitution rate (78/507), fails <= 10.0% limit.\"},{\"source_id\":\"ad_127\",\"detail\":\"15s video opens on woman holding/eating bar at 00:00-00:03 and shows two Creme Bars at 00:11-00:14 with Affogato-only copy.\"},{\"source_id\":\"ad_128\",\"detail\":\"6s video switches from Salted Caramel at 00:00-00:01 to Affogato at 00:01-00:02 with copy mentioning Salted Caramel or Affogato.\"},{\"source_id\":\"ad_129\",\"detail\":\"Uses the same 6s video as ad_128 with copy 'Salted Caramel or Affogato? Take your pick.'\"}]",
+    "rationale": "Allocate $95.00 to ad_127 in scope_1383 (US Northeast) and $65.00 to ad_128 in scope_1384 (US Midwest), leaving $0.00 unallocated. ad_129 in scope_1383 is excluded because its confirmed featured_bar_substitution_rate is 15.38%, violating the <= 10.0% guardrail despite its $3.38 cost per retained order. Between compliant placements, ad_127 achieves a lower confirmed cost per retained order ($4.73 vs. $7.27 for ad_128) and passes the substitution guardrail (7.98% <= 10.0%), so it receives its full $95.00 clearance cap (ad-limit_494), with the remaining $65.00 placed on ad_128 in scope_1384 (7.62% substitution rate, within ad-limit_495's $90.00 cap). The awaiting-approval creative comparison should not change today's $160.00 rollout spend because no A/B test is completed or approved. Existing ads do not isolate a first-flavor opening shot (ad_128/ad_129 switch flavors between 00:00-00:02 and ad_127 opens on a lifestyle shot at 00:00-00:03), so once separately approved and funded, run a single-variable A/B test within one scope holding copy, video length, and CTA fixed while varying only the 00:00-00:02 opening shot."
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "case_id": "case_333",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": true,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1413\", \"ad_id\": \"ad_72\", \"allocation_usd\": 85.0}, {\"scope_id\": \"scope_1414\", \"ad_id\": \"ad_71\", \"allocation_usd\": 65.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 16620,
+    "candidates_tokens": 2320,
+    "thoughts_tokens": 0,
+    "cached_tokens": 1468,
+    "total_tokens": 18940
+  },
+  "plan": {
+    "case_id": "case_333",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1413"
+        },
+        "allocation_usd": 85.0
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1414"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1413"
+        },
+        "spend_usd": 677.65,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1414"
+        },
+        "spend_usd": 677.65,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.09,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "headline",
+        "proposed_change": "Test showing the correct parlour name first to check if location errors drop",
+        "reference": null,
+        "reason": "Draft creative question is awaiting test approval",
+        "source_id": "campaign_16"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_71",
+          "ad_72"
+        ],
+        "varied": [
+          "parlour name order"
+        ],
+        "held_fixed": [
+          "channel",
+          "device"
+        ],
+        "finding": null,
+        "decision_rule": "Adopt parlour name order variant if invalid campaign code rate drops below baseline",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_550",
+        "detail": "Signed spend clearance of 85.0 USD for ad_72"
+      },
+      {
+        "source_id": "ad-limit_551",
+        "detail": "Signed spend clearance of 65.0 USD for ad_71"
+      }
+    ],
+    "rationale": "Allocated the remaining $150 budget entirely across active ad limits for ad_72 ($85) and ad_71 ($65), leaving $0 for next week and for the pending creative test until approved."
+  },
+  "csv_row": {
+    "case_id": "case_333",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1413\"},\"allocation_usd\":85.0},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1414\"},\"allocation_usd\":65.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1413\"},\"spend_usd\":677.65,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.0,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1414\"},\"spend_usd\":677.65,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.09,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"element\":\"headline\",\"proposed_change\":\"Test showing the correct parlour name first to check if location errors drop\",\"reason\":\"Draft creative question is awaiting test approval\",\"source_id\":\"campaign_16\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_71\",\"ad_72\"],\"varied\":[\"parlour name order\"],\"held_fixed\":[\"channel\",\"device\"],\"finding\":null,\"decision_rule\":\"Adopt parlour name order variant if invalid campaign code rate drops below baseline\",\"estimated_cost_usd\":null,\"available_for_test_usd\":null,\"fits_budget\":null,\"fits_deadline\":null}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_550\",\"detail\":\"Signed spend clearance of 85.0 USD for ad_72\"},{\"source_id\":\"ad-limit_551\",\"detail\":\"Signed spend clearance of 65.0 USD for ad_71\"}]",
+    "rationale": "Allocated the remaining $150 budget entirely across active ad limits for ad_72 ($85) and ad_71 ($65), leaving $0 for next week and for the pending creative test until approved."
+  }
+}

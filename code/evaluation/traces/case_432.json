@@ -1,0 +1,217 @@
+{
+  "case_id": "case_432",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_21"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_23"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_552\", \"ad_id\": \"ad_23\", \"allocation_usd\": 67.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 12403,
+    "candidates_tokens": 1686,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 14089
+  },
+  "plan": {
+    "case_id": "case_432",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_552"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_552"
+        },
+        "spend_usd": 406.6,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.13,
+          "unit": "USD per confirmed free-gift claim",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.06,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_552"
+        },
+        "spend_usd": 342.35,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD per confirmed free-gift claim",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.97,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "visual_and_copy",
+        "proposed_change": "Propose an isolated follow-up creative test for ad_21 due to zero settled confirmed claims.",
+        "reference": "media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4",
+        "reason": "Current cohort settled with zero confirmed claims.",
+        "source_id": "ad_21"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_552",
+        "detail": "Target scope for Greater London mobile iOS"
+      },
+      {
+        "source_id": "ad_23",
+        "detail": "Winning ad variant with USD 8.13 outcome cost"
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Underperforming ad with zero confirmed claims"
+      },
+      {
+        "source_id": "delivery_1155",
+        "detail": "Delivery line for ad_23 with confirmed outcomes"
+      },
+      {
+        "source_id": "delivery_1154",
+        "detail": "Delivery line for ad_21 with pending outcome count"
+      },
+      {
+        "source_id": "ad-limit_112",
+        "detail": "Approved delivery ceiling of USD 67.0"
+      }
+    ],
+    "rationale": "Ad 21 recorded zero confirmed claims despite high claim starts, resulting in an unavailable cost per outcome. Per account instructions, we recommend testing a revised creative for ad_21 while allocating the remaining USD 67.0 budget ceiling to the winning ad_23 placement."
+  },
+  "csv_row": {
+    "case_id": "case_432",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_552\"},\"allocation_usd\":67.0}]",
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_552\"},\"spend_usd\":406.6,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.13,\"unit\":\"USD per confirmed free-gift claim\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.06,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_552\"},\"spend_usd\":342.35,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD per confirmed free-gift claim\",\"status\":\"pending\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.97,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"visual_and_copy\",\"proposed_change\":\"Propose an isolated follow-up creative test for ad_21 due to zero settled confirmed claims.\",\"reference\":\"media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4\",\"reason\":\"Current cohort settled with zero confirmed claims.\",\"source_id\":\"ad_21\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_552\",\"detail\":\"Target scope for Greater London mobile iOS\"},{\"source_id\":\"ad_23\",\"detail\":\"Winning ad variant with USD 8.13 outcome cost\"},{\"source_id\":\"ad_21\",\"detail\":\"Underperforming ad with zero confirmed claims\"},{\"source_id\":\"delivery_1155\",\"detail\":\"Delivery line for ad_23 with confirmed outcomes\"},{\"source_id\":\"delivery_1154\",\"detail\":\"Delivery line for ad_21 with pending outcome count\"},{\"source_id\":\"ad-limit_112\",\"detail\":\"Approved delivery ceiling of USD 67.0\"}]",
+    "rationale": "Ad 21 recorded zero confirmed claims despite high claim starts, resulting in an unavailable cost per outcome. Per account instructions, we recommend testing a revised creative for ad_21 while allocating the remaining USD 67.0 budget ceiling to the winning ad_23 placement."
+  }
+}

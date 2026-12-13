@@ -1,0 +1,164 @@
+{
+  "case_id": "case_535",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_605\", \"ad_id\": \"ad_63\", \"allocation_usd\": 70.0}, {\"scope_id\": \"scope_605\", \"ad_id\": \"ad_64\", \"allocation_usd\": 70.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 8683,
+    "candidates_tokens": 1447,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 10130
+  },
+  "plan": {
+    "case_id": "case_535",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "spend_usd": 99.16,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.31,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_605"
+        },
+        "spend_usd": 99.16,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.0,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_605",
+        "detail": "Eligible mobile iOS scope"
+      },
+      {
+        "source_id": "ad-limit_118",
+        "detail": "Approved spending ceiling for ad_64"
+      },
+      {
+        "source_id": "delivery_1235",
+        "detail": "Delivery line for ad_63 with 21 confirmed outcomes"
+      },
+      {
+        "source_id": "delivery_1236",
+        "detail": "Delivery line for ad_64 with 12 confirmed outcomes"
+      }
+    ],
+    "rationale": "Both ad_63 and ad_64 have proven performance exceeding 10 confirmed qualifying outcomes and satisfying secondary eligibility rate limits. Allocating $70.00 to ad_63 and $70.00 to ad_64 fully utilizes the remaining $140.00 budget."
+  },
+  "csv_row": {
+    "case_id": "case_535",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_605\"},\"allocation_usd\":70.0},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_605\"},\"allocation_usd\":70.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_605\"},\"spend_usd\":99.16,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.31,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_605\"},\"spend_usd\":99.16,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.0,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_605\",\"detail\":\"Eligible mobile iOS scope\"},{\"source_id\":\"ad-limit_118\",\"detail\":\"Approved spending ceiling for ad_64\"},{\"source_id\":\"delivery_1235\",\"detail\":\"Delivery line for ad_63 with 21 confirmed outcomes\"},{\"source_id\":\"delivery_1236\",\"detail\":\"Delivery line for ad_64 with 12 confirmed outcomes\"}]",
+    "rationale": "Both ad_63 and ad_64 have proven performance exceeding 10 confirmed qualifying outcomes and satisfying secondary eligibility rate limits. Allocating $70.00 to ad_63 and $70.00 to ad_64 fully utilizes the remaining $140.00 budget."
+  }
+}

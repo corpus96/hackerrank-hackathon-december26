@@ -1,0 +1,195 @@
+{
+  "case_id": "case_371",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_75"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1261\", \"allocation_usd\": 155.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 20986,
+    "candidates_tokens": 1280,
+    "thoughts_tokens": 0,
+    "cached_tokens": 2013,
+    "total_tokens": 22266
+  },
+  "plan": {
+    "case_id": "case_371",
+    "allocations": [],
+    "unallocated_budget_usd": 155.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "spend_usd": 600.88,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "copy",
+        "proposed_change": "Include commercial incentives and government grant eligibility callouts.",
+        "reference": "media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg",
+        "reason": "Peer ad successfully highlights plug-in van grant eligibility.",
+        "source_id": "ad_78"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "campaign_17",
+        "detail": "Campaign brief success criteria and objectives."
+      },
+      {
+        "source_id": "scope_1261",
+        "detail": "Eligible Greater London scope."
+      },
+      {
+        "source_id": "delivery_2208",
+        "detail": "Delivered strong historical test drive performance."
+      },
+      {
+        "source_id": "outcome-report_4640",
+        "detail": "Confirmed 120 qualifying outcomes."
+      },
+      {
+        "source_id": "secondary-report_2239",
+        "detail": "Confirmed 14.29% no-show rate meeting limit."
+      },
+      {
+        "source_id": "delivery_2211",
+        "detail": "Reference extract for peer benchmarking."
+      },
+      {
+        "source_id": "ad_78",
+        "detail": "Peer ad highlighting £5k grant."
+      },
+      {
+        "source_id": "outcome-report_4647",
+        "detail": "Qualified E-Transit enquiry report."
+      }
+    ],
+    "rationale": "Ford Pro UK delivery_2211 serves as a valid benchmark for engagement targets due to matching audience scopes. We allocate $0 to rollout as scopes are fully exhausted or restricted, leaving the $155.0 budget unallocated. Future creative tests will adopt grant eligibility callouts inspired by peer ad ad_78."
+  },
+  "csv_row": {
+    "case_id": "case_371",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 155,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1261\"},\"spend_usd\":600.88,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"copy\",\"proposed_change\":\"Include commercial incentives and government grant eligibility callouts.\",\"reference\":\"media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg\",\"reason\":\"Peer ad successfully highlights plug-in van grant eligibility.\",\"source_id\":\"ad_78\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"campaign_17\",\"detail\":\"Campaign brief success criteria and objectives.\"},{\"source_id\":\"scope_1261\",\"detail\":\"Eligible Greater London scope.\"},{\"source_id\":\"delivery_2208\",\"detail\":\"Delivered strong historical test drive performance.\"},{\"source_id\":\"outcome-report_4640\",\"detail\":\"Confirmed 120 qualifying outcomes.\"},{\"source_id\":\"secondary-report_2239\",\"detail\":\"Confirmed 14.29% no-show rate meeting limit.\"},{\"source_id\":\"delivery_2211\",\"detail\":\"Reference extract for peer benchmarking.\"},{\"source_id\":\"ad_78\",\"detail\":\"Peer ad highlighting £5k grant.\"},{\"source_id\":\"outcome-report_4647\",\"detail\":\"Qualified E-Transit enquiry report.\"}]",
+    "rationale": "Ford Pro UK delivery_2211 serves as a valid benchmark for engagement targets due to matching audience scopes. We allocate $0 to rollout as scopes are fully exhausted or restricted, leaving the $155.0 budget unallocated. Future creative tests will adopt grant eligibility callouts inspired by peer ad ad_78."
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "case_id": "case_302",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 11225,
+    "candidates_tokens": 1166,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 12391
+  },
+  "plan": {
+    "case_id": "case_302",
+    "allocations": [],
+    "unallocated_budget_usd": 150.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "spend_usd": 896.07,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 9.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "spend_usd": 896.07,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_302",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy_opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media_asset"
+        ],
+        "finding": "Treatment ad ad_181 showed higher outcomes but pending secondary return rate.",
+        "decision_rule": "Secondary metric must be confirmed before deadline.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_302",
+        "detail": "AB test comparison for California soundgear clips ads"
+      },
+      {
+        "source_id": "secondary-report_774",
+        "detail": "Secondary return rate report pending until July 21"
+      },
+      {
+        "source_id": "case_302",
+        "detail": "Case budget and decision deadline parameters"
+      }
+    ],
+    "rationale": "The team cannot apply the creative edit in California before the next flight because the secondary return rate metric for treatment ad ad_181 remains pending past the decision deadline of July 20, 2026. Therefore, no budget is allocated and the unallocated budget remains at $150.0."
+  },
+  "csv_row": {
+    "case_id": "case_302",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 150,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10.0}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_302\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy_opening\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media_asset\"],\"finding\":\"Treatment ad ad_181 showed higher outcomes but pending secondary return rate.\",\"decision_rule\":\"Secondary metric must be confirmed before deadline.\",\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_302\",\"detail\":\"AB test comparison for California soundgear clips ads\"},{\"source_id\":\"secondary-report_774\",\"detail\":\"Secondary return rate report pending until July 21\"},{\"source_id\":\"case_302\",\"detail\":\"Case budget and decision deadline parameters\"}]",
+    "rationale": "The team cannot apply the creative edit in California before the next flight because the secondary return rate metric for treatment ad ad_181 remains pending past the decision deadline of July 20, 2026. Therefore, no budget is allocated and the unallocated budget remains at $150.0."
+  }
+}

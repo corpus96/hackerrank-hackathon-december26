@@ -1,0 +1,157 @@
+{
+  "case_id": "case_227",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_435\", \"ad_id\": \"ad_124\", \"allocation_usd\": 77.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 8604,
+    "candidates_tokens": 1344,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 9948
+  },
+  "plan": {
+    "case_id": "case_227",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_435"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_435"
+        },
+        "spend_usd": 94.21,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "net_value",
+          "value": 427.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.83,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_435"
+        },
+        "spend_usd": 94.21,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.56,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_227",
+        "detail": "Case 227 provides budget and scope parameters."
+      },
+      {
+        "source_id": "scope_435",
+        "detail": "Scope 435 is eligible with max spend 155 USD."
+      },
+      {
+        "source_id": "ad-limit_92",
+        "detail": "Ad limit 92 caps ad 124 spend at 77.00 USD."
+      },
+      {
+        "source_id": "delivery_976",
+        "detail": "Delivery 976 confirms 12 qualifying outcomes."
+      }
+    ],
+    "rationale": "Ad_124 is funded up to its $77.00 ad limit because it achieved 12 confirmed outcomes (surpassing the 10-outcome threshold) and met the return rate limit. Ad_123 has pending outcomes and cannot be funded yet, resulting in $78.00 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_227",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_435\"},\"allocation_usd\":77.0}]",
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_435\"},\"spend_usd\":94.21,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"net_value\",\"value\":427.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.83,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_435\"},\"spend_usd\":94.21,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.56,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_227\",\"detail\":\"Case 227 provides budget and scope parameters.\"},{\"source_id\":\"scope_435\",\"detail\":\"Scope 435 is eligible with max spend 155 USD.\"},{\"source_id\":\"ad-limit_92\",\"detail\":\"Ad limit 92 caps ad 124 spend at 77.00 USD.\"},{\"source_id\":\"delivery_976\",\"detail\":\"Delivery 976 confirms 12 qualifying outcomes.\"}]",
+    "rationale": "Ad_124 is funded up to its $77.00 ad limit because it achieved 12 confirmed outcomes (surpassing the 10-outcome threshold) and met the return rate limit. Ad_123 has pending outcomes and cannot be funded yet, resulting in $78.00 unallocated."
+  }
+}

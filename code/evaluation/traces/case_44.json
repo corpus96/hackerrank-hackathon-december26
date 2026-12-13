@@ -1,0 +1,202 @@
+{
+  "case_id": "case_44",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1380\", \"ad_id\": \"ad_50\", \"allocation_usd\": 125.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 18980,
+    "candidates_tokens": 2781,
+    "thoughts_tokens": 3792,
+    "cached_tokens": 1791,
+    "total_tokens": 25553
+  },
+  "plan": {
+    "case_id": "case_44",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "value": 3624.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.29,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": 3224.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.84,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_44",
+        "detail": "Budget $125.00, objective net_value on retained_eligible_playset_order, secondary limit late_gift_delivery_rate <= 8.0% as of 2026-12-16."
+      },
+      {
+        "source_id": "campaign_11",
+        "detail": "Barnes & Noble Calico Critters campaign targeting US Northeast and Midwest gift shoppers with primary metric net contribution after returns and ad spend."
+      },
+      {
+        "source_id": "scope_1380",
+        "detail": "Eligible scope (US Northeast Instagram Feed mobile iOS 18+) with max_spend_usd 125.0 and no active ad limits."
+      },
+      {
+        "source_id": "ad_50",
+        "detail": "Cozy Cottage playset ad with $22 signed contribution per retained qualifying unit effective 2026-12-15."
+      },
+      {
+        "source_id": "delivery_2374",
+        "detail": "Delivery for ad_50 in scope_1380 with $775.10 spend."
+      },
+      {
+        "source_id": "outcome-report_4984",
+        "detail": "200 confirmed retained_eligible_playset_order outcomes for ad_50 ($4,400.00 gross contribution, $3,624.90 net value)."
+      },
+      {
+        "source_id": "outcome-report_4983",
+        "detail": "420 playset_order_placed funnel events for ad_50 (not used as qualifying outcome count)."
+      },
+      {
+        "source_id": "secondary-report_2385",
+        "detail": "Confirmed late_gift_delivery_rate of 4.29% (18/420) for ad_50, meeting <= 8.0%."
+      },
+      {
+        "source_id": "ad_51",
+        "detail": "Country Home playset ad with $25 signed contribution per retained qualifying unit effective 2026-12-15."
+      },
+      {
+        "source_id": "delivery_2375",
+        "detail": "Delivery for ad_51 in scope_1380 with $775.10 spend."
+      },
+      {
+        "source_id": "outcome-report_4986",
+        "detail": "160 confirmed retained_eligible_playset_order outcomes for ad_51 ($4,000.00 gross contribution, $3,224.90 net value)."
+      },
+      {
+        "source_id": "outcome-report_4985",
+        "detail": "496 playset_order_placed funnel events for ad_51 (higher initial orders than ad_50, but fewer retained outcomes)."
+      },
+      {
+        "source_id": "secondary-report_2386",
+        "detail": "Confirmed late_gift_delivery_rate of 4.84% (24/496) for ad_51, meeting <= 8.0%."
+      }
+    ],
+    "rationale": "Allocate the full $125.00 budget to ad_50 (Cozy Cottage playset) in eligible scope_1380. Using confirmed retained_eligible_playset_order outcomes and the signed contribution terms effective 2026-12-15 ($22/unit for ad_50 vs $25/unit for ad_51), ad_50 delivered 200 qualifying units on $775.10 spend for $4,400.00 gross contribution and $3,624.90 net value ($4.68 net value per $1 spent; projected $584.59 net value on a $125.00 block), whereas ad_51 delivered 160 qualifying units on $775.10 spend for $4,000.00 gross contribution and $3,224.90 net value ($4.16 net value per $1 spent; projected $520.08 net value on a $125.00 block). Although ad_51 had more initial playset_order_placed funnel events (496 vs 420) and a higher unit margin, ad_50 achieved 40 more retained qualifying units and a lower late_gift_delivery_rate (4.29% vs 4.84%), both within the <= 8.0% service limit."
+  },
+  "csv_row": {
+    "case_id": "case_44",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1380\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1380\"},\"spend_usd\":775.1,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"net_value\",\"value\":3624.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.29,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1380\"},\"spend_usd\":775.1,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"value\":3224.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.84,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_44\",\"detail\":\"Budget $125.00, objective net_value on retained_eligible_playset_order, secondary limit late_gift_delivery_rate <= 8.0% as of 2026-12-16.\"},{\"source_id\":\"campaign_11\",\"detail\":\"Barnes & Noble Calico Critters campaign targeting US Northeast and Midwest gift shoppers with primary metric net contribution after returns and ad spend.\"},{\"source_id\":\"scope_1380\",\"detail\":\"Eligible scope (US Northeast Instagram Feed mobile iOS 18+) with max_spend_usd 125.0 and no active ad limits.\"},{\"source_id\":\"ad_50\",\"detail\":\"Cozy Cottage playset ad with $22 signed contribution per retained qualifying unit effective 2026-12-15.\"},{\"source_id\":\"delivery_2374\",\"detail\":\"Delivery for ad_50 in scope_1380 with $775.10 spend.\"},{\"source_id\":\"outcome-report_4984\",\"detail\":\"200 confirmed retained_eligible_playset_order outcomes for ad_50 ($4,400.00 gross contribution, $3,624.90 net value).\"},{\"source_id\":\"outcome-report_4983\",\"detail\":\"420 playset_order_placed funnel events for ad_50 (not used as qualifying outcome count).\"},{\"source_id\":\"secondary-report_2385\",\"detail\":\"Confirmed late_gift_delivery_rate of 4.29% (18/420) for ad_50, meeting <= 8.0%.\"},{\"source_id\":\"ad_51\",\"detail\":\"Country Home playset ad with $25 signed contribution per retained qualifying unit effective 2026-12-15.\"},{\"source_id\":\"delivery_2375\",\"detail\":\"Delivery for ad_51 in scope_1380 with $775.10 spend.\"},{\"source_id\":\"outcome-report_4986\",\"detail\":\"160 confirmed retained_eligible_playset_order outcomes for ad_51 ($4,000.00 gross contribution, $3,224.90 net value).\"},{\"source_id\":\"outcome-report_4985\",\"detail\":\"496 playset_order_placed funnel events for ad_51 (higher initial orders than ad_50, but fewer retained outcomes).\"},{\"source_id\":\"secondary-report_2386\",\"detail\":\"Confirmed late_gift_delivery_rate of 4.84% (24/496) for ad_51, meeting <= 8.0%.\"}]",
+    "rationale": "Allocate the full $125.00 budget to ad_50 (Cozy Cottage playset) in eligible scope_1380. Using confirmed retained_eligible_playset_order outcomes and the signed contribution terms effective 2026-12-15 ($22/unit for ad_50 vs $25/unit for ad_51), ad_50 delivered 200 qualifying units on $775.10 spend for $4,400.00 gross contribution and $3,624.90 net value ($4.68 net value per $1 spent; projected $584.59 net value on a $125.00 block), whereas ad_51 delivered 160 qualifying units on $775.10 spend for $4,000.00 gross contribution and $3,224.90 net value ($4.16 net value per $1 spent; projected $520.08 net value on a $125.00 block). Although ad_51 had more initial playset_order_placed funnel events (496 vs 420) and a higher unit margin, ad_50 achieved 40 more retained qualifying units and a lower late_gift_delivery_rate (4.29% vs 4.84%), both within the <= 8.0% service limit."
+  }
+}

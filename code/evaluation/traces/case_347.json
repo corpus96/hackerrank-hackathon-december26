@@ -1,0 +1,235 @@
+{
+  "case_id": "case_347",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_155"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_158\", \"allocation_usd\": 155.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_158\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 20111,
+    "candidates_tokens": 1216,
+    "thoughts_tokens": 0,
+    "cached_tokens": 2005,
+    "total_tokens": 21327
+  },
+  "plan": {
+    "case_id": "case_347",
+    "allocations": [],
+    "unallocated_budget_usd": 155.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_155",
+        "scope": {
+          "scope_id": "scope_158"
+        },
+        "spend_usd": 475.92,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.8,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_158"
+        },
+        "spend_usd": 475.92,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 7.02,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_155",
+        "element": "Opening headline and CTA",
+        "proposed_change": "Test opening headline and CTA independently to isolate the performance driver.",
+        "reference": "ad_155 vs ad_37",
+        "reason": "The completed A/B test varied both the opening text and CTA simultaneously.",
+        "source_id": "ab-test_347"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_347",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Headline copy",
+          "Call to action"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Platform",
+          "Media asset",
+          "Total spend"
+        ],
+        "finding": "Treatment ad_155 achieved a lower cost per outcome ($3.17 vs $7.21), but varied multiple elements simultaneously.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "campaign_08",
+        "detail": "Campaign brief for trade-in estimates"
+      },
+      {
+        "source_id": "ab-test_347",
+        "detail": "A/B test comparing ad_37 and ad_155 in California"
+      },
+      {
+        "source_id": "ad_155",
+        "detail": "Ad variant with qualifying text and Learn More CTA"
+      },
+      {
+        "source_id": "ad_37",
+        "detail": "Control ad variant"
+      },
+      {
+        "source_id": "scope_158",
+        "detail": "Eligible scope in California"
+      },
+      {
+        "source_id": "scope_159",
+        "detail": "Ineligible scope in New York"
+      }
+    ],
+    "rationale": "Because the completed A/B test varied both the opening headline and the call to action simultaneously, we cannot isolate whether the improvement in first completed eligible trade-in estimates came from the qualification copy or the 'Learn More' button. We can claim improved performance for ad_155 ($3.17 cost per outcome versus $7.21 for ad_37), but we must propose an isolated follow-up test before repeating the changes across other regions. Furthermore, scope_159 is ineligible (eligible == 0), and scope_158 cannot receive further funding under current rules, leaving budget unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_347",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 155,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_155\",\"scope\":{\"scope_id\":\"scope_158\"},\"spend_usd\":475.92,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.8,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_158\"},\"spend_usd\":475.92,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":7.02,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_155\",\"element\":\"Opening headline and CTA\",\"proposed_change\":\"Test opening headline and CTA independently to isolate the performance driver.\",\"reference\":\"ad_155 vs ad_37\",\"reason\":\"The completed A/B test varied both the opening text and CTA simultaneously.\",\"source_id\":\"ab-test_347\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_347\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Headline copy\",\"Call to action\"],\"held_fixed\":[\"Audience\",\"Platform\",\"Media asset\",\"Total spend\"],\"finding\":\"Treatment ad_155 achieved a lower cost per outcome ($3.17 vs $7.21), but varied multiple elements simultaneously.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"campaign_08\",\"detail\":\"Campaign brief for trade-in estimates\"},{\"source_id\":\"ab-test_347\",\"detail\":\"A/B test comparing ad_37 and ad_155 in California\"},{\"source_id\":\"ad_155\",\"detail\":\"Ad variant with qualifying text and Learn More CTA\"},{\"source_id\":\"ad_37\",\"detail\":\"Control ad variant\"},{\"source_id\":\"scope_158\",\"detail\":\"Eligible scope in California\"},{\"source_id\":\"scope_159\",\"detail\":\"Ineligible scope in New York\"}]",
+    "rationale": "Because the completed A/B test varied both the opening headline and the call to action simultaneously, we cannot isolate whether the improvement in first completed eligible trade-in estimates came from the qualification copy or the 'Learn More' button. We can claim improved performance for ad_155 ($3.17 cost per outcome versus $7.21 for ad_37), but we must propose an isolated follow-up test before repeating the changes across other regions. Furthermore, scope_159 is ineligible (eligible == 0), and scope_158 cannot receive further funding under current rules, leaving budget unallocated."
+  }
+}

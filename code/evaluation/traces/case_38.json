@@ -1,0 +1,278 @@
+{
+  "case_id": "case_38",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_67"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_68"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_814"
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_815"
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_329\", \"ad_id\": \"ad_67\", \"allocation_usd\": 145.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "error": "TOOL_BUDGET_EXCEEDED: max 8 tool calls reached; finalize now."
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 20620,
+    "candidates_tokens": 2783,
+    "thoughts_tokens": 2458,
+    "cached_tokens": 3318,
+    "total_tokens": 25861
+  },
+  "plan": {
+    "case_id": "case_38",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 384,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 8.0,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 304,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_330"
+        },
+        "spend_usd": 1259.2,
+        "qualifying_outcomes": 480,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 7.0,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_38",
+        "detail": "Request budget_usd 145.0, objective cost_per_outcome for fulfilled_featured_multipack_order, secondary rule stock_related_cancellation_rate <= 8.0%, and no active ad_limits as of 2026-12-20."
+      },
+      {
+        "source_id": "campaign_15",
+        "detail": "Campaign brief defines qualifying outcome as a paid, fulfilled order for the featured Red Bull multipack counted once."
+      },
+      {
+        "source_id": "scope_329",
+        "detail": "Eligible scope (eligible=1, Greater London, YouTube youtube_in_feed, mobile iOS, ages 18-24, max_spend_usd null)."
+      },
+      {
+        "source_id": "scope_330",
+        "detail": "Ineligible scope (eligible=0, West Midlands, mobile Android); excluded from allocation."
+      },
+      {
+        "source_id": "delivery_814",
+        "detail": "ad_67 in scope_329 spent $1007.36 with 384 confirmed fulfilled_featured_multipack_order outcomes ($2.62 CPO) and 8.0% stock_related_cancellation_rate (82/1025), passing <= 8.0% at the exact boundary."
+      },
+      {
+        "source_id": "outcome-report_1628",
+        "detail": "Confirmed 384 qualifying fulfilled_featured_multipack_order outcomes for delivery_814."
+      },
+      {
+        "source_id": "secondary-report_883",
+        "detail": "Confirmed 8.0% (82/1025) stock_related_cancellation_rate for delivery_814 (meets_limit=true)."
+      },
+      {
+        "source_id": "delivery_815",
+        "detail": "ad_68 in scope_329 spent $1007.36 with 304 confirmed fulfilled_featured_multipack_order outcomes ($3.31 CPO) and 6.0% stock_related_cancellation_rate (48/800)."
+      },
+      {
+        "source_id": "outcome-report_1630",
+        "detail": "Confirmed 304 qualifying fulfilled_featured_multipack_order outcomes for delivery_815."
+      },
+      {
+        "source_id": "secondary-report_884",
+        "detail": "Confirmed 6.0% (48/800) stock_related_cancellation_rate for delivery_815 (meets_limit=true)."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Holiday-gathering copy and animated video ending 00:04-00:06 with Red Bull Zero and Pink Edition cans in a sleigh."
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Weekend-drinks copy and animated video ending 00:03-00:05 with Red Bull Zero and Pink Edition Sugarfree cans in a sleigh."
+      }
+    ],
+    "rationale": "Allocate the full $145.00 to ad_67 in eligible scope_329 (Greater London, mobile iOS) with $0.00 unallocated. scope_330 is ineligible (eligible=0) and cannot receive spend. In scope_329, both creatives pass the stock_related_cancellation_rate <= 8.0% guardrail using confirmed reports, with ad_67 passing at the exact 8.0% boundary (82/1025, meets_limit=true) and ad_68 at 6.0% (48/800, meets_limit=true). Optimizing for lower cost_per_outcome on confirmed fulfilled_featured_multipack_order outcomes (ignoring retailer_order_started funnel counts), ad_67 earns the $145.00 at $2.62 CPO versus $3.31 for ad_68."
+  },
+  "csv_row": {
+    "case_id": "case_38",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_329\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_329\"},\"spend_usd\":1007.36,\"qualifying_outcomes\":384,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":8.0,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_329\"},\"spend_usd\":1007.36,\"qualifying_outcomes\":304,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.0,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_330\"},\"spend_usd\":1259.2,\"qualifying_outcomes\":480,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":7.0,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_38\",\"detail\":\"Request budget_usd 145.0, objective cost_per_outcome for fulfilled_featured_multipack_order, secondary rule stock_related_cancellation_rate <= 8.0%, and no active ad_limits as of 2026-12-20.\"},{\"source_id\":\"campaign_15\",\"detail\":\"Campaign brief defines qualifying outcome as a paid, fulfilled order for the featured Red Bull multipack counted once.\"},{\"source_id\":\"scope_329\",\"detail\":\"Eligible scope (eligible=1, Greater London, YouTube youtube_in_feed, mobile iOS, ages 18-24, max_spend_usd null).\"},{\"source_id\":\"scope_330\",\"detail\":\"Ineligible scope (eligible=0, West Midlands, mobile Android); excluded from allocation.\"},{\"source_id\":\"delivery_814\",\"detail\":\"ad_67 in scope_329 spent $1007.36 with 384 confirmed fulfilled_featured_multipack_order outcomes ($2.62 CPO) and 8.0% stock_related_cancellation_rate (82/1025), passing <= 8.0% at the exact boundary.\"},{\"source_id\":\"outcome-report_1628\",\"detail\":\"Confirmed 384 qualifying fulfilled_featured_multipack_order outcomes for delivery_814.\"},{\"source_id\":\"secondary-report_883\",\"detail\":\"Confirmed 8.0% (82/1025) stock_related_cancellation_rate for delivery_814 (meets_limit=true).\"},{\"source_id\":\"delivery_815\",\"detail\":\"ad_68 in scope_329 spent $1007.36 with 304 confirmed fulfilled_featured_multipack_order outcomes ($3.31 CPO) and 6.0% stock_related_cancellation_rate (48/800).\"},{\"source_id\":\"outcome-report_1630\",\"detail\":\"Confirmed 304 qualifying fulfilled_featured_multipack_order outcomes for delivery_815.\"},{\"source_id\":\"secondary-report_884\",\"detail\":\"Confirmed 6.0% (48/800) stock_related_cancellation_rate for delivery_815 (meets_limit=true).\"},{\"source_id\":\"ad_67\",\"detail\":\"Holiday-gathering copy and animated video ending 00:04-00:06 with Red Bull Zero and Pink Edition cans in a sleigh.\"},{\"source_id\":\"ad_68\",\"detail\":\"Weekend-drinks copy and animated video ending 00:03-00:05 with Red Bull Zero and Pink Edition Sugarfree cans in a sleigh.\"}]",
+    "rationale": "Allocate the full $145.00 to ad_67 in eligible scope_329 (Greater London, mobile iOS) with $0.00 unallocated. scope_330 is ineligible (eligible=0) and cannot receive spend. In scope_329, both creatives pass the stock_related_cancellation_rate <= 8.0% guardrail using confirmed reports, with ad_67 passing at the exact 8.0% boundary (82/1025, meets_limit=true) and ad_68 at 6.0% (48/800, meets_limit=true). Optimizing for lower cost_per_outcome on confirmed fulfilled_featured_multipack_order outcomes (ignoring retailer_order_started funnel counts), ad_67 earns the $145.00 at $2.62 CPO versus $3.31 for ad_68."
+  }
+}

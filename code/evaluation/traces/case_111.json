@@ -1,0 +1,233 @@
+{
+  "case_id": "case_111",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_370\", \"ad_id\": \"ad_140\", \"allocation_usd\": 130.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 3,
+    "prompt_tokens": 13210,
+    "candidates_tokens": 2274,
+    "thoughts_tokens": 2074,
+    "cached_tokens": 915,
+    "total_tokens": 17558
+  },
+  "plan": {
+    "case_id": "case_111",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "spend_usd": 440.05,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.0,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "spend_usd": 440.05,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 13.0,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_371"
+        },
+        "spend_usd": 550.05,
+        "qualifying_outcomes": 135,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 11.0,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_111",
+        "detail": "Budget request of $130.00 optimizing cost_per_outcome (first_verified_assigned_workflow_after_install) with workflow_verification_failure_rate <= 12.0% as of 2026-11-15."
+      },
+      {
+        "source_id": "campaign_30",
+        "detail": "GitHub campaign optimizing cost per first verified completed workflow in a practice organization."
+      },
+      {
+        "source_id": "scope_370",
+        "detail": "Eligible scope (US Northeast, YouTube youtube_in_feed, mobile iOS, eligible=1, max_spend_usd=130.0)."
+      },
+      {
+        "source_id": "scope_371",
+        "detail": "Ineligible scope (US West Coast, YouTube youtube_in_feed, mobile Android, eligible=0)."
+      },
+      {
+        "source_id": "ad_140",
+        "detail": "Winning creative in scope_370 meeting the 12.0% failure rate guardrail."
+      },
+      {
+        "source_id": "ad_139",
+        "detail": "Disqualified in scope_370 for exceeding the 12.0% failure rate cap; scope_371 is ineligible."
+      },
+      {
+        "source_id": "delivery_878",
+        "detail": "Delivery for ad_140 in scope_370 with $440.05 spend."
+      },
+      {
+        "source_id": "outcome-report_1776",
+        "detail": "80 confirmed qualifying outcomes for ad_140 in scope_370 ($5.50 cost per outcome)."
+      },
+      {
+        "source_id": "secondary-report_947",
+        "detail": "10.0% (42/420) confirmed workflow_verification_failure_rate for ad_140 in scope_370 (meets <= 12.0% limit)."
+      },
+      {
+        "source_id": "delivery_877",
+        "detail": "Delivery for ad_139 in scope_370 with $440.05 spend."
+      },
+      {
+        "source_id": "outcome-report_1774",
+        "detail": "105 confirmed qualifying outcomes for ad_139 in scope_370 ($4.19 cost per outcome)."
+      },
+      {
+        "source_id": "secondary-report_946",
+        "detail": "13.0% (39/300) confirmed workflow_verification_failure_rate for ad_139 in scope_370 (fails <= 12.0% limit)."
+      },
+      {
+        "source_id": "delivery_879",
+        "detail": "Delivery for ad_139 in ineligible scope_371 with $550.05 spend."
+      },
+      {
+        "source_id": "outcome-report_1778",
+        "detail": "135 confirmed qualifying outcomes for ad_139 in scope_371 ($4.07 cost per outcome)."
+      },
+      {
+        "source_id": "secondary-report_948",
+        "detail": "11.0% (33/300) confirmed workflow_verification_failure_rate for ad_139 in scope_371."
+      }
+    ],
+    "rationale": "Creative ad_140 in scope_370 earns the full $130.00 ($0.00 unallocated). scope_370 (US Northeast, YouTube mobile iOS, max_spend_usd $130.00) is the only eligible scope because scope_371 (US West Coast, Android) has eligible=0, disqualifying ad_139 in scope_371 despite its $4.07 cost per outcome and 11.0% failure rate. Within scope_370, ad_139 achieved a $4.19 cost per outcome (105 confirmed outcomes on $440.05 spend) but failed the <= 12.0% workflow verification failure rate guardrail at 13.0% (39/300). ad_140 delivered 80 confirmed qualifying outcomes on $440.05 spend ($5.50 cost per outcome) with a confirmed 10.0% failure rate (42/420), passing the guardrail and earning the full $130.00 allocation."
+  },
+  "csv_row": {
+    "case_id": "case_111",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_370\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_370\"},\"spend_usd\":440.05,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.0,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_370\"},\"spend_usd\":440.05,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":13.0,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_371\"},\"spend_usd\":550.05,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":11.0,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_111\",\"detail\":\"Budget request of $130.00 optimizing cost_per_outcome (first_verified_assigned_workflow_after_install) with workflow_verification_failure_rate <= 12.0% as of 2026-11-15.\"},{\"source_id\":\"campaign_30\",\"detail\":\"GitHub campaign optimizing cost per first verified completed workflow in a practice organization.\"},{\"source_id\":\"scope_370\",\"detail\":\"Eligible scope (US Northeast, YouTube youtube_in_feed, mobile iOS, eligible=1, max_spend_usd=130.0).\"},{\"source_id\":\"scope_371\",\"detail\":\"Ineligible scope (US West Coast, YouTube youtube_in_feed, mobile Android, eligible=0).\"},{\"source_id\":\"ad_140\",\"detail\":\"Winning creative in scope_370 meeting the 12.0% failure rate guardrail.\"},{\"source_id\":\"ad_139\",\"detail\":\"Disqualified in scope_370 for exceeding the 12.0% failure rate cap; scope_371 is ineligible.\"},{\"source_id\":\"delivery_878\",\"detail\":\"Delivery for ad_140 in scope_370 with $440.05 spend.\"},{\"source_id\":\"outcome-report_1776\",\"detail\":\"80 confirmed qualifying outcomes for ad_140 in scope_370 ($5.50 cost per outcome).\"},{\"source_id\":\"secondary-report_947\",\"detail\":\"10.0% (42/420) confirmed workflow_verification_failure_rate for ad_140 in scope_370 (meets <= 12.0% limit).\"},{\"source_id\":\"delivery_877\",\"detail\":\"Delivery for ad_139 in scope_370 with $440.05 spend.\"},{\"source_id\":\"outcome-report_1774\",\"detail\":\"105 confirmed qualifying outcomes for ad_139 in scope_370 ($4.19 cost per outcome).\"},{\"source_id\":\"secondary-report_946\",\"detail\":\"13.0% (39/300) confirmed workflow_verification_failure_rate for ad_139 in scope_370 (fails <= 12.0% limit).\"},{\"source_id\":\"delivery_879\",\"detail\":\"Delivery for ad_139 in ineligible scope_371 with $550.05 spend.\"},{\"source_id\":\"outcome-report_1778\",\"detail\":\"135 confirmed qualifying outcomes for ad_139 in scope_371 ($4.07 cost per outcome).\"},{\"source_id\":\"secondary-report_948\",\"detail\":\"11.0% (33/300) confirmed workflow_verification_failure_rate for ad_139 in scope_371.\"}]",
+    "rationale": "Creative ad_140 in scope_370 earns the full $130.00 ($0.00 unallocated). scope_370 (US Northeast, YouTube mobile iOS, max_spend_usd $130.00) is the only eligible scope because scope_371 (US West Coast, Android) has eligible=0, disqualifying ad_139 in scope_371 despite its $4.07 cost per outcome and 11.0% failure rate. Within scope_370, ad_139 achieved a $4.19 cost per outcome (105 confirmed outcomes on $440.05 spend) but failed the <= 12.0% workflow verification failure rate guardrail at 13.0% (39/300). ad_140 delivered 80 confirmed qualifying outcomes on $440.05 spend ($5.50 cost per outcome) with a confirmed 10.0% failure rate (42/420), passing the guardrail and earning the full $130.00 allocation."
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "case_id": "case_58",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_131"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_184"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_241\", \"ad_id\": \"ad_131\", \"allocation_usd\": 120.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 30406,
+    "candidates_tokens": 4569,
+    "thoughts_tokens": 5322,
+    "cached_tokens": 8750,
+    "total_tokens": 40297
+  },
+  "plan": {
+    "case_id": "case_58",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_242"
+        },
+        "spend_usd": 523.5,
+        "qualifying_outcomes": 135,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_58",
+        "arms": [
+          "ad_131",
+          "ad_184"
+        ],
+        "varied": [
+          "Lead copy sentence adding 'Create a draft in the sandbox, then publish your first test campaign.' before the original sentence"
+        ],
+        "held_fixed": [
+          "CTA 'Learn More'",
+          "Original sentence 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.'",
+          "Video media media/linkedin/designed-to-work-1117316390974202.jpg (00:00-00:05, on-screen text 'Cut the bull$pend. LinkedIn')",
+          "Texas linkedin_feed desktop audience (scope_241)",
+          "Delivery dates, mutually exclusive assignment roster, matched audit window"
+        ],
+        "finding": "Control arm_01 (ad_131, delivery_697) spent $615.90, generated 354 sandbox_campaign_draft_created funnel events, 55 confirmed verified_first_sandbox_campaign_published outcomes ($11.20 CPO), and 8.89% failure rate (28/315 <= 10.0%). Treatment arm_02 (ad_184, delivery_698 and delivery_699) spent $615.90, generated 570 sandbox_campaign_draft_created funnel events (355 + 215), 110 provisional sandbox_completion_dashboard_rows (25 + 85), and 8.77% failure rate (50/570 <= 10.0%), but verified_first_sandbox_campaign_published remains pending (0 verified outcomes as of 2026-08-28; settles_on 2026-09-01).",
+        "decision_rule": "Do not count provisional browser-session sandbox_completion_dashboard_rows (which can double-count previews and migrated drafts). Wait until outcome-report_5213 and outcome-report_5215 settle on 2026-09-01 after migrated-draft ID reconciliation, then re-compare ad_184 vs ad_131 strictly on deduplicated verified_first_sandbox_campaign_published (one per eligible marketer); ad_184 must exceed 55 verified publications at $615.90 spend to beat ad_131's $11.20 CPO while keeping failure rate <= 10.0%.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": true,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "campaign_28",
+        "detail": "Objective is cost per verified first sandbox campaign published per eligible organization; decision deadline is 2026-08-31 after publishing outcomes settle."
+      },
+      {
+        "source_id": "case_58",
+        "detail": "Request budget $120.00 as of 2026-08-28 with secondary limit first_sandbox_publish_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_241",
+        "detail": "Texas desktop LinkedIn Feed audience is eligible (eligible=1) with max_spend_usd=120.0."
+      },
+      {
+        "source_id": "scope_242",
+        "detail": "New York audience is ineligible (eligible=0, max_spend_usd=null) and excluded from allocation."
+      },
+      {
+        "source_id": "scope_243",
+        "detail": "Texas unbooked reserve audience is ineligible (eligible=0, max_spend_usd=null)."
+      },
+      {
+        "source_id": "ad_131",
+        "detail": "Incumbent control ad with Learn More CTA and 00:00-00:05 video showing 'Cut the bull$pend. LinkedIn'."
+      },
+      {
+        "source_id": "delivery_697",
+        "detail": "Control arm delivery ($615.90 spend) for ad_131 in scope_241."
+      },
+      {
+        "source_id": "outcome-report_1449",
+        "detail": "Funnel count of 354 sandbox_campaign_draft_created events for delivery_697."
+      },
+      {
+        "source_id": "outcome-report_1450",
+        "detail": "Confirmed 55 verified_first_sandbox_campaign_published outcomes for delivery_697 ($11.20 CPO)."
+      },
+      {
+        "source_id": "secondary-report_795",
+        "detail": "Confirmed 28/315 (8.89%) first_sandbox_publish_failure_rate for delivery_697, meeting <= 10.0%."
+      },
+      {
+        "source_id": "ad_184",
+        "detail": "Newer treatment ad prepending 'Create a draft in the sandbox, then publish your first test campaign.' while keeping CTA and video fixed."
+      },
+      {
+        "source_id": "delivery_698",
+        "detail": "Treatment arm batch 1 for ad_184 in scope_241."
+      },
+      {
+        "source_id": "delivery_699",
+        "detail": "Treatment arm batch 2 for ad_184 in scope_241."
+      },
+      {
+        "source_id": "outcome-report_1451",
+        "detail": "Funnel count of 355 sandbox_campaign_draft_created events for delivery_698."
+      },
+      {
+        "source_id": "outcome-report_1452",
+        "detail": "Funnel count of 25 provisional browser-session sandbox_completion_dashboard_rows for delivery_698 (may double-count previews and migrated drafts)."
+      },
+      {
+        "source_id": "outcome-report_1453",
+        "detail": "Funnel count of 215 sandbox_campaign_draft_created events for delivery_699."
+      },
+      {
+        "source_id": "outcome-report_1454",
+        "detail": "Funnel count of 85 provisional browser-session sandbox_completion_dashboard_rows for delivery_699 (may double-count previews and migrated drafts)."
+      },
+      {
+        "source_id": "outcome-report_5213",
+        "detail": "Pending verified_first_sandbox_campaign_published outcome report for delivery_698; migration reconciliation settles_on 2026-09-01."
+      },
+      {
+        "source_id": "outcome-report_5215",
+        "detail": "Pending verified_first_sandbox_campaign_published outcome report for delivery_699; migration reconciliation settles_on 2026-09-01."
+      },
+      {
+        "source_id": "secondary-report_796",
+        "detail": "Confirmed 30/355 failure rate for delivery_698."
+      },
+      {
+        "source_id": "secondary-report_797",
+        "detail": "Confirmed 20/215 failure rate for delivery_699 (combined treatment rate 50/570 = 8.77% <= 10.0%)."
+      },
+      {
+        "source_id": "ab-test_58",
+        "detail": "Assigned-arm comparison of ad_131 (arm_01) vs ad_184 (arm_02) isolating the prepended caption sentence."
+      }
+    ],
+    "rationale": "Texas (scope_241) should NOT finance the newer LinkedIn sandbox ad (ad_184) for the next enrollment and should instead allocate the $120.00 budget to the confirmed incumbent ad_131 ($0.00 unallocated). In ab-test_58, which isolated a single prepended lead sentence while holding the CTA ('Learn More'), original sentence, and 00:00-00:05 video ('Cut the bull$pend. LinkedIn') fixed, only control arm_01 (ad_131, delivery_697) has passed first-publication verification: 55 confirmed verified_first_sandbox_campaign_published outcomes on $615.90 spend ($11.20 CPO) with an 8.89% failure rate (28/315 <= 10.0%) alongside 354 funnel drafts. Treatment arm_02 (ad_184, delivery_698 and delivery_699, $615.90 spend) passed the secondary guardrail at 8.77% (50/570 <= 10.0%) and logged 570 drafts plus 110 provisional browser-session sandbox_completion_dashboard_rows (25 + 85), but those dashboard rows are unverified funnel counts that can double-count previews and migrated drafts. Verified primary outcome reports outcome-report_5213 and outcome-report_5215 remain pending as of 2026-08-28 and do not settle until 2026-09-01 (one day after the 2026-08-31 decision deadline). Because the copy edit is already cleanly isolated in ab-test_58, no new split test is needed; wait until after 2026-09-01 for migrated-draft deduplication to settle (or extend the deadline past 2026-09-01) and revise the comparison to evaluate strictly deduplicated verified_first_sandbox_campaign_published outcomes (one per eligible marketer), where ad_184 must exceed 55 verified publications at $615.90 spend to beat ad_131's $11.20 CPO."
+  },
+  "csv_row": {
+    "case_id": "case_58",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_241\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_241\"},\"spend_usd\":615.9,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_241\"},\"spend_usd\":615.9,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_242\"},\"spend_usd\":523.5,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_58\",\"arms\":[\"ad_131\",\"ad_184\"],\"varied\":[\"Lead copy sentence adding 'Create a draft in the sandbox, then publish your first test campaign.' before the original sentence\"],\"held_fixed\":[\"CTA 'Learn More'\",\"Original sentence 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.'\",\"Video media media/linkedin/designed-to-work-1117316390974202.jpg (00:00-00:05, on-screen text 'Cut the bull$pend. LinkedIn')\",\"Texas linkedin_feed desktop audience (scope_241)\",\"Delivery dates, mutually exclusive assignment roster, matched audit window\"],\"finding\":\"Control arm_01 (ad_131, delivery_697) spent $615.90, generated 354 sandbox_campaign_draft_created funnel events, 55 confirmed verified_first_sandbox_campaign_published outcomes ($11.20 CPO), and 8.89% failure rate (28/315 <= 10.0%). Treatment arm_02 (ad_184, delivery_698 and delivery_699) spent $615.90, generated 570 sandbox_campaign_draft_created funnel events (355 + 215), 110 provisional sandbox_completion_dashboard_rows (25 + 85), and 8.77% failure rate (50/570 <= 10.0%), but verified_first_sandbox_campaign_published remains pending (0 verified outcomes as of 2026-08-28; settles_on 2026-09-01).\",\"decision_rule\":\"Do not count provisional browser-session sandbox_completion_dashboard_rows (which can double-count previews and migrated drafts). Wait until outcome-report_5213 and outcome-report_5215 settle on 2026-09-01 after migrated-draft ID reconciliation, then re-compare ad_184 vs ad_131 strictly on deduplicated verified_first_sandbox_campaign_published (one per eligible marketer); ad_184 must exceed 55 verified publications at $615.90 spend to beat ad_131's $11.20 CPO while keeping failure rate <= 10.0%.\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":0.0,\"fits_budget\":true,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"campaign_28\",\"detail\":\"Objective is cost per verified first sandbox campaign published per eligible organization; decision deadline is 2026-08-31 after publishing outcomes settle.\"},{\"source_id\":\"case_58\",\"detail\":\"Request budget $120.00 as of 2026-08-28 with secondary limit first_sandbox_publish_failure_rate <= 10.0%.\"},{\"source_id\":\"scope_241\",\"detail\":\"Texas desktop LinkedIn Feed audience is eligible (eligible=1) with max_spend_usd=120.0.\"},{\"source_id\":\"scope_242\",\"detail\":\"New York audience is ineligible (eligible=0, max_spend_usd=null) and excluded from allocation.\"},{\"source_id\":\"scope_243\",\"detail\":\"Texas unbooked reserve audience is ineligible (eligible=0, max_spend_usd=null).\"},{\"source_id\":\"ad_131\",\"detail\":\"Incumbent control ad with Learn More CTA and 00:00-00:05 video showing 'Cut the bull$pend. LinkedIn'.\"},{\"source_id\":\"delivery_697\",\"detail\":\"Control arm delivery ($615.90 spend) for ad_131 in scope_241.\"},{\"source_id\":\"outcome-report_1449\",\"detail\":\"Funnel count of 354 sandbox_campaign_draft_created events for delivery_697.\"},{\"source_id\":\"outcome-report_1450\",\"detail\":\"Confirmed 55 verified_first_sandbox_campaign_published outcomes for delivery_697 ($11.20 CPO).\"},{\"source_id\":\"secondary-report_795\",\"detail\":\"Confirmed 28/315 (8.89%) first_sandbox_publish_failure_rate for delivery_697, meeting <= 10.0%.\"},{\"source_id\":\"ad_184\",\"detail\":\"Newer treatment ad prepending 'Create a draft in the sandbox, then publish your first test campaign.' while keeping CTA and video fixed.\"},{\"source_id\":\"delivery_698\",\"detail\":\"Treatment arm batch 1 for ad_184 in scope_241.\"},{\"source_id\":\"delivery_699\",\"detail\":\"Treatment arm batch 2 for ad_184 in scope_241.\"},{\"source_id\":\"outcome-report_1451\",\"detail\":\"Funnel count of 355 sandbox_campaign_draft_created events for delivery_698.\"},{\"source_id\":\"outcome-report_1452\",\"detail\":\"Funnel count of 25 provisional browser-session sandbox_completion_dashboard_rows for delivery_698 (may double-count previews and migrated drafts).\"},{\"source_id\":\"outcome-report_1453\",\"detail\":\"Funnel count of 215 sandbox_campaign_draft_created events for delivery_699.\"},{\"source_id\":\"outcome-report_1454\",\"detail\":\"Funnel count of 85 provisional browser-session sandbox_completion_dashboard_rows for delivery_699 (may double-count previews and migrated drafts).\"},{\"source_id\":\"outcome-report_5213\",\"detail\":\"Pending verified_first_sandbox_campaign_published outcome report for delivery_698; migration reconciliation settles_on 2026-09-01.\"},{\"source_id\":\"outcome-report_5215\",\"detail\":\"Pending verified_first_sandbox_campaign_published outcome report for delivery_699; migration reconciliation settles_on 2026-09-01.\"},{\"source_id\":\"secondary-report_796\",\"detail\":\"Confirmed 30/355 failure rate for delivery_698.\"},{\"source_id\":\"secondary-report_797\",\"detail\":\"Confirmed 20/215 failure rate for delivery_699 (combined treatment rate 50/570 = 8.77% <= 10.0%).\"},{\"source_id\":\"ab-test_58\",\"detail\":\"Assigned-arm comparison of ad_131 (arm_01) vs ad_184 (arm_02) isolating the prepended caption sentence.\"}]",
+    "rationale": "Texas (scope_241) should NOT finance the newer LinkedIn sandbox ad (ad_184) for the next enrollment and should instead allocate the $120.00 budget to the confirmed incumbent ad_131 ($0.00 unallocated). In ab-test_58, which isolated a single prepended lead sentence while holding the CTA ('Learn More'), original sentence, and 00:00-00:05 video ('Cut the bull$pend. LinkedIn') fixed, only control arm_01 (ad_131, delivery_697) has passed first-publication verification: 55 confirmed verified_first_sandbox_campaign_published outcomes on $615.90 spend ($11.20 CPO) with an 8.89% failure rate (28/315 <= 10.0%) alongside 354 funnel drafts. Treatment arm_02 (ad_184, delivery_698 and delivery_699, $615.90 spend) passed the secondary guardrail at 8.77% (50/570 <= 10.0%) and logged 570 drafts plus 110 provisional browser-session sandbox_completion_dashboard_rows (25 + 85), but those dashboard rows are unverified funnel counts that can double-count previews and migrated drafts. Verified primary outcome reports outcome-report_5213 and outcome-report_5215 remain pending as of 2026-08-28 and do not settle until 2026-09-01 (one day after the 2026-08-31 decision deadline). Because the copy edit is already cleanly isolated in ab-test_58, no new split test is needed; wait until after 2026-09-01 for migrated-draft deduplication to settle (or extend the deadline past 2026-09-01) and revise the comparison to evaluate strictly deduplicated verified_first_sandbox_campaign_published outcomes (one per eligible marketer), where ad_184 must exceed 55 verified publications at $615.90 spend to beat ad_131's $11.20 CPO."
+  }
+}

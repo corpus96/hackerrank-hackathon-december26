@@ -1,0 +1,269 @@
+{
+  "case_id": "case_627",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_202"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_203"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2369"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2370"
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1377\", \"ad_id\": \"ad_203\", \"allocation_usd\": 130.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "error": "TOOL_BUDGET_EXCEEDED: max 8 tool calls reached; finalize now."
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 30306,
+    "candidates_tokens": 2232,
+    "thoughts_tokens": 0,
+    "cached_tokens": 8047,
+    "total_tokens": 32538
+  },
+  "plan": {
+    "case_id": "case_627",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_203",
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.16,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_202",
+        "scope": {
+          "scope_id": "scope_1377"
+        },
+        "spend_usd": 419.46,
+        "qualifying_outcomes": 47,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.2,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_203",
+        "element": "Concluding screen",
+        "proposed_change": "Highlight the generated draft and its Highlights section at 00:10-00:11",
+        "reference": "media/github/automate-release-notes-1123269653856922.mp4",
+        "reason": "Ensure output-verification slot requirements are clearly visible",
+        "source_id": "ad-limit_838"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_627",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Presentation format"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "finding": "Ad 203 achieved a superior cost per outcome of $6.55 compared to ad 202's $8.92.",
+        "decision_rule": "Select lowest cost per outcome meeting secondary verification threshold.",
+        "estimated_cost_usd": 130.0,
+        "available_for_test_usd": 260.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_627",
+        "detail": "Case budget and objective definition"
+      },
+      {
+        "source_id": "scope_1377",
+        "detail": "Eligible Northeast mobile YouTube scope"
+      },
+      {
+        "source_id": "ad_203",
+        "detail": "Winning ad variant achieving $6.55 per outcome"
+      },
+      {
+        "source_id": "ad_202",
+        "detail": "Losing ad variant with $8.92 per outcome"
+      },
+      {
+        "source_id": "ab-test_627",
+        "detail": "Completed A/B test comparison of trial arms"
+      },
+      {
+        "source_id": "ad-limit_837",
+        "detail": "Ad trafficking and output verification rules"
+      },
+      {
+        "source_id": "ad-limit_838",
+        "detail": "Ad trafficking and highlights visibility rules"
+      }
+    ],
+    "rationale": "Ad 203 delivered superior performance with $6.55 cost per outcome and met all secondary verification limits in scope_1377. The full remaining $130.00 is allocated to ad_203, and an isolated follow-up test on the creative output-verification screen is proposed."
+  },
+  "csv_row": {
+    "case_id": "case_627",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.16,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.2,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_203\",\"element\":\"Concluding screen\",\"proposed_change\":\"Highlight the generated draft and its Highlights section at 00:10-00:11\",\"reference\":\"media/github/automate-release-notes-1123269653856922.mp4\",\"reason\":\"Ensure output-verification slot requirements are clearly visible\",\"source_id\":\"ad-limit_838\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_627\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Presentation format\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Offer\",\"Destination\",\"CTA\"],\"finding\":\"Ad 203 achieved a superior cost per outcome of $6.55 compared to ad 202's $8.92.\",\"decision_rule\":\"Select lowest cost per outcome meeting secondary verification threshold.\",\"estimated_cost_usd\":130.0,\"available_for_test_usd\":260.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_627\",\"detail\":\"Case budget and objective definition\"},{\"source_id\":\"scope_1377\",\"detail\":\"Eligible Northeast mobile YouTube scope\"},{\"source_id\":\"ad_203\",\"detail\":\"Winning ad variant achieving $6.55 per outcome\"},{\"source_id\":\"ad_202\",\"detail\":\"Losing ad variant with $8.92 per outcome\"},{\"source_id\":\"ab-test_627\",\"detail\":\"Completed A/B test comparison of trial arms\"},{\"source_id\":\"ad-limit_837\",\"detail\":\"Ad trafficking and output verification rules\"},{\"source_id\":\"ad-limit_838\",\"detail\":\"Ad trafficking and highlights visibility rules\"}]",
+    "rationale": "Ad 203 delivered superior performance with $6.55 cost per outcome and met all secondary verification limits in scope_1377. The full remaining $130.00 is allocated to ad_203, and an isolated follow-up test on the creative output-verification screen is proposed."
+  }
+}

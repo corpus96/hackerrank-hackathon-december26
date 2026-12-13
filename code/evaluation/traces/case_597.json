@@ -1,0 +1,157 @@
+{
+  "case_id": "case_597",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_642\", \"ad_id\": \"ad_11\", \"allocation_usd\": 62.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 8820,
+    "candidates_tokens": 1386,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 10206
+  },
+  "plan": {
+    "case_id": "case_597",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_642"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_642"
+        },
+        "spend_usd": 87.76,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "value": 12.0,
+          "unit": "units",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.54,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_642"
+        },
+        "spend_usd": 87.76,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "value": null,
+          "unit": "units",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.96,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_597",
+        "detail": "Campaign budget is $125.0"
+      },
+      {
+        "source_id": "scope_642",
+        "detail": "Target scope is eligible for spending"
+      },
+      {
+        "source_id": "ad-limit_125",
+        "detail": "Ad_11 maximum spend is capped at $62.0"
+      },
+      {
+        "source_id": "outcome-report_2719",
+        "detail": "Ad_11 has 12 confirmed outcomes"
+      }
+    ],
+    "rationale": "Ad_11 in scope_642 is proven with 12 confirmed outcomes and meets the secondary limit of 3.54% late gift fulfillment <= 6.0%. Ad_09 remains pending and cannot be funded. Ad_11 is capped at $62.00 by its active limit, leaving $63.00 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_597",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_642\"},\"allocation_usd\":62.0}]",
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_642\"},\"spend_usd\":87.76,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"value\":12.0,\"unit\":\"units\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.54,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_642\"},\"spend_usd\":87.76,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"unit\":\"units\",\"status\":\"pending\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.96,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_597\",\"detail\":\"Campaign budget is $125.0\"},{\"source_id\":\"scope_642\",\"detail\":\"Target scope is eligible for spending\"},{\"source_id\":\"ad-limit_125\",\"detail\":\"Ad_11 maximum spend is capped at $62.0\"},{\"source_id\":\"outcome-report_2719\",\"detail\":\"Ad_11 has 12 confirmed outcomes\"}]",
+    "rationale": "Ad_11 in scope_642 is proven with 12 confirmed outcomes and meets the secondary limit of 3.54% late gift fulfillment <= 6.0%. Ad_09 remains pending and cannot be funded. Ad_11 is capped at $62.00 by its active limit, leaving $63.00 unallocated."
+  }
+}

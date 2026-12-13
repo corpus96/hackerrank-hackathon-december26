@@ -1,0 +1,139 @@
+{
+  "case_id": "case_212",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": true,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_772\", \"ad_id\": \"ad_123\", \"allocation_usd\": 77.0}, {\"scope_id\": \"scope_772\", \"ad_id\": \"ad_124\", \"allocation_usd\": 0.0}, {\"scope_id\": \"scope_773\", \"ad_id\": \"ad_124\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 18394,
+    "candidates_tokens": 2218,
+    "thoughts_tokens": 0,
+    "cached_tokens": 3053,
+    "total_tokens": 20612
+  },
+  "plan": {
+    "case_id": "case_212",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_772"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_772"
+        },
+        "spend_usd": 1233.76,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.01,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.25,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_772",
+        "detail": "New York approved scope"
+      },
+      {
+        "source_id": "ad_123",
+        "detail": "Sport Open Earbuds ad version"
+      },
+      {
+        "source_id": "ad-limit_217",
+        "detail": "Max spend limit of 77.0 usd"
+      }
+    ],
+    "rationale": "Fund ad_123 in scope_772 up to its $77.00 max spend limit since it achieves a lower cost per outcome ($7.01) and higher net value contribution than ad_124. Zero-allocation entries for unselected ads and scopes are omitted to comply with non-positive allocation restrictions. The remaining $78.00 of the $155.0 total budget is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_212",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"allocation_usd\":77.0}]",
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"spend_usd\":1233.76,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.01,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.25,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_772\",\"detail\":\"New York approved scope\"},{\"source_id\":\"ad_123\",\"detail\":\"Sport Open Earbuds ad version\"},{\"source_id\":\"ad-limit_217\",\"detail\":\"Max spend limit of 77.0 usd\"}]",
+    "rationale": "Fund ad_123 in scope_772 up to its $77.00 max spend limit since it achieves a lower cost per outcome ($7.01) and higher net value contribution than ad_124. Zero-allocation entries for unselected ads and scopes are omitted to comply with non-positive allocation restrictions. The remaining $78.00 of the $155.0 total budget is left unallocated."
+  }
+}

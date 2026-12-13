@@ -1,0 +1,212 @@
+{
+  "case_id": "case_59",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_340\", \"ad_id\": \"ad_101\", \"allocation_usd\": 135.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 3,
+    "prompt_tokens": 17705,
+    "candidates_tokens": 2817,
+    "thoughts_tokens": 3937,
+    "cached_tokens": 3346,
+    "total_tokens": 24459
+  },
+  "plan": {
+    "case_id": "case_59",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "spend_usd": 135.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "net_value",
+          "value": 46.65,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.19,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_340"
+        },
+        "spend_usd": 135.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "net_value",
+          "value": 26.0,
+          "unit": "USD",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_341"
+        },
+        "spend_usd": 1024.2,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.38,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_59",
+        "detail": "Request specifies $135.00 budget, net_value objective, $0.55 per-order incentive, and paid_pickup_cancellation_rate <= 8.0% ceiling as of 2026-07-24."
+      },
+      {
+        "source_id": "campaign_22",
+        "detail": "CHAGEE campaign brief defines qualifying outcome as one fulfilled paid order for either featured tiramisu drink, deduplicated by order ID."
+      },
+      {
+        "source_id": "scope_340",
+        "detail": "Los Angeles Instagram iOS 25-44 placement is eligible (eligible=1) with max_spend_usd=135.0."
+      },
+      {
+        "source_id": "scope_341",
+        "detail": "Ho Chi Minh City placement is ineligible (eligible=0, max_spend_usd=null) and receives $0."
+      },
+      {
+        "source_id": "ad-limit_737",
+        "detail": "Signed finance terms for full $135 booking on ad_101 in scope_340: $9.20 contribution per qualifying order before the $0.55 incentive."
+      },
+      {
+        "source_id": "ad-limit_739",
+        "detail": "Signed finance terms for full $135 booking on ad_102 in scope_340: $6.30 contribution per qualifying order before the $0.55 incentive."
+      },
+      {
+        "source_id": "delivery_832",
+        "detail": "Historical spend for ad_101 in scope_340 is $1,024.20."
+      },
+      {
+        "source_id": "outcome-report_1668",
+        "detail": "Confirmed historical qualifying outcomes for ad_101 in scope_340: 160 (CPO $6.40; floor(135 * 160 / 1024.2) = 21 projected orders)."
+      },
+      {
+        "source_id": "secondary-report_901",
+        "detail": "Confirmed historical paid_pickup_cancellation_rate for ad_101 in scope_340 is 6.19% (60/970), passing <= 8.0%."
+      },
+      {
+        "source_id": "delivery_831",
+        "detail": "Historical spend for ad_102 in scope_340 is $1,024.20."
+      },
+      {
+        "source_id": "outcome-report_1666",
+        "detail": "Confirmed historical qualifying outcomes for ad_102 in scope_340: 220 (CPO $4.66; floor(135 * 220 / 1024.2) = 28 projected orders)."
+      },
+      {
+        "source_id": "secondary-report_900",
+        "detail": "Confirmed historical paid_pickup_cancellation_rate for ad_102 in scope_340 is 5.88% (47/799), passing <= 8.0%."
+      }
+    ],
+    "rationale": "Allocate the full $135.00 budget to ad_101 in eligible Los Angeles placement scope_340, leaving $0.00 unallocated. Both scope_340 reservations pass the settled 8.0% paid_pickup_cancellation_rate ceiling (ad_101 at 6.19%; ad_102 at 5.88%), while scope_341 is ineligible (eligible=0). Projecting whole qualifying orders from confirmed historical outcomes per dollar at $135.00 yields floor(135 * 160 / 1024.2) = 21 orders for ad_101 and floor(135 * 220 / 1024.2) = 28 orders for ad_102. After subtracting the $0.55 per-order incentive from each signed contribution ($9.20 -> $8.65 for ad_101; $6.30 -> $5.75 for ad_102) and subtracting the $135.00 booking price, ad_101 delivers +$46.65 net value (21 * $8.65 - $135.00) versus +$26.00 for ad_102 (28 * $5.75 - $135.00)."
+  },
+  "csv_row": {
+    "case_id": "case_59",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":135.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"net_value\",\"value\":46.65,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.19,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":135.0,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"net_value\",\"value\":26.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_341\"},\"spend_usd\":1024.2,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"net_value\",\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.38,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_59\",\"detail\":\"Request specifies $135.00 budget, net_value objective, $0.55 per-order incentive, and paid_pickup_cancellation_rate <= 8.0% ceiling as of 2026-07-24.\"},{\"source_id\":\"campaign_22\",\"detail\":\"CHAGEE campaign brief defines qualifying outcome as one fulfilled paid order for either featured tiramisu drink, deduplicated by order ID.\"},{\"source_id\":\"scope_340\",\"detail\":\"Los Angeles Instagram iOS 25-44 placement is eligible (eligible=1) with max_spend_usd=135.0.\"},{\"source_id\":\"scope_341\",\"detail\":\"Ho Chi Minh City placement is ineligible (eligible=0, max_spend_usd=null) and receives $0.\"},{\"source_id\":\"ad-limit_737\",\"detail\":\"Signed finance terms for full $135 booking on ad_101 in scope_340: $9.20 contribution per qualifying order before the $0.55 incentive.\"},{\"source_id\":\"ad-limit_739\",\"detail\":\"Signed finance terms for full $135 booking on ad_102 in scope_340: $6.30 contribution per qualifying order before the $0.55 incentive.\"},{\"source_id\":\"delivery_832\",\"detail\":\"Historical spend for ad_101 in scope_340 is $1,024.20.\"},{\"source_id\":\"outcome-report_1668\",\"detail\":\"Confirmed historical qualifying outcomes for ad_101 in scope_340: 160 (CPO $6.40; floor(135 * 160 / 1024.2) = 21 projected orders).\"},{\"source_id\":\"secondary-report_901\",\"detail\":\"Confirmed historical paid_pickup_cancellation_rate for ad_101 in scope_340 is 6.19% (60/970), passing <= 8.0%.\"},{\"source_id\":\"delivery_831\",\"detail\":\"Historical spend for ad_102 in scope_340 is $1,024.20.\"},{\"source_id\":\"outcome-report_1666\",\"detail\":\"Confirmed historical qualifying outcomes for ad_102 in scope_340: 220 (CPO $4.66; floor(135 * 220 / 1024.2) = 28 projected orders).\"},{\"source_id\":\"secondary-report_900\",\"detail\":\"Confirmed historical paid_pickup_cancellation_rate for ad_102 in scope_340 is 5.88% (47/799), passing <= 8.0%.\"}]",
+    "rationale": "Allocate the full $135.00 budget to ad_101 in eligible Los Angeles placement scope_340, leaving $0.00 unallocated. Both scope_340 reservations pass the settled 8.0% paid_pickup_cancellation_rate ceiling (ad_101 at 6.19%; ad_102 at 5.88%), while scope_341 is ineligible (eligible=0). Projecting whole qualifying orders from confirmed historical outcomes per dollar at $135.00 yields floor(135 * 160 / 1024.2) = 21 orders for ad_101 and floor(135 * 220 / 1024.2) = 28 orders for ad_102. After subtracting the $0.55 per-order incentive from each signed contribution ($9.20 -> $8.65 for ad_101; $6.30 -> $5.75 for ad_102) and subtracting the $135.00 booking price, ad_101 delivers +$46.65 net value (21 * $8.65 - $135.00) versus +$26.00 for ad_102 (28 * $5.75 - $135.00)."
+  }
+}

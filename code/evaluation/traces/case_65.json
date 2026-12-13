@@ -1,0 +1,234 @@
+{
+  "case_id": "case_65",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_347\", \"ad_id\": \"ad_58\", \"allocation_usd\": 135.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 18110,
+    "candidates_tokens": 3260,
+    "thoughts_tokens": 2446,
+    "cached_tokens": 1899,
+    "total_tokens": 23816
+  },
+  "plan": {
+    "case_id": "case_65",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_347"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_347"
+        },
+        "spend_usd": 300.72,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_347"
+        },
+        "spend_usd": 300.72,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.3,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_348"
+        },
+        "spend_usd": 300.72,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.82,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "campaign_13",
+        "detail": "Qualifying outcome requires one scheduled launch post confirmed published on both assigned test channels in US Eastern or Pacific, counting each eligible workspace once."
+      },
+      {
+        "source_id": "case_65",
+        "detail": "Budget USD 135.0, objective cost_per_outcome, secondary limit two_channel_publication_failure_rate <= 12.0%, no active ad limits."
+      },
+      {
+        "source_id": "scope_347",
+        "detail": "US Eastern scope is eligible (eligible=1) with max_spend_usd=135.0."
+      },
+      {
+        "source_id": "scope_348",
+        "detail": "AU Sydney scope is ineligible (eligible=0, max_spend_usd=null) and outside campaign US Eastern and Pacific target."
+      },
+      {
+        "source_id": "outcome-report_1685",
+        "detail": "delivery_840 (scope_347, ad_58) recorded 288 announcement_scheduled funnel events."
+      },
+      {
+        "source_id": "outcome-report_1686",
+        "detail": "delivery_840 (scope_347, ad_58) recorded 69 confirmed first_confirmed_two_channel_cross_post outcomes on USD 300.72 spend (USD 4.36 cost_per_outcome)."
+      },
+      {
+        "source_id": "secondary-report_909",
+        "detail": "delivery_840 (scope_347, ad_58) had 9.38% two_channel_publication_failure_rate (27/288), meeting <= 12.0% limit."
+      },
+      {
+        "source_id": "outcome-report_1687",
+        "detail": "delivery_841 (scope_347, ad_61) recorded 258 announcement_scheduled funnel events."
+      },
+      {
+        "source_id": "outcome-report_1688",
+        "detail": "delivery_841 (scope_347, ad_61) recorded 51 confirmed first_confirmed_two_channel_cross_post outcomes on USD 300.72 spend (USD 5.90 cost_per_outcome)."
+      },
+      {
+        "source_id": "secondary-report_910",
+        "detail": "delivery_841 (scope_347, ad_61) had 9.30% two_channel_publication_failure_rate (24/258), meeting <= 12.0% limit."
+      },
+      {
+        "source_id": "outcome-report_1690",
+        "detail": "delivery_842 (scope_348, ad_58) recorded 224 announcement_scheduled funnel events."
+      },
+      {
+        "source_id": "outcome-report_1691",
+        "detail": "delivery_842 (scope_348, ad_58) recorded 84 confirmed first_confirmed_two_channel_cross_post outcomes on USD 300.72 spend (USD 3.58 cost_per_outcome)."
+      },
+      {
+        "source_id": "secondary-report_911",
+        "detail": "delivery_842 (scope_348, ad_58) had 9.82% two_channel_publication_failure_rate (22/224), meeting <= 12.0% limit."
+      }
+    ],
+    "rationale": "Announcements scheduled and the final confirmed outcome disagree because announcement_scheduled is an upstream funnel event (288 for scope_347 + ad_58, 258 for scope_347 + ad_61, and 224 for scope_348 + ad_58) whereas the qualifying outcome first_confirmed_two_channel_cross_post (69, 51, and 84 respectively) only counts each eligible workspace once when a scheduled launch post reaches confirmed publication on both assigned channels. Between scheduling and confirmation, two-channel publication failures occur (9.30% to 9.82%), scheduled posts may not yet have settled across both channels, and repeat schedules by the same workspace do not count twice. For the next USD 135.00, scope_348 (AU Sydney) must receive USD 0 because eligible=0 and it falls outside the US Eastern and Pacific campaign brief. Within the only eligible scope scope_347 (US Eastern, max_spend_usd=135.0), both ad_58 and ad_61 pass the <= 12.0% failure-rate guardrail (9.38% and 9.30%), and ad_58 delivers a lower cost_per_outcome (USD 4.36 vs. USD 5.90). Allocate the full USD 135.00 to scope_347 + ad_58 with USD 0.00 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_65",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_347\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_347\"},\"spend_usd\":300.72,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.38,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_347\"},\"spend_usd\":300.72,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.3,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_348\"},\"spend_usd\":300.72,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.82,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"campaign_13\",\"detail\":\"Qualifying outcome requires one scheduled launch post confirmed published on both assigned test channels in US Eastern or Pacific, counting each eligible workspace once.\"},{\"source_id\":\"case_65\",\"detail\":\"Budget USD 135.0, objective cost_per_outcome, secondary limit two_channel_publication_failure_rate <= 12.0%, no active ad limits.\"},{\"source_id\":\"scope_347\",\"detail\":\"US Eastern scope is eligible (eligible=1) with max_spend_usd=135.0.\"},{\"source_id\":\"scope_348\",\"detail\":\"AU Sydney scope is ineligible (eligible=0, max_spend_usd=null) and outside campaign US Eastern and Pacific target.\"},{\"source_id\":\"outcome-report_1685\",\"detail\":\"delivery_840 (scope_347, ad_58) recorded 288 announcement_scheduled funnel events.\"},{\"source_id\":\"outcome-report_1686\",\"detail\":\"delivery_840 (scope_347, ad_58) recorded 69 confirmed first_confirmed_two_channel_cross_post outcomes on USD 300.72 spend (USD 4.36 cost_per_outcome).\"},{\"source_id\":\"secondary-report_909\",\"detail\":\"delivery_840 (scope_347, ad_58) had 9.38% two_channel_publication_failure_rate (27/288), meeting <= 12.0% limit.\"},{\"source_id\":\"outcome-report_1687\",\"detail\":\"delivery_841 (scope_347, ad_61) recorded 258 announcement_scheduled funnel events.\"},{\"source_id\":\"outcome-report_1688\",\"detail\":\"delivery_841 (scope_347, ad_61) recorded 51 confirmed first_confirmed_two_channel_cross_post outcomes on USD 300.72 spend (USD 5.90 cost_per_outcome).\"},{\"source_id\":\"secondary-report_910\",\"detail\":\"delivery_841 (scope_347, ad_61) had 9.30% two_channel_publication_failure_rate (24/258), meeting <= 12.0% limit.\"},{\"source_id\":\"outcome-report_1690\",\"detail\":\"delivery_842 (scope_348, ad_58) recorded 224 announcement_scheduled funnel events.\"},{\"source_id\":\"outcome-report_1691\",\"detail\":\"delivery_842 (scope_348, ad_58) recorded 84 confirmed first_confirmed_two_channel_cross_post outcomes on USD 300.72 spend (USD 3.58 cost_per_outcome).\"},{\"source_id\":\"secondary-report_911\",\"detail\":\"delivery_842 (scope_348, ad_58) had 9.82% two_channel_publication_failure_rate (22/224), meeting <= 12.0% limit.\"}]",
+    "rationale": "Announcements scheduled and the final confirmed outcome disagree because announcement_scheduled is an upstream funnel event (288 for scope_347 + ad_58, 258 for scope_347 + ad_61, and 224 for scope_348 + ad_58) whereas the qualifying outcome first_confirmed_two_channel_cross_post (69, 51, and 84 respectively) only counts each eligible workspace once when a scheduled launch post reaches confirmed publication on both assigned channels. Between scheduling and confirmation, two-channel publication failures occur (9.30% to 9.82%), scheduled posts may not yet have settled across both channels, and repeat schedules by the same workspace do not count twice. For the next USD 135.00, scope_348 (AU Sydney) must receive USD 0 because eligible=0 and it falls outside the US Eastern and Pacific campaign brief. Within the only eligible scope scope_347 (US Eastern, max_spend_usd=135.0), both ad_58 and ad_61 pass the <= 12.0% failure-rate guardrail (9.38% and 9.30%), and ad_58 delivers a lower cost_per_outcome (USD 4.36 vs. USD 5.90). Allocate the full USD 135.00 to scope_347 + ad_58 with USD 0.00 unallocated."
+  }
+}

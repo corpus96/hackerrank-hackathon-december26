@@ -1,0 +1,200 @@
+{
+  "case_id": "case_427",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_244\", \"allocation_usd\": 125.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_244\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 20066,
+    "candidates_tokens": 1380,
+    "thoughts_tokens": 0,
+    "cached_tokens": 4010,
+    "total_tokens": 21446
+  },
+  "plan": {
+    "case_id": "case_427",
+    "allocations": [],
+    "unallocated_budget_usd": 125.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "spend_usd": 212.49,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.87,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "spend_usd": 212.49,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.68,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_427",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Adding the instruction line improved cost per outcome from USD 5.90 to USD 2.72.",
+        "decision_rule": "Repeat creative edit on eligible audiences.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_427",
+        "detail": "A/B test comparing ad_135 and ad_185 in Northeast."
+      },
+      {
+        "source_id": "scope_244",
+        "detail": "Northeast scope eligible and active."
+      },
+      {
+        "source_id": "scope_245",
+        "detail": "West Coast scope ineligible."
+      }
+    ],
+    "rationale": "We can claim and repeat the single creative edit improvement from ad_185 (adding the test instructions opening line) which improved cost per outcome from USD 5.90 to USD 2.72. Since scope_245 is ineligible and scope_244 has no available allocation capacity under current constraints, the full USD 125.00 budget remains unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_427",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 125,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_185\",\"scope\":{\"scope_id\":\"scope_244\"},\"spend_usd\":212.49,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.87,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_244\"},\"spend_usd\":212.49,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.68,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_427\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy opening line\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA label\",\"total arm spend\"],\"finding\":\"Adding the instruction line improved cost per outcome from USD 5.90 to USD 2.72.\",\"decision_rule\":\"Repeat creative edit on eligible audiences.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_427\",\"detail\":\"A/B test comparing ad_135 and ad_185 in Northeast.\"},{\"source_id\":\"scope_244\",\"detail\":\"Northeast scope eligible and active.\"},{\"source_id\":\"scope_245\",\"detail\":\"West Coast scope ineligible.\"}]",
+    "rationale": "We can claim and repeat the single creative edit improvement from ad_185 (adding the test instructions opening line) which improved cost per outcome from USD 5.90 to USD 2.72. Since scope_245 is ineligible and scope_244 has no available allocation capacity under current constraints, the full USD 125.00 budget remains unallocated."
+  }
+}

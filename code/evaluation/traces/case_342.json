@@ -1,0 +1,195 @@
+{
+  "case_id": "case_342",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_860\", \"ad_id\": \"ad_101\", \"allocation_usd\": 135.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_101"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_102"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 22437,
+    "candidates_tokens": 1499,
+    "thoughts_tokens": 0,
+    "cached_tokens": 2008,
+    "total_tokens": 23936
+  },
+  "plan": {
+    "case_id": "case_342",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_860"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.58,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_859"
+        },
+        "spend_usd": 1006.48,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 17.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.5,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_860",
+        "detail": "Desktop scope in Los Angeles with $135 max spend"
+      },
+      {
+        "source_id": "ad_101",
+        "detail": "Matcha tiramisu tea ad variant winning on desktop"
+      },
+      {
+        "source_id": "delivery_1633",
+        "detail": "Successful delivery records for ad_101 on scope_860"
+      },
+      {
+        "source_id": "outcome-report_3435",
+        "detail": "Confirmed qualifying outcomes for ad_101 on scope_860"
+      },
+      {
+        "source_id": "secondary-report_1702",
+        "detail": "Confirmed cancellation rate below 8% limit"
+      }
+    ],
+    "rationale": "Scope_860 running ad_101 on desktop achieved the lowest cost per fulfilled featured-drink order ($6.62) while safely respecting the cancellation rate threshold. Platform and device breakdown proved essential, as mobile underperformed significantly for the same creative."
+  },
+  "csv_row": {
+    "case_id": "case_342",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_860\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_860\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.58,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_859\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":17.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.5,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_860\",\"detail\":\"Desktop scope in Los Angeles with $135 max spend\"},{\"source_id\":\"ad_101\",\"detail\":\"Matcha tiramisu tea ad variant winning on desktop\"},{\"source_id\":\"delivery_1633\",\"detail\":\"Successful delivery records for ad_101 on scope_860\"},{\"source_id\":\"outcome-report_3435\",\"detail\":\"Confirmed qualifying outcomes for ad_101 on scope_860\"},{\"source_id\":\"secondary-report_1702\",\"detail\":\"Confirmed cancellation rate below 8% limit\"}]",
+    "rationale": "Scope_860 running ad_101 on desktop achieved the lowest cost per fulfilled featured-drink order ($6.62) while safely respecting the cancellation rate threshold. Platform and device breakdown proved essential, as mobile underperformed significantly for the same creative."
+  }
+}

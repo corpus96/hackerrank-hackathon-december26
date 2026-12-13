@@ -1,0 +1,176 @@
+{
+  "case_id": "case_261",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_804\", \"ad_id\": \"ad_05\", \"allocation_usd\": 60.0}, {\"scope_id\": \"scope_805\", \"ad_id\": \"ad_05\", \"allocation_usd\": 35.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 10394,
+    "candidates_tokens": 1692,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 12086
+  },
+  "plan": {
+    "case_id": "case_261",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_804"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_805"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 25.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_804"
+        },
+        "spend_usd": 328.35,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_805"
+        },
+        "spend_usd": 348.9,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.81,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_804",
+        "detail": "NYC scope approved with maximum spend of 60.00 USD"
+      },
+      {
+        "source_id": "scope_805",
+        "detail": "Chicago scope approved with maximum spend of 35.00 USD"
+      },
+      {
+        "source_id": "ad-limit_235",
+        "detail": "Placement approval for ad_05 variant in scope_804"
+      },
+      {
+        "source_id": "delivery_1552",
+        "detail": "Delivery metrics for ad_05 in NYC showing 3.13 cost per outcome"
+      },
+      {
+        "source_id": "delivery_1553",
+        "detail": "Delivery metrics for ad_05 in Chicago showing 5.81 cost per outcome"
+      },
+      {
+        "source_id": "secondary-report_1621",
+        "detail": "NYC rejection rate for ad_05 is 9.38 percent, meeting limit"
+      },
+      {
+        "source_id": "secondary-report_1622",
+        "detail": "Chicago rejection rate for ad_05 is 9.73 percent, meeting limit"
+      }
+    ],
+    "rationale": "We fund version ad_05 across approved markets (scope_804 for NYC at $60.00 and scope_805 for Chicago at $35.00) up to their maximum limits. ad_05 outperforms ad_01 in NYC ($3.13 vs $4.38 per confirmed eligible kit request) and fully meets the secondary kit eligibility rejection rate limit (<= 12.0%). The remaining $25.00 of the $120.00 budget is left unallocated due to scope spending caps."
+  },
+  "csv_row": {
+    "case_id": "case_261",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_804\"},\"allocation_usd\":60.0},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_805\"},\"allocation_usd\":35.0}]",
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_804\"},\"spend_usd\":328.35,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_805\"},\"spend_usd\":348.9,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_804\",\"detail\":\"NYC scope approved with maximum spend of 60.00 USD\"},{\"source_id\":\"scope_805\",\"detail\":\"Chicago scope approved with maximum spend of 35.00 USD\"},{\"source_id\":\"ad-limit_235\",\"detail\":\"Placement approval for ad_05 variant in scope_804\"},{\"source_id\":\"delivery_1552\",\"detail\":\"Delivery metrics for ad_05 in NYC showing 3.13 cost per outcome\"},{\"source_id\":\"delivery_1553\",\"detail\":\"Delivery metrics for ad_05 in Chicago showing 5.81 cost per outcome\"},{\"source_id\":\"secondary-report_1621\",\"detail\":\"NYC rejection rate for ad_05 is 9.38 percent, meeting limit\"},{\"source_id\":\"secondary-report_1622\",\"detail\":\"Chicago rejection rate for ad_05 is 9.73 percent, meeting limit\"}]",
+    "rationale": "We fund version ad_05 across approved markets (scope_804 for NYC at $60.00 and scope_805 for Chicago at $35.00) up to their maximum limits. ad_05 outperforms ad_01 in NYC ($3.13 vs $4.38 per confirmed eligible kit request) and fully meets the secondary kit eligibility rejection rate limit (<= 12.0%). The remaining $25.00 of the $120.00 budget is left unallocated due to scope spending caps."
+  }
+}

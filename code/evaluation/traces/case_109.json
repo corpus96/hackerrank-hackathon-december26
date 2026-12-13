@@ -1,0 +1,309 @@
+{
+  "case_id": "case_109",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_58"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_61"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_366\", \"ad_id\": \"ad_61\", \"allocation_usd\": 67.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 26346,
+    "candidates_tokens": 3854,
+    "thoughts_tokens": 7167,
+    "cached_tokens": 4377,
+    "total_tokens": 37367
+  },
+  "plan": {
+    "case_id": "case_109",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 322.44,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.11,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 271.52,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.32,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_367"
+        },
+        "spend_usd": 135.76,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 16.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.77,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "ad_copy",
+        "proposed_change": "Revise ad_58 body copy from 'Open on the calendar' to direct users to 'Open on the scheduled post preview' and a 'Scheduling checklist' while keeping CTA 'Schedule a test post'.",
+        "reference": "ad_61",
+        "reason": "In eligible scope_366, ad_58 generated 378 scheduled announcements but 0 settled qualifying cross-posts (outcome_status confirmed), whereas ad_61 generated 44 confirmed cross-posts at $7.33 CPO with preview and checklist copy.",
+        "source_id": "ad_61"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58_calendar_copy",
+          "ad_58_revised_preview_checklist_copy"
+        ],
+        "varied": [
+          "workflow_copy_cue"
+        ],
+        "held_fixed": [
+          "scope_366",
+          "cta_Schedule_a_test_post",
+          "platform_Fanout",
+          "channel_publishing_checklist"
+        ],
+        "finding": "Eligible cohort scope_366 for ad_58 has a settled qualifying outcome count of 0 (confirmed in outcome-report_1762), satisfying the account note condition to recommend a follow-up creative test.",
+        "decision_rule": "Adopt revised ad_58 only if it achieves settled first_confirmed_two_channel_cross_post outcomes at competitive cost_per_outcome against ad_61 ($7.33) with two_channel_publication_failure_rate <= 12.0%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 68.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_109",
+        "detail": "Budget $135.00, objective cost_per_outcome, secondary limit <= 12.0%, as_of 2026-04-07."
+      },
+      {
+        "source_id": "campaign_13",
+        "detail": "Testing allowance up to $280 of $560 total; decision deadline within three days after scheduled posts settle."
+      },
+      {
+        "source_id": "scope_366",
+        "detail": "US Eastern scope is eligible (eligible: 1)."
+      },
+      {
+        "source_id": "scope_367",
+        "detail": "US Pacific scope is ineligible (eligible: 0), so $0 allocated."
+      },
+      {
+        "source_id": "ad-limit_79",
+        "detail": "Active ceiling caps ad_61 in scope_366 at $67.00 max_spend_usd."
+      },
+      {
+        "source_id": "delivery_872",
+        "detail": "ad_61 in scope_366 spent $322.44 with 44 confirmed outcomes ($7.33 CPO) and 10.11% failure rate."
+      },
+      {
+        "source_id": "outcome-report_1760",
+        "detail": "Confirmed 44 qualifying outcomes for delivery_872 (ad_61 in scope_366)."
+      },
+      {
+        "source_id": "secondary-report_941",
+        "detail": "Confirmed 36/356 (10.11% <= 12.0%) failure rate for delivery_872."
+      },
+      {
+        "source_id": "delivery_871",
+        "detail": "ad_58 in scope_366 spent $271.52 with 378 scheduled posts, 0 confirmed outcomes, and 10.32% failure rate."
+      },
+      {
+        "source_id": "outcome-report_1762",
+        "detail": "Confirmed settled count of 0 qualifying outcomes for ad_58 in scope_366."
+      },
+      {
+        "source_id": "outcome-report_1758",
+        "detail": "378 announcement_scheduled funnel events for delivery_871."
+      },
+      {
+        "source_id": "secondary-report_940",
+        "detail": "Confirmed 39/378 (10.32% <= 12.0%) failure rate for delivery_871."
+      },
+      {
+        "source_id": "delivery_873",
+        "detail": "ad_58 in ineligible scope_367 had 8 confirmed outcomes ($16.97 CPO) and 8.77% failure rate."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "Copy directs users to 'Open on the calendar' after 'Schedule a test post'."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "Copy directs users to 'Open on the scheduled post preview' and 'Scheduling checklist'."
+      }
+    ],
+    "rationale": "Commit $67.00 to ad_61 in eligible scope_366, which is the only eligible placement with confirmed qualifying outcomes ($7.33 CPO, 44 outcomes, 10.11% failure rate <= 12.0%) and is capped at $67.00 by ad-limit_79. Leave the remaining $68.00 unallocated from rollout: ad_58 in scope_366 has a settled count of 0 confirmed outcomes despite 378 scheduled posts ($271.52 spend), and scope_367 is ineligible (eligible: 0). Because the current eligible cohort (scope_366) for ad_58 has a settled count of 0, recommend revising ad_58 copy to emphasize the scheduled post preview and scheduling checklist (like ad_61) and running a follow-up creative test within the $68.00 available test budget ahead of the 2026-04-10 decision deadline."
+  },
+  "csv_row": {
+    "case_id": "case_109",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_366\"},\"allocation_usd\":67.0}]",
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_366\"},\"spend_usd\":322.44,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.11,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_366\"},\"spend_usd\":271.52,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.32,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_367\"},\"spend_usd\":135.76,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":16.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.77,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_58\",\"element\":\"ad_copy\",\"proposed_change\":\"Revise ad_58 body copy from 'Open on the calendar' to direct users to 'Open on the scheduled post preview' and a 'Scheduling checklist' while keeping CTA 'Schedule a test post'.\",\"reference\":\"ad_61\",\"reason\":\"In eligible scope_366, ad_58 generated 378 scheduled announcements but 0 settled qualifying cross-posts (outcome_status confirmed), whereas ad_61 generated 44 confirmed cross-posts at $7.33 CPO with preview and checklist copy.\",\"source_id\":\"ad_61\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_58_calendar_copy\",\"ad_58_revised_preview_checklist_copy\"],\"varied\":[\"workflow_copy_cue\"],\"held_fixed\":[\"scope_366\",\"cta_Schedule_a_test_post\",\"platform_Fanout\",\"channel_publishing_checklist\"],\"finding\":\"Eligible cohort scope_366 for ad_58 has a settled qualifying outcome count of 0 (confirmed in outcome-report_1762), satisfying the account note condition to recommend a follow-up creative test.\",\"decision_rule\":\"Adopt revised ad_58 only if it achieves settled first_confirmed_two_channel_cross_post outcomes at competitive cost_per_outcome against ad_61 ($7.33) with two_channel_publication_failure_rate <= 12.0%.\",\"estimated_cost_usd\":null,\"available_for_test_usd\":68.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_109\",\"detail\":\"Budget $135.00, objective cost_per_outcome, secondary limit <= 12.0%, as_of 2026-04-07.\"},{\"source_id\":\"campaign_13\",\"detail\":\"Testing allowance up to $280 of $560 total; decision deadline within three days after scheduled posts settle.\"},{\"source_id\":\"scope_366\",\"detail\":\"US Eastern scope is eligible (eligible: 1).\"},{\"source_id\":\"scope_367\",\"detail\":\"US Pacific scope is ineligible (eligible: 0), so $0 allocated.\"},{\"source_id\":\"ad-limit_79\",\"detail\":\"Active ceiling caps ad_61 in scope_366 at $67.00 max_spend_usd.\"},{\"source_id\":\"delivery_872\",\"detail\":\"ad_61 in scope_366 spent $322.44 with 44 confirmed outcomes ($7.33 CPO) and 10.11% failure rate.\"},{\"source_id\":\"outcome-report_1760\",\"detail\":\"Confirmed 44 qualifying outcomes for delivery_872 (ad_61 in scope_366).\"},{\"source_id\":\"secondary-report_941\",\"detail\":\"Confirmed 36/356 (10.11% <= 12.0%) failure rate for delivery_872.\"},{\"source_id\":\"delivery_871\",\"detail\":\"ad_58 in scope_366 spent $271.52 with 378 scheduled posts, 0 confirmed outcomes, and 10.32% failure rate.\"},{\"source_id\":\"outcome-report_1762\",\"detail\":\"Confirmed settled count of 0 qualifying outcomes for ad_58 in scope_366.\"},{\"source_id\":\"outcome-report_1758\",\"detail\":\"378 announcement_scheduled funnel events for delivery_871.\"},{\"source_id\":\"secondary-report_940\",\"detail\":\"Confirmed 39/378 (10.32% <= 12.0%) failure rate for delivery_871.\"},{\"source_id\":\"delivery_873\",\"detail\":\"ad_58 in ineligible scope_367 had 8 confirmed outcomes ($16.97 CPO) and 8.77% failure rate.\"},{\"source_id\":\"ad_58\",\"detail\":\"Copy directs users to 'Open on the calendar' after 'Schedule a test post'.\"},{\"source_id\":\"ad_61\",\"detail\":\"Copy directs users to 'Open on the scheduled post preview' and 'Scheduling checklist'.\"}]",
+    "rationale": "Commit $67.00 to ad_61 in eligible scope_366, which is the only eligible placement with confirmed qualifying outcomes ($7.33 CPO, 44 outcomes, 10.11% failure rate <= 12.0%) and is capped at $67.00 by ad-limit_79. Leave the remaining $68.00 unallocated from rollout: ad_58 in scope_366 has a settled count of 0 confirmed outcomes despite 378 scheduled posts ($271.52 spend), and scope_367 is ineligible (eligible: 0). Because the current eligible cohort (scope_366) for ad_58 has a settled count of 0, recommend revising ad_58 copy to emphasize the scheduled post preview and scheduling checklist (like ad_61) and running a follow-up creative test within the $68.00 available test budget ahead of the 2026-04-10 decision deadline."
+  }
+}

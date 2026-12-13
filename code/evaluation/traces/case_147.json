@@ -1,0 +1,161 @@
+{
+  "case_id": "case_147",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_391\", \"ad_id\": \"ad_55\", \"allocation_usd\": 130.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 9396,
+    "candidates_tokens": 1369,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 10765
+  },
+  "plan": {
+    "case_id": "case_147",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "spend_usd": 307.44,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.05,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 21.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": false
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_391"
+        },
+        "spend_usd": 307.44,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.49,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_391",
+        "detail": "Eligible scope for US Northeast desktop audience"
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Failed secondary limit with 21.0% no-show rate"
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Met secondary limit with 18.0% no-show rate"
+      },
+      {
+        "source_id": "secondary-report_978",
+        "detail": "Confirmed no-show rate for ad_54"
+      },
+      {
+        "source_id": "secondary-report_979",
+        "detail": "Confirmed no-show rate for ad_55"
+      }
+    ],
+    "rationale": "Ad 54 violates the maximum 20.0% no-show rate limit with 21.0%. Ad 55 meets the guardrail at 18.0% and is allocated the full $130 budget."
+  },
+  "csv_row": {
+    "case_id": "case_147",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_391\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_391\"},\"spend_usd\":307.44,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.05,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":21.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_391\"},\"spend_usd\":307.44,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.49,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_391\",\"detail\":\"Eligible scope for US Northeast desktop audience\"},{\"source_id\":\"ad_54\",\"detail\":\"Failed secondary limit with 21.0% no-show rate\"},{\"source_id\":\"ad_55\",\"detail\":\"Met secondary limit with 18.0% no-show rate\"},{\"source_id\":\"secondary-report_978\",\"detail\":\"Confirmed no-show rate for ad_54\"},{\"source_id\":\"secondary-report_979\",\"detail\":\"Confirmed no-show rate for ad_55\"}]",
+    "rationale": "Ad 54 violates the maximum 20.0% no-show rate limit with 21.0%. Ad 55 meets the guardrail at 18.0% and is allocated the full $130 budget."
+  }
+}

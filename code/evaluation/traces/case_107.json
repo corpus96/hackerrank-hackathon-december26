@@ -1,0 +1,327 @@
+{
+  "case_id": "case_107",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_41"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_156"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_573"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_574"
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_575"
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "error": "TOOL_BUDGET_EXCEEDED: max 8 tool calls reached; finalize now."
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 3,
+    "prompt_tokens": 21505,
+    "candidates_tokens": 3656,
+    "thoughts_tokens": 4841,
+    "cached_tokens": 3161,
+    "total_tokens": 30002
+  },
+  "plan": {
+    "case_id": "case_107",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.55,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_160"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_161"
+        },
+        "spend_usd": 312.72,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.6,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_156",
+        "element": "opening_caption_line",
+        "proposed_change": "Carry forward the added opening caption sentence 'See what happens to your group chats when you switch to the Fold8.' ahead of the original body copy while keeping the RCS Messaging video (00:00-00:14) and Learn More CTA unchanged.",
+        "reference": "ab-test_107",
+        "reason": "ab-test_107 isolated this single caption addition across mutually exclusive subjects with distinct eligible household keys, cutting cost per retained eligible Fold8 switcher order from $7.28 to $3.47.",
+        "source_id": "ad_156"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_107",
+        "arms": [
+          "ad_41",
+          "ad_156"
+        ],
+        "varied": [
+          "Opening caption sentence: ad_156 prepends 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence."
+        ],
+        "held_fixed": [
+          "Offer and Learn More CTA",
+          "Identical 14-second RCS Messaging video (00:00-00:14) and original body copy",
+          "California iOS 25-34 market, Facebook feed channel, and delivery dates",
+          "Mutually exclusive assignment roster and matched audit window"
+        ],
+        "finding": "ad_156 delivered 168 confirmed retained eligible Fold8 switcher orders at $3.47 CPO (8.55% return rate <= 10.0%) versus ad_41's 80 outcomes at $7.28 CPO (8.70% return rate <= 10.0%). Post-flight roster reconciliation confirmed one eligible assignment per subject across both arms, preassigned disjoint subjects in the second treatment batch (delivery_575), and distinct eligible household keys in the event export.",
+        "decision_rule": "Book full $160.00 California allocation to ad_156 in scope_160; no experiment rerun is required because assignment, eligibility keys, and single-variable isolation are already verified.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_107",
+        "detail": "Request budget $160.00, objective cost_per_outcome on retained_eligible_fold8_switcher_order, secondary rule eligible_fold8_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "campaign_09",
+        "detail": "Samsung Fold8 campaign brief defining one paid fulfilled order per eligible household after returns settle and a 3-day decision window."
+      },
+      {
+        "source_id": "scope_160",
+        "detail": "Eligible California Facebook feed iOS 25-34 scope with max_spend_usd 160.0."
+      },
+      {
+        "source_id": "scope_161",
+        "detail": "Ineligible Texas Android scope (eligible=0, max_spend_usd=null); excluded from funding."
+      },
+      {
+        "source_id": "ad_156",
+        "detail": "Challenger ad in scope_160 with 168 confirmed qualifying outcomes at $3.47 CPO on $582.48 spend and 8.55% return rate."
+      },
+      {
+        "source_id": "ad_41",
+        "detail": "Incumbent ad in scope_160 with 80 confirmed qualifying outcomes at $7.28 CPO on $582.48 spend and 8.70% return rate."
+      },
+      {
+        "source_id": "ab-test_107",
+        "detail": "Single-variable A/B test isolating the opening caption line with one eligible assignment per subject, disjoint second batch, and distinct eligible export keys."
+      },
+      {
+        "source_id": "delivery_573",
+        "detail": "Control delivery for ad_41 with 562 placed orders and 80 retained eligible switcher orders."
+      },
+      {
+        "source_id": "delivery_574",
+        "detail": "First treatment delivery for ad_156 with 600 placed orders, 40 retained eligible switcher orders, and 8.00% return rate."
+      },
+      {
+        "source_id": "delivery_575",
+        "detail": "Second disjoint preassigned treatment batch for ad_156 with 336 placed orders, 128 retained eligible switcher orders, and 9.52% return rate."
+      },
+      {
+        "source_id": "outcome-report_1202",
+        "detail": "Confirmed 80 retained_eligible_fold8_switcher_order outcomes for ad_41."
+      },
+      {
+        "source_id": "outcome-report_1204",
+        "detail": "Confirmed 40 retained_eligible_fold8_switcher_order outcomes for delivery_574."
+      },
+      {
+        "source_id": "outcome-report_1206",
+        "detail": "Confirmed 128 retained_eligible_fold8_switcher_order outcomes for delivery_575."
+      },
+      {
+        "source_id": "secondary-report_664",
+        "detail": "Confirmed 8.70% eligible_fold8_return_rate (48/552) for ad_41, meeting <= 10.0%."
+      },
+      {
+        "source_id": "secondary-report_665",
+        "detail": "Confirmed 8.00% eligible_fold8_return_rate (48/600) for delivery_574, meeting <= 10.0%."
+      },
+      {
+        "source_id": "secondary-report_666",
+        "detail": "Confirmed 9.52% eligible_fold8_return_rate (32/336) for delivery_575, meeting <= 10.0%."
+      }
+    ],
+    "rationale": "Challenger ad_156 earns the full $160.00 California booking in eligible scope_160 (unallocated_budget_usd = $0.00; scope_161 is ineligible). Counting retained_eligible_fold8_switcher_order once per eligible household after the return window, ad_156 achieved 168 confirmed outcomes at $3.47 CPO versus ad_41's 80 outcomes at $7.28 CPO on identical $582.48 spend, while meeting the <= 10.0% return-rate guardrail (8.55% vs 8.70%). Because ab-test_107 held the offer, Learn More CTA, original body copy, 14-second RCS Messaging video (00:00-00:14), market, channel, and dates fixed while only adding the opening sentence 'See what happens to your group chats when you switch to the Fold8.', that opening switcher hook is the isolated gain to carry forward. No rerun is required because post-flight reconciliation verified one eligible assignment per subject, preassigned disjoint subjects in delivery_575, and distinct eligible household keys across the entire export."
+  },
+  "csv_row": {
+    "case_id": "case_107",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.55,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.7,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_161\"},\"spend_usd\":312.72,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.6,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_156\",\"element\":\"opening_caption_line\",\"proposed_change\":\"Carry forward the added opening caption sentence 'See what happens to your group chats when you switch to the Fold8.' ahead of the original body copy while keeping the RCS Messaging video (00:00-00:14) and Learn More CTA unchanged.\",\"reference\":\"ab-test_107\",\"reason\":\"ab-test_107 isolated this single caption addition across mutually exclusive subjects with distinct eligible household keys, cutting cost per retained eligible Fold8 switcher order from $7.28 to $3.47.\",\"source_id\":\"ad_156\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_107\",\"arms\":[\"ad_41\",\"ad_156\"],\"varied\":[\"Opening caption sentence: ad_156 prepends 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence.\"],\"held_fixed\":[\"Offer and Learn More CTA\",\"Identical 14-second RCS Messaging video (00:00-00:14) and original body copy\",\"California iOS 25-34 market, Facebook feed channel, and delivery dates\",\"Mutually exclusive assignment roster and matched audit window\"],\"finding\":\"ad_156 delivered 168 confirmed retained eligible Fold8 switcher orders at $3.47 CPO (8.55% return rate <= 10.0%) versus ad_41's 80 outcomes at $7.28 CPO (8.70% return rate <= 10.0%). Post-flight roster reconciliation confirmed one eligible assignment per subject across both arms, preassigned disjoint subjects in the second treatment batch (delivery_575), and distinct eligible household keys in the event export.\",\"decision_rule\":\"Book full $160.00 California allocation to ad_156 in scope_160; no experiment rerun is required because assignment, eligibility keys, and single-variable isolation are already verified.\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":0.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_107\",\"detail\":\"Request budget $160.00, objective cost_per_outcome on retained_eligible_fold8_switcher_order, secondary rule eligible_fold8_return_rate <= 10.0%.\"},{\"source_id\":\"campaign_09\",\"detail\":\"Samsung Fold8 campaign brief defining one paid fulfilled order per eligible household after returns settle and a 3-day decision window.\"},{\"source_id\":\"scope_160\",\"detail\":\"Eligible California Facebook feed iOS 25-34 scope with max_spend_usd 160.0.\"},{\"source_id\":\"scope_161\",\"detail\":\"Ineligible Texas Android scope (eligible=0, max_spend_usd=null); excluded from funding.\"},{\"source_id\":\"ad_156\",\"detail\":\"Challenger ad in scope_160 with 168 confirmed qualifying outcomes at $3.47 CPO on $582.48 spend and 8.55% return rate.\"},{\"source_id\":\"ad_41\",\"detail\":\"Incumbent ad in scope_160 with 80 confirmed qualifying outcomes at $7.28 CPO on $582.48 spend and 8.70% return rate.\"},{\"source_id\":\"ab-test_107\",\"detail\":\"Single-variable A/B test isolating the opening caption line with one eligible assignment per subject, disjoint second batch, and distinct eligible export keys.\"},{\"source_id\":\"delivery_573\",\"detail\":\"Control delivery for ad_41 with 562 placed orders and 80 retained eligible switcher orders.\"},{\"source_id\":\"delivery_574\",\"detail\":\"First treatment delivery for ad_156 with 600 placed orders, 40 retained eligible switcher orders, and 8.00% return rate.\"},{\"source_id\":\"delivery_575\",\"detail\":\"Second disjoint preassigned treatment batch for ad_156 with 336 placed orders, 128 retained eligible switcher orders, and 9.52% return rate.\"},{\"source_id\":\"outcome-report_1202\",\"detail\":\"Confirmed 80 retained_eligible_fold8_switcher_order outcomes for ad_41.\"},{\"source_id\":\"outcome-report_1204\",\"detail\":\"Confirmed 40 retained_eligible_fold8_switcher_order outcomes for delivery_574.\"},{\"source_id\":\"outcome-report_1206\",\"detail\":\"Confirmed 128 retained_eligible_fold8_switcher_order outcomes for delivery_575.\"},{\"source_id\":\"secondary-report_664\",\"detail\":\"Confirmed 8.70% eligible_fold8_return_rate (48/552) for ad_41, meeting <= 10.0%.\"},{\"source_id\":\"secondary-report_665\",\"detail\":\"Confirmed 8.00% eligible_fold8_return_rate (48/600) for delivery_574, meeting <= 10.0%.\"},{\"source_id\":\"secondary-report_666\",\"detail\":\"Confirmed 9.52% eligible_fold8_return_rate (32/336) for delivery_575, meeting <= 10.0%.\"}]",
+    "rationale": "Challenger ad_156 earns the full $160.00 California booking in eligible scope_160 (unallocated_budget_usd = $0.00; scope_161 is ineligible). Counting retained_eligible_fold8_switcher_order once per eligible household after the return window, ad_156 achieved 168 confirmed outcomes at $3.47 CPO versus ad_41's 80 outcomes at $7.28 CPO on identical $582.48 spend, while meeting the <= 10.0% return-rate guardrail (8.55% vs 8.70%). Because ab-test_107 held the offer, Learn More CTA, original body copy, 14-second RCS Messaging video (00:00-00:14), market, channel, and dates fixed while only adding the opening sentence 'See what happens to your group chats when you switch to the Fold8.', that opening switcher hook is the isolated gain to carry forward. No rerun is required because post-flight reconciliation verified one eligible assignment per subject, preassigned disjoint subjects in delivery_575, and distinct eligible household keys across the entire export."
+  }
+}

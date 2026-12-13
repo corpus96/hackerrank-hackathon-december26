@@ -1,0 +1,292 @@
+{
+  "case_id": "case_94",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_692\", \"ad_id\": \"ad_71\", \"allocation_usd\": 150.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 3,
+    "prompt_tokens": 16493,
+    "candidates_tokens": 3411,
+    "thoughts_tokens": 2598,
+    "cached_tokens": 1374,
+    "total_tokens": 22502
+  },
+  "plan": {
+    "case_id": "case_94",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_689"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.59,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_690"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.14,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_691"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.76,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.84,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_94",
+        "detail": "Budget USD 150.0, objective cost_per_outcome for verified_eligible_in_store_purchase, secondary guardrail invalid_campaign_code_rate <= 10.0%."
+      },
+      {
+        "source_id": "campaign_16",
+        "detail": "Campaign brief defining qualifying outcome as one eligible paid purchase per campaign code confirmed by store receipt."
+      },
+      {
+        "source_id": "scope_692",
+        "detail": "Eligible Nashik Facebook feed desktop/web scope with max_spend_usd 150.0."
+      },
+      {
+        "source_id": "scope_690",
+        "detail": "Eligible Parbhani Facebook feed desktop/web scope with max_spend_usd 150.0."
+      },
+      {
+        "source_id": "scope_689",
+        "detail": "Ineligible (eligible=0) Parbhani Facebook feed mobile/iOS scope."
+      },
+      {
+        "source_id": "scope_691",
+        "detail": "Ineligible (eligible=0) Nashik Facebook feed mobile/Android scope."
+      },
+      {
+        "source_id": "ad_71",
+        "detail": "Nashik creative used in scope_691 and scope_692."
+      },
+      {
+        "source_id": "ad_72",
+        "detail": "Parbhani creative used in scope_689 and scope_690."
+      },
+      {
+        "source_id": "delivery_1373",
+        "detail": "Delivery for scope_692 / ad_71 with USD 492.75 spend."
+      },
+      {
+        "source_id": "outcome-report_2891",
+        "detail": "Confirmed 70 verified_eligible_in_store_purchase outcomes for scope_692 (CPO USD 7.04)."
+      },
+      {
+        "source_id": "secondary-report_1442",
+        "detail": "Confirmed invalid_campaign_code_rate 7.84% (60/765 <= 10.0%) for scope_692."
+      },
+      {
+        "source_id": "outcome-report_2890",
+        "detail": "765 parlour_directions_tap funnel events for scope_692."
+      },
+      {
+        "source_id": "delivery_1371",
+        "detail": "Delivery for scope_690 / ad_72 with USD 492.75 spend."
+      },
+      {
+        "source_id": "outcome-report_2887",
+        "detail": "Confirmed 40 verified_eligible_in_store_purchase outcomes for scope_690 (CPO USD 12.32)."
+      },
+      {
+        "source_id": "secondary-report_1440",
+        "detail": "Confirmed invalid_campaign_code_rate 8.14% (35/430 <= 10.0%) for scope_690."
+      },
+      {
+        "source_id": "outcome-report_2886",
+        "detail": "430 parlour_directions_tap funnel events for scope_690."
+      },
+      {
+        "source_id": "delivery_1370",
+        "detail": "Delivery for scope_689 / ad_72 with USD 492.75 spend."
+      },
+      {
+        "source_id": "outcome-report_2885",
+        "detail": "Confirmed 80 verified_eligible_in_store_purchase outcomes for scope_689 (CPO USD 6.16)."
+      },
+      {
+        "source_id": "secondary-report_1439",
+        "detail": "Confirmed invalid_campaign_code_rate 7.59% (30/395 <= 10.0%) for scope_689."
+      },
+      {
+        "source_id": "outcome-report_2884",
+        "detail": "395 parlour_directions_tap funnel events for scope_689."
+      },
+      {
+        "source_id": "delivery_1372",
+        "detail": "Delivery for scope_691 / ad_71 with USD 492.75 spend."
+      },
+      {
+        "source_id": "outcome-report_2889",
+        "detail": "Confirmed 55 verified_eligible_in_store_purchase outcomes for scope_691 (CPO USD 8.96)."
+      },
+      {
+        "source_id": "secondary-report_1441",
+        "detail": "Confirmed invalid_campaign_code_rate 6.76% (25/370 <= 10.0%) for scope_691."
+      },
+      {
+        "source_id": "outcome-report_2888",
+        "detail": "370 parlour_directions_tap funnel events for scope_691."
+      }
+    ],
+    "rationale": "Allocate the full USD 150.00 to scope_692 (Nashik, Facebook feed, desktop/web, ad_71), which achieves the lowest cost per verified_eligible_in_store_purchase among eligible scopes at USD 7.04 (70 confirmed purchases on USD 492.75 spend) and passes the secondary guardrail with a 7.84% invalid_campaign_code_rate (60/765 <= 10.0%). Two breakdowns are decisive here: (1) Device/OS paired with eligibility—region-level totals hide opposite device splits and mask eligibility constraints, because Parbhani mobile/iOS (scope_689, CPO USD 6.16) and Nashik mobile/Android (scope_691, CPO USD 8.96) are both ineligible (eligible=0), leaving only the desktop/web scopes where Nashik (scope_692, USD 7.04) strongly beats Parbhani (scope_690, USD 12.32, 40 purchases, 8.14% invalid rate); and (2) Receipt-verified outcomes vs. upper-funnel parlour_directions_tap—Parbhani desktop (scope_690) generated more direction taps than Parbhani mobile (scope_689) (430 vs. 395) yet half as many receipt-verified in-store purchases (40 vs. 80), so only confirmed qualifying purchases per campaign code should guide spend."
+  },
+  "csv_row": {
+    "case_id": "case_94",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_692\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_689\"},\"spend_usd\":492.75,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.59,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_690\"},\"spend_usd\":492.75,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.14,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_691\"},\"spend_usd\":492.75,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":6.76,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_692\"},\"spend_usd\":492.75,\"qualifying_outcomes\":70,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.84,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_94\",\"detail\":\"Budget USD 150.0, objective cost_per_outcome for verified_eligible_in_store_purchase, secondary guardrail invalid_campaign_code_rate <= 10.0%.\"},{\"source_id\":\"campaign_16\",\"detail\":\"Campaign brief defining qualifying outcome as one eligible paid purchase per campaign code confirmed by store receipt.\"},{\"source_id\":\"scope_692\",\"detail\":\"Eligible Nashik Facebook feed desktop/web scope with max_spend_usd 150.0.\"},{\"source_id\":\"scope_690\",\"detail\":\"Eligible Parbhani Facebook feed desktop/web scope with max_spend_usd 150.0.\"},{\"source_id\":\"scope_689\",\"detail\":\"Ineligible (eligible=0) Parbhani Facebook feed mobile/iOS scope.\"},{\"source_id\":\"scope_691\",\"detail\":\"Ineligible (eligible=0) Nashik Facebook feed mobile/Android scope.\"},{\"source_id\":\"ad_71\",\"detail\":\"Nashik creative used in scope_691 and scope_692.\"},{\"source_id\":\"ad_72\",\"detail\":\"Parbhani creative used in scope_689 and scope_690.\"},{\"source_id\":\"delivery_1373\",\"detail\":\"Delivery for scope_692 / ad_71 with USD 492.75 spend.\"},{\"source_id\":\"outcome-report_2891\",\"detail\":\"Confirmed 70 verified_eligible_in_store_purchase outcomes for scope_692 (CPO USD 7.04).\"},{\"source_id\":\"secondary-report_1442\",\"detail\":\"Confirmed invalid_campaign_code_rate 7.84% (60/765 <= 10.0%) for scope_692.\"},{\"source_id\":\"outcome-report_2890\",\"detail\":\"765 parlour_directions_tap funnel events for scope_692.\"},{\"source_id\":\"delivery_1371\",\"detail\":\"Delivery for scope_690 / ad_72 with USD 492.75 spend.\"},{\"source_id\":\"outcome-report_2887\",\"detail\":\"Confirmed 40 verified_eligible_in_store_purchase outcomes for scope_690 (CPO USD 12.32).\"},{\"source_id\":\"secondary-report_1440\",\"detail\":\"Confirmed invalid_campaign_code_rate 8.14% (35/430 <= 10.0%) for scope_690.\"},{\"source_id\":\"outcome-report_2886\",\"detail\":\"430 parlour_directions_tap funnel events for scope_690.\"},{\"source_id\":\"delivery_1370\",\"detail\":\"Delivery for scope_689 / ad_72 with USD 492.75 spend.\"},{\"source_id\":\"outcome-report_2885\",\"detail\":\"Confirmed 80 verified_eligible_in_store_purchase outcomes for scope_689 (CPO USD 6.16).\"},{\"source_id\":\"secondary-report_1439\",\"detail\":\"Confirmed invalid_campaign_code_rate 7.59% (30/395 <= 10.0%) for scope_689.\"},{\"source_id\":\"outcome-report_2884\",\"detail\":\"395 parlour_directions_tap funnel events for scope_689.\"},{\"source_id\":\"delivery_1372\",\"detail\":\"Delivery for scope_691 / ad_71 with USD 492.75 spend.\"},{\"source_id\":\"outcome-report_2889\",\"detail\":\"Confirmed 55 verified_eligible_in_store_purchase outcomes for scope_691 (CPO USD 8.96).\"},{\"source_id\":\"secondary-report_1441\",\"detail\":\"Confirmed invalid_campaign_code_rate 6.76% (25/370 <= 10.0%) for scope_691.\"},{\"source_id\":\"outcome-report_2888\",\"detail\":\"370 parlour_directions_tap funnel events for scope_691.\"}]",
+    "rationale": "Allocate the full USD 150.00 to scope_692 (Nashik, Facebook feed, desktop/web, ad_71), which achieves the lowest cost per verified_eligible_in_store_purchase among eligible scopes at USD 7.04 (70 confirmed purchases on USD 492.75 spend) and passes the secondary guardrail with a 7.84% invalid_campaign_code_rate (60/765 <= 10.0%). Two breakdowns are decisive here: (1) Device/OS paired with eligibility—region-level totals hide opposite device splits and mask eligibility constraints, because Parbhani mobile/iOS (scope_689, CPO USD 6.16) and Nashik mobile/Android (scope_691, CPO USD 8.96) are both ineligible (eligible=0), leaving only the desktop/web scopes where Nashik (scope_692, USD 7.04) strongly beats Parbhani (scope_690, USD 12.32, 40 purchases, 8.14% invalid rate); and (2) Receipt-verified outcomes vs. upper-funnel parlour_directions_tap—Parbhani desktop (scope_690) generated more direction taps than Parbhani mobile (scope_689) (430 vs. 395) yet half as many receipt-verified in-store purchases (40 vs. 80), so only confirmed qualifying purchases per campaign code should guide spend."
+  }
+}

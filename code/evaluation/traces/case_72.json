@@ -1,0 +1,317 @@
+{
+  "case_id": "case_72",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_85"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_86"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_91"
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_88"
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1097\", \"ad_id\": \"ad_85\", \"allocation_usd\": 120.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "error": "TOOL_BUDGET_EXCEEDED: max 8 tool calls reached; finalize now."
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 5,
+    "prompt_tokens": 40966,
+    "candidates_tokens": 3771,
+    "thoughts_tokens": 5030,
+    "cached_tokens": 14616,
+    "total_tokens": 49767
+  },
+  "plan": {
+    "case_id": "case_72",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1098"
+        },
+        "spend_usd": 905.38,
+        "qualifying_outcomes": 217,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.69,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "ad_copy_and_product_visual",
+        "proposed_change": "Test explicit first-order discount framing with delivery and easy-return reassurance callouts in the copy, paired with a flat-lay apparel product image displaying an on-screen product code for quick in-app lookup, evaluated strictly on cost per first_paid_delivered_eligible_app_order and first_order_delivery_failure_rate <= 10.0%.",
+        "reference": "Peer ad_91 (delivery_1984): copy states 'Another reason to try Meesho? Get up to 35% off on your first order! Also enjoy Free Delivery Cash-on-delivery Easy returns' and visual (00:00-00:05) shows a flat-lay ethnic outfit with on-screen product code 's-10022669'.",
+        "reason": "Replaces generic welcome-offer phrasing in ad_85 with concrete value and trust cues inspired by peer ad_91 while verifying whether it improves qualifying order CPO without raising delivery failures.",
+        "source_id": "ad_91"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_72",
+        "detail": "Budget USD 120.0, objective cost_per_outcome for first_paid_delivered_eligible_app_order, secondary guardrail first_order_delivery_failure_rate <= 10.0% as of 2026-11-21."
+      },
+      {
+        "source_id": "campaign_19",
+        "detail": "Flipkart campaign targeting eligible new shoppers in Hyderabad and Pune for first paid, delivered eligible app orders."
+      },
+      {
+        "source_id": "scope_1097",
+        "detail": "Eligible Hyderabad iOS Facebook feed first-time apparel shoppers scope with max_spend_usd 120.0."
+      },
+      {
+        "source_id": "scope_1098",
+        "detail": "Ineligible Pune Android scope (eligible=0), excluded from budget allocation."
+      },
+      {
+        "source_id": "delivery_1981",
+        "detail": "ad_85 on scope_1097 spent USD 768.74 for 147 confirmed qualifying orders (CPO USD 5.23) and 6.25% delivery failure rate."
+      },
+      {
+        "source_id": "outcome-report_4163",
+        "detail": "Confirmed 147 first_paid_delivered_eligible_app_order outcomes for delivery_1981."
+      },
+      {
+        "source_id": "outcome-report_4168",
+        "detail": "Tracked 2191 outbound_click funnel events for delivery_1981 (no engagement_interaction metric tracked)."
+      },
+      {
+        "source_id": "secondary-report_2047",
+        "detail": "Confirmed 6.25% (14/224) first_order_delivery_failure_rate for delivery_1981, meeting <= 10.0%."
+      },
+      {
+        "source_id": "delivery_1982",
+        "detail": "ad_86 on scope_1097 spent USD 768.74 for 119 confirmed qualifying orders (CPO USD 6.46) and 6.9% failure rate."
+      },
+      {
+        "source_id": "outcome-report_4165",
+        "detail": "Confirmed 119 first_paid_delivered_eligible_app_order outcomes for delivery_1982."
+      },
+      {
+        "source_id": "secondary-report_2048",
+        "detail": "Confirmed 6.9% (28/406) first_order_delivery_failure_rate for delivery_1982, meeting <= 10.0%."
+      },
+      {
+        "source_id": "delivery_1983",
+        "detail": "ad_86 on ineligible scope_1098 achieved USD 4.17 CPO but cannot be funded due to eligible=0."
+      },
+      {
+        "source_id": "delivery_1984",
+        "detail": "Meesho peer reference on scope_1096 using ad_91: USD 1387.82 spend, 7098 clicks, 7868 interactions."
+      },
+      {
+        "source_id": "scope_1096",
+        "detail": "Peer scope matching Hyderabad iOS Facebook feed first-time clothes shoppers."
+      },
+      {
+        "source_id": "outcome-report_4169",
+        "detail": "Meesho delivery_1984 reported 7868 stage=funnel engagement_interaction events (clicks and reactions, 2026-10-28 to 2026-11-10), which is a non-comparable funnel metric unsuitable for setting a creative test target."
+      },
+      {
+        "source_id": "outcome-report_4170",
+        "detail": "Meesho delivery_1984 reported 154 qualifying first_paid_delivered_eligible_app_order outcomes (USD 9.01 CPO) with no secondary failure rate reported."
+      },
+      {
+        "source_id": "ad_91",
+        "detail": "Peer creative copy ('Get up to 35% off on your first order! Also enjoy Free Delivery Cash-on-delivery Easy returns') and 00:00-00:05 flat-lay visual with code 's-10022669'."
+      }
+    ],
+    "rationale": "No, Meesho (delivery_1984) cannot be used to set an engagement target for Flipkart's next creative test: its 7,868 engagement_interaction count (outcome-report_4169) is a stage='funnel' metric combining clicks and reactions (2026-10-28 to 2026-11-10), whereas Flipkart tracks outbound_click and optimizes solely for confirmed qualifying first_paid_delivered_eligible_app_order outcomes (stage='outcome') under a <= 10.0% delivery failure rate limit (even on qualifying orders, delivery_1984 had a worse USD 9.01 CPO and no reported delivery failure guardrail). For client spend, allocate all USD 120.00 to scope_1097 with ad_85 (delivery_1981), leaving USD 0.00 unallocated: scope_1098 is ineligible (eligible=0), and within eligible scope_1097, ad_85 delivers a lower confirmed CPO (USD 5.23 vs. USD 6.46 for ad_86) and a lower delivery failure rate (6.25% vs. 6.90%, both <= 10.0%). Inspired by peer ad_91's explicit copy ('Get up to 35% off on your first order! Also enjoy Free Delivery Cash-on-delivery Easy returns') and 00:00-00:05 flat-lay outfit image displaying product code 's-10022669', Flipkart should test concrete first-order discount and delivery/easy-return reassurance copy paired with a flat-lay apparel visual and scannable item code, judged on qualifying order CPO and delivery failure rate."
+  },
+  "csv_row": {
+    "case_id": "case_72",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.25,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.9,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1098\"},\"spend_usd\":905.38,\"qualifying_outcomes\":217,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.69,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"ad_copy_and_product_visual\",\"proposed_change\":\"Test explicit first-order discount framing with delivery and easy-return reassurance callouts in the copy, paired with a flat-lay apparel product image displaying an on-screen product code for quick in-app lookup, evaluated strictly on cost per first_paid_delivered_eligible_app_order and first_order_delivery_failure_rate <= 10.0%.\",\"reference\":\"Peer ad_91 (delivery_1984): copy states 'Another reason to try Meesho? Get up to 35% off on your first order! Also enjoy Free Delivery Cash-on-delivery Easy returns' and visual (00:00-00:05) shows a flat-lay ethnic outfit with on-screen product code 's-10022669'.\",\"reason\":\"Replaces generic welcome-offer phrasing in ad_85 with concrete value and trust cues inspired by peer ad_91 while verifying whether it improves qualifying order CPO without raising delivery failures.\",\"source_id\":\"ad_91\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_72\",\"detail\":\"Budget USD 120.0, objective cost_per_outcome for first_paid_delivered_eligible_app_order, secondary guardrail first_order_delivery_failure_rate <= 10.0% as of 2026-11-21.\"},{\"source_id\":\"campaign_19\",\"detail\":\"Flipkart campaign targeting eligible new shoppers in Hyderabad and Pune for first paid, delivered eligible app orders.\"},{\"source_id\":\"scope_1097\",\"detail\":\"Eligible Hyderabad iOS Facebook feed first-time apparel shoppers scope with max_spend_usd 120.0.\"},{\"source_id\":\"scope_1098\",\"detail\":\"Ineligible Pune Android scope (eligible=0), excluded from budget allocation.\"},{\"source_id\":\"delivery_1981\",\"detail\":\"ad_85 on scope_1097 spent USD 768.74 for 147 confirmed qualifying orders (CPO USD 5.23) and 6.25% delivery failure rate.\"},{\"source_id\":\"outcome-report_4163\",\"detail\":\"Confirmed 147 first_paid_delivered_eligible_app_order outcomes for delivery_1981.\"},{\"source_id\":\"outcome-report_4168\",\"detail\":\"Tracked 2191 outbound_click funnel events for delivery_1981 (no engagement_interaction metric tracked).\"},{\"source_id\":\"secondary-report_2047\",\"detail\":\"Confirmed 6.25% (14/224) first_order_delivery_failure_rate for delivery_1981, meeting <= 10.0%.\"},{\"source_id\":\"delivery_1982\",\"detail\":\"ad_86 on scope_1097 spent USD 768.74 for 119 confirmed qualifying orders (CPO USD 6.46) and 6.9% failure rate.\"},{\"source_id\":\"outcome-report_4165\",\"detail\":\"Confirmed 119 first_paid_delivered_eligible_app_order outcomes for delivery_1982.\"},{\"source_id\":\"secondary-report_2048\",\"detail\":\"Confirmed 6.9% (28/406) first_order_delivery_failure_rate for delivery_1982, meeting <= 10.0%.\"},{\"source_id\":\"delivery_1983\",\"detail\":\"ad_86 on ineligible scope_1098 achieved USD 4.17 CPO but cannot be funded due to eligible=0.\"},{\"source_id\":\"delivery_1984\",\"detail\":\"Meesho peer reference on scope_1096 using ad_91: USD 1387.82 spend, 7098 clicks, 7868 interactions.\"},{\"source_id\":\"scope_1096\",\"detail\":\"Peer scope matching Hyderabad iOS Facebook feed first-time clothes shoppers.\"},{\"source_id\":\"outcome-report_4169\",\"detail\":\"Meesho delivery_1984 reported 7868 stage=funnel engagement_interaction events (clicks and reactions, 2026-10-28 to 2026-11-10), which is a non-comparable funnel metric unsuitable for setting a creative test target.\"},{\"source_id\":\"outcome-report_4170\",\"detail\":\"Meesho delivery_1984 reported 154 qualifying first_paid_delivered_eligible_app_order outcomes (USD 9.01 CPO) with no secondary failure rate reported.\"},{\"source_id\":\"ad_91\",\"detail\":\"Peer creative copy ('Get up to 35% off on your first order! Also enjoy Free Delivery Cash-on-delivery Easy returns') and 00:00-00:05 flat-lay visual with code 's-10022669'.\"}]",
+    "rationale": "No, Meesho (delivery_1984) cannot be used to set an engagement target for Flipkart's next creative test: its 7,868 engagement_interaction count (outcome-report_4169) is a stage='funnel' metric combining clicks and reactions (2026-10-28 to 2026-11-10), whereas Flipkart tracks outbound_click and optimizes solely for confirmed qualifying first_paid_delivered_eligible_app_order outcomes (stage='outcome') under a <= 10.0% delivery failure rate limit (even on qualifying orders, delivery_1984 had a worse USD 9.01 CPO and no reported delivery failure guardrail). For client spend, allocate all USD 120.00 to scope_1097 with ad_85 (delivery_1981), leaving USD 0.00 unallocated: scope_1098 is ineligible (eligible=0), and within eligible scope_1097, ad_85 delivers a lower confirmed CPO (USD 5.23 vs. USD 6.46 for ad_86) and a lower delivery failure rate (6.25% vs. 6.90%, both <= 10.0%). Inspired by peer ad_91's explicit copy ('Get up to 35% off on your first order! Also enjoy Free Delivery Cash-on-delivery Easy returns') and 00:00-00:05 flat-lay outfit image displaying product code 's-10022669', Flipkart should test concrete first-order discount and delivery/easy-return reassurance copy paired with a flat-lay apparel visual and scannable item code, judged on qualifying order CPO and delivery failure rate."
+  }
+}

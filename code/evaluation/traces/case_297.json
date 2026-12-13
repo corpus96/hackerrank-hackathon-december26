@@ -1,0 +1,157 @@
+{
+  "case_id": "case_297",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_831\", \"ad_id\": \"ad_127\", \"allocation_usd\": 160.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 12512,
+    "candidates_tokens": 1561,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 14073
+  },
+  "plan": {
+    "case_id": "case_297",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_831"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_831"
+        },
+        "spend_usd": 1494.22,
+        "qualifying_outcomes": 238,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.21,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_831"
+        },
+        "spend_usd": 1494.22,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_831",
+        "detail": "Eligible Northeast mobile iOS scope with max spend 160.0."
+      },
+      {
+        "source_id": "scope_832",
+        "detail": "Northeast desktop scope with max spend 0.0."
+      },
+      {
+        "source_id": "scope_833",
+        "detail": "Ineligible Midwest scope."
+      },
+      {
+        "source_id": "delivery_1592",
+        "detail": "Ad 127 in scope 831 achieved cost per outcome of 6.28."
+      }
+    ],
+    "rationale": "Budget is allocated entirely to scope_831 with ad_127, which achieves the lowest cost per qualifying retained order (USD 6.28) among eligible scopes with non-zero spend caps while satisfying the substitution rate limit of 8.21% <= 10.0%. Scope 832 has a max spend of USD 0.0, and scope 833 is ineligible."
+  },
+  "csv_row": {
+    "case_id": "case_297",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_831\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_831\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":238,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_831\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_831\",\"detail\":\"Eligible Northeast mobile iOS scope with max spend 160.0.\"},{\"source_id\":\"scope_832\",\"detail\":\"Northeast desktop scope with max spend 0.0.\"},{\"source_id\":\"scope_833\",\"detail\":\"Ineligible Midwest scope.\"},{\"source_id\":\"delivery_1592\",\"detail\":\"Ad 127 in scope 831 achieved cost per outcome of 6.28.\"}]",
+    "rationale": "Budget is allocated entirely to scope_831 with ad_127, which achieves the lowest cost per qualifying retained order (USD 6.28) among eligible scopes with non-zero spend caps while satisfying the substitution rate limit of 8.21% <= 10.0%. Scope 832 has a max spend of USD 0.0, and scope 833 is ineligible."
+  }
+}

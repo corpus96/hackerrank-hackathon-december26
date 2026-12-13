@@ -1,0 +1,234 @@
+{
+  "case_id": "case_192",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_200"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_201"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1161\", \"ad_id\": \"ad_201\", \"allocation_usd\": 150.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 16463,
+    "candidates_tokens": 1946,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 18409
+  },
+  "plan": {
+    "case_id": "case_192",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "Video framing and timing",
+        "proposed_change": "Isolate a single creative edit on the rollout-ready creative while keeping everything else fixed.",
+        "reference": "00:00-00:03",
+        "reason": "Test a single creative edit next to further optimize performance.",
+        "source_id": "ad_201"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_192",
+        "arms": [
+          "ad_200",
+          "ad_201"
+        ],
+        "varied": [
+          "presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "ad_201 achieved lower cost per outcome than ad_200.",
+        "decision_rule": "Allocate rollout budget to winning ad_201.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 280.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1161",
+        "detail": "California open-ear placement"
+      },
+      {
+        "source_id": "ad_201",
+        "detail": "Winning variant ad_201 selected for rollout"
+      },
+      {
+        "source_id": "ab-test_192",
+        "detail": "Completed trial comparison between trial variants"
+      },
+      {
+        "source_id": "ad-limit_826",
+        "detail": "Signed trafficking handoff and placement rules"
+      }
+    ],
+    "rationale": "We can buy ad_201 for the California open-ear placement because it achieved a superior cost per retained outcome ($9.94 vs $13.45) with a return rate of 6.35%, meeting the <= 10.0% limit. The completed trial established that variant ad_201 outperformed ad_200 under identical placement rules. To test a single creative edit next, we propose isolating a specific framing tweak on ad_201 while keeping the approved cue, audience, placement, offer, destination, and CTA fixed."
+  },
+  "csv_row": {
+    "case_id": "case_192",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.35,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"Video framing and timing\",\"proposed_change\":\"Isolate a single creative edit on the rollout-ready creative while keeping everything else fixed.\",\"reference\":\"00:00-00:03\",\"reason\":\"Test a single creative edit next to further optimize performance.\",\"source_id\":\"ad_201\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_192\",\"arms\":[\"ad_200\",\"ad_201\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"offer\",\"destination\"],\"finding\":\"ad_201 achieved lower cost per outcome than ad_200.\",\"decision_rule\":\"Allocate rollout budget to winning ad_201.\",\"estimated_cost_usd\":50.0,\"available_for_test_usd\":280.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1161\",\"detail\":\"California open-ear placement\"},{\"source_id\":\"ad_201\",\"detail\":\"Winning variant ad_201 selected for rollout\"},{\"source_id\":\"ab-test_192\",\"detail\":\"Completed trial comparison between trial variants\"},{\"source_id\":\"ad-limit_826\",\"detail\":\"Signed trafficking handoff and placement rules\"}]",
+    "rationale": "We can buy ad_201 for the California open-ear placement because it achieved a superior cost per retained outcome ($9.94 vs $13.45) with a return rate of 6.35%, meeting the <= 10.0% limit. The completed trial established that variant ad_201 outperformed ad_200 under identical placement rules. To test a single creative edit next, we propose isolating a specific framing tweak on ad_201 while keeping the approved cue, audience, placement, offer, destination, and CTA fixed."
+  }
+}

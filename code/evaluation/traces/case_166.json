@@ -1,0 +1,201 @@
+{
+  "case_id": "case_166",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_223\", \"allocation_usd\": 145.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_223\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 19944,
+    "candidates_tokens": 1389,
+    "thoughts_tokens": 0,
+    "cached_tokens": 2003,
+    "total_tokens": 21333
+  },
+  "plan": {
+    "case_id": "case_166",
+    "allocations": [],
+    "unallocated_budget_usd": 145.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_179",
+        "element": "Opening copy line",
+        "proposed_change": "Add 'Run the required workflow before publishing your first project.'",
+        "reference": "ad_179",
+        "reason": "Improves verified outcome acquisition cost from $10.61 to $4.67.",
+        "source_id": "ab-test_166"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_166",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad copy opening line"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Spend",
+          "Media asset"
+        ],
+        "finding": "Adding the opening copy line reduced cost per outcome significantly.",
+        "decision_rule": "Adopt copy edit for future placements.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_166",
+        "detail": "A/B test isolating the creative edit."
+      },
+      {
+        "source_id": "case_166",
+        "detail": "Campaign case parameters and budget."
+      }
+    ],
+    "rationale": "We can claim that the specific opening copy edit in ad_179 drove the improvement in verified first published working projects. Since no eligible scope has available unallocated budget remaining, the full $145.00 budget remains unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_166",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 145,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":99,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_179\",\"element\":\"Opening copy line\",\"proposed_change\":\"Add 'Run the required workflow before publishing your first project.'\",\"reference\":\"ad_179\",\"reason\":\"Improves verified outcome acquisition cost from $10.61 to $4.67.\",\"source_id\":\"ab-test_166\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_166\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Ad copy opening line\"],\"held_fixed\":[\"Audience\",\"Placement\",\"Spend\",\"Media asset\"],\"finding\":\"Adding the opening copy line reduced cost per outcome significantly.\",\"decision_rule\":\"Adopt copy edit for future placements.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_166\",\"detail\":\"A/B test isolating the creative edit.\"},{\"source_id\":\"case_166\",\"detail\":\"Campaign case parameters and budget.\"}]",
+    "rationale": "We can claim that the specific opening copy edit in ad_179 drove the improvement in verified first published working projects. Since no eligible scope has available unallocated budget remaining, the full $145.00 budget remains unallocated."
+  }
+}

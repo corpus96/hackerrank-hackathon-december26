@@ -1,0 +1,238 @@
+{
+  "case_id": "case_588",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_218"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_219"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1353\", \"ad_id\": \"ad_219\", \"allocation_usd\": 125.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 22360,
+    "candidates_tokens": 1311,
+    "thoughts_tokens": 0,
+    "cached_tokens": 4020,
+    "total_tokens": 23671
+  },
+  "plan": {
+    "case_id": "case_588",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.02,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.51,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_219",
+        "element": "background color",
+        "proposed_change": "Test a textured lifestyle background instead of plain white.",
+        "reference": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+        "reason": "Isolate background styling while keeping the white/navy SKU and copy fixed.",
+        "source_id": "ad_219"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_588",
+        "arms": [
+          "ad_218",
+          "ad_219"
+        ],
+        "varied": [
+          "SKU color variant"
+        ],
+        "held_fixed": [
+          "Audience and placement"
+        ],
+        "finding": "Ad 219 (white and navy SKU) achieved a lower cost per retained order ($5.57 vs $7.51) and met the return rate limit.",
+        "decision_rule": "Fund the winning variant under the retailer inventory reservation.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_588",
+        "detail": "Case budget and objective"
+      },
+      {
+        "source_id": "scope_1353",
+        "detail": "California Google Display placement"
+      },
+      {
+        "source_id": "ad_219",
+        "detail": "White and navy blue shoe media"
+      },
+      {
+        "source_id": "ad_218",
+        "detail": "Black shoe media"
+      },
+      {
+        "source_id": "ad-limit_933",
+        "detail": "Retailer reservation and trafficking rules"
+      },
+      {
+        "source_id": "outcome-report_5272",
+        "detail": "Confirmed qualifying outcomes for ad 219"
+      }
+    ],
+    "rationale": "Ad 219 (white and navy SKU) outperformed ad 218 with a lower cost per retained order ($5.57 vs $7.51) while remaining well under the 10.0% return rate ceiling. The retailer inventory reservation specifies the white SKU placement for ad 219. Budget is allocated fully to ad 219 in scope 1353, and a follow-up test isolating background treatment is proposed."
+  },
+  "csv_row": {
+    "case_id": "case_588",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1353\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1353\"},\"spend_usd\":518.14,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.57,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.02,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_218\",\"scope\":{\"scope_id\":\"scope_1353\"},\"spend_usd\":518.14,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.51,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_219\",\"element\":\"background color\",\"proposed_change\":\"Test a textured lifestyle background instead of plain white.\",\"reference\":\"media/nike/air-monarch-on-and-off-field-1362780035846833.jpg\",\"reason\":\"Isolate background styling while keeping the white/navy SKU and copy fixed.\",\"source_id\":\"ad_219\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_588\",\"arms\":[\"ad_218\",\"ad_219\"],\"varied\":[\"SKU color variant\"],\"held_fixed\":[\"Audience and placement\"],\"finding\":\"Ad 219 (white and navy SKU) achieved a lower cost per retained order ($5.57 vs $7.51) and met the return rate limit.\",\"decision_rule\":\"Fund the winning variant under the retailer inventory reservation.\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":0.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_588\",\"detail\":\"Case budget and objective\"},{\"source_id\":\"scope_1353\",\"detail\":\"California Google Display placement\"},{\"source_id\":\"ad_219\",\"detail\":\"White and navy blue shoe media\"},{\"source_id\":\"ad_218\",\"detail\":\"Black shoe media\"},{\"source_id\":\"ad-limit_933\",\"detail\":\"Retailer reservation and trafficking rules\"},{\"source_id\":\"outcome-report_5272\",\"detail\":\"Confirmed qualifying outcomes for ad 219\"}]",
+    "rationale": "Ad 219 (white and navy SKU) outperformed ad 218 with a lower cost per retained order ($5.57 vs $7.51) while remaining well under the 10.0% return rate ceiling. The retailer inventory reservation specifies the white SKU placement for ad 219. Budget is allocated fully to ad 219 in scope 1353, and a follow-up test isolating background treatment is proposed."
+  }
+}

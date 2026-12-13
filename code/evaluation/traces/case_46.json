@@ -1,0 +1,277 @@
+{
+  "case_id": "case_46",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1082\", \"ad_id\": \"ad_58\", \"allocation_usd\": 135.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 19331,
+    "candidates_tokens": 3546,
+    "thoughts_tokens": 2527,
+    "cached_tokens": 2632,
+    "total_tokens": 25404
+  },
+  "plan": {
+    "case_id": "case_46",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "spend_usd": 310.15,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.42,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "spend_usd": 310.15,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.8,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1083"
+        },
+        "spend_usd": 365.25,
+        "qualifying_outcomes": 125,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.45,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1081"
+        },
+        "spend_usd": 292.9,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": null,
+          "unit": "%",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_46",
+        "detail": "Budget USD 135.0, as_of 2026-04-11, objective cost_per_outcome for first_confirmed_two_channel_cross_post, secondary limit two_channel_publication_failure_rate <= 12.0%."
+      },
+      {
+        "source_id": "campaign_13",
+        "detail": "Campaign brief defines qualifying outcome as one scheduled launch post reaching confirmed publication on both assigned test channels, counting each eligible workspace once."
+      },
+      {
+        "source_id": "scope_1082",
+        "detail": "Only eligible scope (eligible=1, max_spend_usd=135.0, US Eastern workspace_prompt)."
+      },
+      {
+        "source_id": "scope_1081",
+        "detail": "Ineligible scope (eligible=0, max_spend_usd=null)."
+      },
+      {
+        "source_id": "scope_1083",
+        "detail": "Ineligible scope (eligible=0, max_spend_usd=null)."
+      },
+      {
+        "source_id": "delivery_1963",
+        "detail": "Reference extract on ineligible scope_1081 with ad_58 (USD 292.90 spend): qualifying_outcomes unavailable, cost_per_outcome unavailable, secondary guardrail unavailable; only outbound_click recorded."
+      },
+      {
+        "source_id": "outcome-report_4126",
+        "detail": "delivery_1963 recorded 1415 outbound_click funnel events, which are vanity clicks rather than confirmed two-channel cross-posts."
+      },
+      {
+        "source_id": "delivery_1960",
+        "detail": "scope_1082 + ad_58 spent USD 310.15 with 75 confirmed qualifying outcomes and USD 4.14 cost_per_outcome."
+      },
+      {
+        "source_id": "outcome-report_4120",
+        "detail": "Confirmed 75 qualifying outcomes for delivery_1960 (scope_1082 + ad_58)."
+      },
+      {
+        "source_id": "secondary-report_2029",
+        "detail": "Confirmed two_channel_publication_failure_rate of 10.42% (25/240) for delivery_1960, meeting <= 12.0% limit."
+      },
+      {
+        "source_id": "delivery_1961",
+        "detail": "scope_1082 + ad_61 spent USD 310.15 with 55 confirmed qualifying outcomes and USD 5.64 cost_per_outcome."
+      },
+      {
+        "source_id": "outcome-report_4122",
+        "detail": "Confirmed 55 qualifying outcomes for delivery_1961 (scope_1082 + ad_61)."
+      },
+      {
+        "source_id": "secondary-report_2030",
+        "detail": "Confirmed two_channel_publication_failure_rate of 9.8% (25/255) for delivery_1961, meeting <= 12.0% limit."
+      },
+      {
+        "source_id": "delivery_1962",
+        "detail": "scope_1083 + ad_61 spent USD 365.25 with 125 outcomes (USD 2.92 CPO) and 9.45% failure rate, but scope_1083 is ineligible."
+      },
+      {
+        "source_id": "outcome-report_4124",
+        "detail": "Confirmed 125 qualifying outcomes for delivery_1962 on ineligible scope_1083."
+      },
+      {
+        "source_id": "secondary-report_2031",
+        "detail": "Confirmed 9.45% (24/254) failure rate for delivery_1962 on ineligible scope_1083."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "Selected ad for scope_1082 allocation based on lower confirmed cost_per_outcome (USD 4.14 vs USD 5.64)."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "Not funded in scope_1082 due to higher confirmed cost_per_outcome (USD 5.64); ineligible in scope_1083."
+      }
+    ],
+    "rationale": "delivery_1963 is not a usable benchmark because it is on ineligible scope_1081 (eligible=0), reports only vanity outbound_click funnel counts (1,415 in outcome-report_4126), and has unavailable qualifying outcomes (first_confirmed_two_channel_cross_post) and unavailable secondary guardrail metrics (two_channel_publication_failure_rate). For budget allocation, scope_1081 and scope_1083 are ineligible (eligible=0, including delivery_1962 despite its USD 2.92 CPO). Within the sole eligible scope scope_1082 (max_spend_usd 135.0, no active ad_limits), both ad_58 and ad_61 pass the <= 12.0% failure-rate guardrail (10.42% in secondary-report_2029 and 9.8% in secondary-report_2030). Allocate the full USD 135.00 to scope_1082 + ad_58 (USD 0.00 unallocated) because ad_58 achieves the lower confirmed cost per qualifying outcome (USD 4.14 via delivery_1960 vs USD 5.64 for ad_61 via delivery_1961)."
+  },
+  "csv_row": {
+    "case_id": "case_46",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1082\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1082\"},\"spend_usd\":310.15,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.42,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1082\"},\"spend_usd\":310.15,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.8,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1083\"},\"spend_usd\":365.25,\"qualifying_outcomes\":125,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.45,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1081\"},\"spend_usd\":292.9,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"unit\":\"%\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":12.0}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_46\",\"detail\":\"Budget USD 135.0, as_of 2026-04-11, objective cost_per_outcome for first_confirmed_two_channel_cross_post, secondary limit two_channel_publication_failure_rate <= 12.0%.\"},{\"source_id\":\"campaign_13\",\"detail\":\"Campaign brief defines qualifying outcome as one scheduled launch post reaching confirmed publication on both assigned test channels, counting each eligible workspace once.\"},{\"source_id\":\"scope_1082\",\"detail\":\"Only eligible scope (eligible=1, max_spend_usd=135.0, US Eastern workspace_prompt).\"},{\"source_id\":\"scope_1081\",\"detail\":\"Ineligible scope (eligible=0, max_spend_usd=null).\"},{\"source_id\":\"scope_1083\",\"detail\":\"Ineligible scope (eligible=0, max_spend_usd=null).\"},{\"source_id\":\"delivery_1963\",\"detail\":\"Reference extract on ineligible scope_1081 with ad_58 (USD 292.90 spend): qualifying_outcomes unavailable, cost_per_outcome unavailable, secondary guardrail unavailable; only outbound_click recorded.\"},{\"source_id\":\"outcome-report_4126\",\"detail\":\"delivery_1963 recorded 1415 outbound_click funnel events, which are vanity clicks rather than confirmed two-channel cross-posts.\"},{\"source_id\":\"delivery_1960\",\"detail\":\"scope_1082 + ad_58 spent USD 310.15 with 75 confirmed qualifying outcomes and USD 4.14 cost_per_outcome.\"},{\"source_id\":\"outcome-report_4120\",\"detail\":\"Confirmed 75 qualifying outcomes for delivery_1960 (scope_1082 + ad_58).\"},{\"source_id\":\"secondary-report_2029\",\"detail\":\"Confirmed two_channel_publication_failure_rate of 10.42% (25/240) for delivery_1960, meeting <= 12.0% limit.\"},{\"source_id\":\"delivery_1961\",\"detail\":\"scope_1082 + ad_61 spent USD 310.15 with 55 confirmed qualifying outcomes and USD 5.64 cost_per_outcome.\"},{\"source_id\":\"outcome-report_4122\",\"detail\":\"Confirmed 55 qualifying outcomes for delivery_1961 (scope_1082 + ad_61).\"},{\"source_id\":\"secondary-report_2030\",\"detail\":\"Confirmed two_channel_publication_failure_rate of 9.8% (25/255) for delivery_1961, meeting <= 12.0% limit.\"},{\"source_id\":\"delivery_1962\",\"detail\":\"scope_1083 + ad_61 spent USD 365.25 with 125 outcomes (USD 2.92 CPO) and 9.45% failure rate, but scope_1083 is ineligible.\"},{\"source_id\":\"outcome-report_4124\",\"detail\":\"Confirmed 125 qualifying outcomes for delivery_1962 on ineligible scope_1083.\"},{\"source_id\":\"secondary-report_2031\",\"detail\":\"Confirmed 9.45% (24/254) failure rate for delivery_1962 on ineligible scope_1083.\"},{\"source_id\":\"ad_58\",\"detail\":\"Selected ad for scope_1082 allocation based on lower confirmed cost_per_outcome (USD 4.14 vs USD 5.64).\"},{\"source_id\":\"ad_61\",\"detail\":\"Not funded in scope_1082 due to higher confirmed cost_per_outcome (USD 5.64); ineligible in scope_1083.\"}]",
+    "rationale": "delivery_1963 is not a usable benchmark because it is on ineligible scope_1081 (eligible=0), reports only vanity outbound_click funnel counts (1,415 in outcome-report_4126), and has unavailable qualifying outcomes (first_confirmed_two_channel_cross_post) and unavailable secondary guardrail metrics (two_channel_publication_failure_rate). For budget allocation, scope_1081 and scope_1083 are ineligible (eligible=0, including delivery_1962 despite its USD 2.92 CPO). Within the sole eligible scope scope_1082 (max_spend_usd 135.0, no active ad_limits), both ad_58 and ad_61 pass the <= 12.0% failure-rate guardrail (10.42% in secondary-report_2029 and 9.8% in secondary-report_2030). Allocate the full USD 135.00 to scope_1082 + ad_58 (USD 0.00 unallocated) because ad_58 achieves the lower confirmed cost per qualifying outcome (USD 4.14 via delivery_1960 vs USD 5.64 for ad_61 via delivery_1961)."
+  }
+}

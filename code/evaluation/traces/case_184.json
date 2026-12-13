@@ -1,0 +1,221 @@
+{
+  "case_id": "case_184",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_75"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_169"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 17281,
+    "candidates_tokens": 1416,
+    "thoughts_tokens": 0,
+    "cached_tokens": 2005,
+    "total_tokens": 18697
+  },
+  "plan": {
+    "case_id": "case_184",
+    "allocations": [],
+    "unallocated_budget_usd": 155.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_169",
+        "element": "copy and cta",
+        "proposed_change": "Test opening copy line and See Details CTA independently",
+        "reference": "ab-test_184",
+        "reason": "Prior test varied multiple elements simultaneously preventing isolation.",
+        "source_id": "ab-test_184"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_184",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "audience",
+          "media",
+          "budget"
+        ],
+        "finding": "Combined edits improved outcomes but confounded individual effects",
+        "decision_rule": "Isolate variables in follow-up test",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 155.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_184",
+        "detail": "A/B test compared ad_75 and ad_169 in Greater London"
+      },
+      {
+        "source_id": "secondary-report_721",
+        "detail": "Control dealer no-show rate 16.67% meets 18.0% limit"
+      },
+      {
+        "source_id": "secondary-report_722",
+        "detail": "Treatment dealer no-show rate 17.36% meets 18.0% limit"
+      }
+    ],
+    "rationale": "We can claim that adding the opening instruction line and changing the CTA to See Details improved test drive attendance and lowered cost per outcome. Because the test varied both elements simultaneously, we cannot isolate which edit caused the improvement without a follow-up test."
+  },
+  "csv_row": {
+    "case_id": "case_184",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 155,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":17.36,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_169\",\"element\":\"copy and cta\",\"proposed_change\":\"Test opening copy line and See Details CTA independently\",\"reference\":\"ab-test_184\",\"reason\":\"Prior test varied multiple elements simultaneously preventing isolation.\",\"source_id\":\"ab-test_184\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_184\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy\",\"cta\"],\"held_fixed\":[\"audience\",\"media\",\"budget\"],\"finding\":\"Combined edits improved outcomes but confounded individual effects\",\"decision_rule\":\"Isolate variables in follow-up test\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":155.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_184\",\"detail\":\"A/B test compared ad_75 and ad_169 in Greater London\"},{\"source_id\":\"secondary-report_721\",\"detail\":\"Control dealer no-show rate 16.67% meets 18.0% limit\"},{\"source_id\":\"secondary-report_722\",\"detail\":\"Treatment dealer no-show rate 17.36% meets 18.0% limit\"}]",
+    "rationale": "We can claim that adding the opening instruction line and changing the CTA to See Details improved test drive attendance and lowered cost per outcome. Because the test varied both elements simultaneously, we cannot isolate which edit caused the improvement without a follow-up test."
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "case_id": "case_253",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_453\", \"ad_id\": \"ad_67\", \"allocation_usd\": 73.0}, {\"scope_id\": \"scope_453\", \"ad_id\": \"ad_68\", \"allocation_usd\": 72.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 8540,
+    "candidates_tokens": 1370,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 9910
+  },
+  "plan": {
+    "case_id": "case_253",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "allocation_usd": 73.0
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "spend_usd": 104.45,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.25,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_453"
+        },
+        "spend_usd": 104.45,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.41,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_453",
+        "detail": "Eligible delivery scope in Greater London"
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Ad 67 produced 22 verified outcomes at $4.75 CPO"
+      },
+      {
+        "source_id": "ad_68",
+        "detail": "Ad 68 produced 13 verified outcomes at $8.03 CPO"
+      },
+      {
+        "source_id": "ad-limit_96",
+        "detail": "Approved ad spending limit ceiling for ad 68"
+      }
+    ],
+    "rationale": "Commit the remaining $145 budget to scope_453, allocating $73.0 to ad_67 and the maximum permitted $72.0 to ad_68 under ad limit ad-limit_96. Both ads exceed the 11-confirmed-outcome threshold and safely meet the stock cancellation guardrail."
+  },
+  "csv_row": {
+    "case_id": "case_253",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_453\"},\"allocation_usd\":73.0},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_453\"},\"allocation_usd\":72.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_453\"},\"spend_usd\":104.45,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.25,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_453\"},\"spend_usd\":104.45,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.41,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_453\",\"detail\":\"Eligible delivery scope in Greater London\"},{\"source_id\":\"ad_67\",\"detail\":\"Ad 67 produced 22 verified outcomes at $4.75 CPO\"},{\"source_id\":\"ad_68\",\"detail\":\"Ad 68 produced 13 verified outcomes at $8.03 CPO\"},{\"source_id\":\"ad-limit_96\",\"detail\":\"Approved ad spending limit ceiling for ad 68\"}]",
+    "rationale": "Commit the remaining $145 budget to scope_453, allocating $73.0 to ad_67 and the maximum permitted $72.0 to ad_68 under ad limit ad-limit_96. Both ads exceed the 11-confirmed-outcome threshold and safely meet the stock cancellation guardrail."
+  }
+}

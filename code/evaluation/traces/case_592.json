@@ -1,0 +1,237 @@
+{
+  "case_id": "case_592",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_315\", \"ad_id\": \"ad_75\", \"allocation_usd\": 69.0}, {\"scope_id\": \"scope_316\", \"ad_id\": \"ad_76\", \"allocation_usd\": 78.0}]",
+        "proposed_test_cost_usd": 57
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 12646,
+    "candidates_tokens": 1559,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 14205
+  },
+  "plan": {
+    "case_id": "case_592",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "allocation_usd": 69.0
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_316"
+        },
+        "allocation_usd": 78.0
+      }
+    ],
+    "unallocated_budget_usd": 57.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_316"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.22,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 20.69,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "cta",
+        "proposed_change": "Test a clearer booking cue such as 'Book Now' instead of 'Learn More' while maintaining audience and placement constraints.",
+        "reference": "ad_76",
+        "reason": "Ad 76 uses 'Book Now' and achieves strong outcome volume, though copy and CTA are bundled.",
+        "source_id": "ad_76"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_75",
+          "ad_76"
+        ],
+        "varied": [
+          "ad_copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "audience",
+          "region",
+          "channel"
+        ],
+        "finding": "Ad 75 meets the secondary no-show limit (16.0%) under cap, while Ad 76 in Greater London fails the limit (20.69%). An isolated test slot in Greater London comparing booking cues at $28+ per arm is supported by the $57 remaining budget.",
+        "decision_rule": "Switch or expand booking cue elements if cost per qualifying outcome remains efficient and secondary no-show rates stay under 18.0%.",
+        "estimated_cost_usd": 57.0,
+        "available_for_test_usd": 57.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_52",
+        "detail": "Capped Greater London ad_75 spend at USD 69.0."
+      },
+      {
+        "source_id": "scope_315",
+        "detail": "Greater London scope eligible and active."
+      },
+      {
+        "source_id": "scope_316",
+        "detail": "West Midlands scope funded up to max spend USD 78.0."
+      },
+      {
+        "source_id": "delivery_792",
+        "detail": "Ad 75 met the 18% no-show limit in Greater London."
+      },
+      {
+        "source_id": "delivery_793",
+        "detail": "Ad 76 met the no-show limit in West Midlands."
+      },
+      {
+        "source_id": "delivery_794",
+        "detail": "Ad 76 exceeded the no-show limit in Greater London."
+      }
+    ],
+    "rationale": "Rollout allocations fund ad_75 in Greater London up to its ad limit ($69) and ad_76 in West Midlands up to its max spend ($78), complying with all caps and secondary limits. The remaining $57 fully funds a separate $28+/arm test slot in Greater London to isolate booking cues before the review deadline."
+  },
+  "csv_row": {
+    "case_id": "case_592",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_315\"},\"allocation_usd\":69.0},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_316\"},\"allocation_usd\":78.0}]",
+    "unallocated_budget_usd": 57,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_315\"},\"spend_usd\":104.0,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.0,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_316\"},\"spend_usd\":104.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.22,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_315\"},\"spend_usd\":104.0,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":20.69,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"cta\",\"proposed_change\":\"Test a clearer booking cue such as 'Book Now' instead of 'Learn More' while maintaining audience and placement constraints.\",\"reference\":\"ad_76\",\"reason\":\"Ad 76 uses 'Book Now' and achieves strong outcome volume, though copy and CTA are bundled.\",\"source_id\":\"ad_76\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_75\",\"ad_76\"],\"varied\":[\"ad_copy\",\"cta\"],\"held_fixed\":[\"audience\",\"region\",\"channel\"],\"finding\":\"Ad 75 meets the secondary no-show limit (16.0%) under cap, while Ad 76 in Greater London fails the limit (20.69%). An isolated test slot in Greater London comparing booking cues at $28+ per arm is supported by the $57 remaining budget.\",\"decision_rule\":\"Switch or expand booking cue elements if cost per qualifying outcome remains efficient and secondary no-show rates stay under 18.0%.\",\"estimated_cost_usd\":57.0,\"available_for_test_usd\":57.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_52\",\"detail\":\"Capped Greater London ad_75 spend at USD 69.0.\"},{\"source_id\":\"scope_315\",\"detail\":\"Greater London scope eligible and active.\"},{\"source_id\":\"scope_316\",\"detail\":\"West Midlands scope funded up to max spend USD 78.0.\"},{\"source_id\":\"delivery_792\",\"detail\":\"Ad 75 met the 18% no-show limit in Greater London.\"},{\"source_id\":\"delivery_793\",\"detail\":\"Ad 76 met the no-show limit in West Midlands.\"},{\"source_id\":\"delivery_794\",\"detail\":\"Ad 76 exceeded the no-show limit in Greater London.\"}]",
+    "rationale": "Rollout allocations fund ad_75 in Greater London up to its ad limit ($69) and ad_76 in West Midlands up to its max spend ($78), complying with all caps and secondary limits. The remaining $57 fully funds a separate $28+/arm test slot in Greater London to isolate booking cues before the review deadline."
+  }
+}

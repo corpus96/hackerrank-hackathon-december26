@@ -1,0 +1,219 @@
+{
+  "case_id": "case_456",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2268"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2269"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_195"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 23981,
+    "candidates_tokens": 1228,
+    "thoughts_tokens": 0,
+    "cached_tokens": 4025,
+    "total_tokens": 25209
+  },
+  "plan": {
+    "case_id": "case_456",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.56,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_194",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.46,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_195",
+        "element": "actor presentation",
+        "proposed_change": "Isolate the shirtless couch reaction segment at timestamp 00:10-00:12 against the standard clothed baseline to test engagement impact.",
+        "reference": "00:10-00:12",
+        "reason": "The completed test varied presentation elements simultaneously; a follow-up test should isolate this visual change.",
+        "source_id": "delivery_2268"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_456",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "actor presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "finding": "Ad 195 achieved a superior cost per outcome of $8.34 compared to Ad 194 at $11.24 while satisfying the return rate limit.",
+        "decision_rule": "Renew the winning edit that minimizes cost per outcome under secondary limits.",
+        "estimated_cost_usd": 150.0,
+        "available_for_test_usd": 310.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad_195",
+        "detail": "Ad variant 195 achieved $8.34 cost per outcome."
+      },
+      {
+        "source_id": "delivery_2268",
+        "detail": "Playback window confirms shirtless reaction segment at 00:10-00:12."
+      },
+      {
+        "source_id": "secondary-report_2293",
+        "detail": "Eligible Fold8 return rate is 6.56%, meeting the <=10.0% limit."
+      }
+    ],
+    "rationale": "Ad 195 delivered 93 qualifying outcomes at a cost of $8.34 each and a 6.56% return rate, outperforming Ad 194. The entire $160.0 budget is allocated to Ad 195 in scope_1303. A follow-up A/B test is proposed to isolate the shirtless presentation change observed between 00:10 and 00:12."
+  },
+  "csv_row": {
+    "case_id": "case_456",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1303\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1303\"},\"spend_usd\":775.44,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.56,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_194\",\"scope\":{\"scope_id\":\"scope_1303\"},\"spend_usd\":775.44,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.46,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_195\",\"element\":\"actor presentation\",\"proposed_change\":\"Isolate the shirtless couch reaction segment at timestamp 00:10-00:12 against the standard clothed baseline to test engagement impact.\",\"reference\":\"00:10-00:12\",\"reason\":\"The completed test varied presentation elements simultaneously; a follow-up test should isolate this visual change.\",\"source_id\":\"delivery_2268\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_456\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"actor presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"destination\",\"CTA\"],\"finding\":\"Ad 195 achieved a superior cost per outcome of $8.34 compared to Ad 194 at $11.24 while satisfying the return rate limit.\",\"decision_rule\":\"Renew the winning edit that minimizes cost per outcome under secondary limits.\",\"estimated_cost_usd\":150.0,\"available_for_test_usd\":310.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad_195\",\"detail\":\"Ad variant 195 achieved $8.34 cost per outcome.\"},{\"source_id\":\"delivery_2268\",\"detail\":\"Playback window confirms shirtless reaction segment at 00:10-00:12.\"},{\"source_id\":\"secondary-report_2293\",\"detail\":\"Eligible Fold8 return rate is 6.56%, meeting the <=10.0% limit.\"}]",
+    "rationale": "Ad 195 delivered 93 qualifying outcomes at a cost of $8.34 each and a 6.56% return rate, outperforming Ad 194. The entire $160.0 budget is allocated to Ad 195 in scope_1303. A follow-up A/B test is proposed to isolate the shirtless presentation change observed between 00:10 and 00:12."
+  }
+}

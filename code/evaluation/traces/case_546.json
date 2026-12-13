@@ -1,0 +1,204 @@
+{
+  "case_id": "case_546",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1008\", \"ad_id\": \"ad_29\", \"allocation_usd\": 72.0}, {\"scope_id\": \"scope_1009\", \"ad_id\": \"ad_29\", \"allocation_usd\": 35.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 10930,
+    "candidates_tokens": 2069,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 12999
+  },
+  "plan": {
+    "case_id": "case_546",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1008"
+        },
+        "allocation_usd": 72.0
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1009"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 38.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1008"
+        },
+        "spend_usd": 362.88,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.12,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1009"
+        },
+        "spend_usd": 385.6,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.42,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1008"
+        },
+        "spend_usd": 362.88,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.67,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_546",
+        "detail": "Case budget USD 145.0"
+      },
+      {
+        "source_id": "scope_1008",
+        "detail": "Dallas-Fort Worth scope max spend USD 72.0"
+      },
+      {
+        "source_id": "scope_1009",
+        "detail": "Houston scope max spend USD 35.0"
+      },
+      {
+        "source_id": "ad-limit_423",
+        "detail": "Ad 29 placement approval in scope_1008"
+      },
+      {
+        "source_id": "delivery_1850",
+        "detail": "Ad 29 delivered 88 qualifying outcomes at USD 4.12 in scope_1008"
+      },
+      {
+        "source_id": "delivery_1851",
+        "detail": "Ad 29 delivered 52 qualifying outcomes at USD 7.42 in scope_1009"
+      }
+    ],
+    "rationale": "Fund variant ad_29 in Dallas-Fort Worth (`scope_1008`) up to its USD 72.0 cap and Houston (`scope_1009`) up to its USD 35.0 cap, as ad_29 achieves a superior cost per qualifying outcome ($4.12 vs $5.67) while meeting the transfer failure rate guardrail. Scope_1009 is eligible and performs well at $7.42 per outcome. The remaining $38.0 of the $145.0 budget is left unallocated due to scope maximum spend caps."
+  },
+  "csv_row": {
+    "case_id": "case_546",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1008\"},\"allocation_usd\":72.0},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1009\"},\"allocation_usd\":35.0}]",
+    "unallocated_budget_usd": 38,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1008\"},\"spend_usd\":362.88,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.12,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1009\"},\"spend_usd\":385.6,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.42,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1008\"},\"spend_usd\":362.88,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.67,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_546\",\"detail\":\"Case budget USD 145.0\"},{\"source_id\":\"scope_1008\",\"detail\":\"Dallas-Fort Worth scope max spend USD 72.0\"},{\"source_id\":\"scope_1009\",\"detail\":\"Houston scope max spend USD 35.0\"},{\"source_id\":\"ad-limit_423\",\"detail\":\"Ad 29 placement approval in scope_1008\"},{\"source_id\":\"delivery_1850\",\"detail\":\"Ad 29 delivered 88 qualifying outcomes at USD 4.12 in scope_1008\"},{\"source_id\":\"delivery_1851\",\"detail\":\"Ad 29 delivered 52 qualifying outcomes at USD 7.42 in scope_1009\"}]",
+    "rationale": "Fund variant ad_29 in Dallas-Fort Worth (`scope_1008`) up to its USD 72.0 cap and Houston (`scope_1009`) up to its USD 35.0 cap, as ad_29 achieves a superior cost per qualifying outcome ($4.12 vs $5.67) while meeting the transfer failure rate guardrail. Scope_1009 is eligible and performs well at $7.42 per outcome. The remaining $38.0 of the $145.0 budget is left unallocated due to scope maximum spend caps."
+  }
+}

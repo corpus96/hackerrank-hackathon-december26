@@ -1,0 +1,195 @@
+{
+  "case_id": "case_378",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_102"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_175"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 17005,
+    "candidates_tokens": 993,
+    "thoughts_tokens": 0,
+    "cached_tokens": 2010,
+    "total_tokens": 17998
+  },
+  "plan": {
+    "case_id": "case_378",
+    "allocations": [],
+    "unallocated_budget_usd": 135.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "spend_usd": 637.14,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.6,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_175",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "spend_usd": 637.14,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.41,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_378",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening caption line"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Media asset",
+          "CTA",
+          "Offer",
+          "Spend"
+        ],
+        "finding": "Adding the opening copy line improved CPO to $3.93 while keeping cancellations within limits.",
+        "decision_rule": "Claim the single creative edit improvement in Los Angeles; repeat scope unavailable in Orange County.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_378",
+        "detail": "A/B test isolating copy edit in Los Angeles"
+      },
+      {
+        "source_id": "ad_175",
+        "detail": "Winning variant with added opening line"
+      },
+      {
+        "source_id": "scope_216",
+        "detail": "Orange County scope is ineligible"
+      }
+    ],
+    "rationale": "The account team can claim the creative edit in Los Angeles reduced cost per fulfilled paid featured-drink order to $3.93 with safe cancellation rates. Repeating it is not possible because Orange County is ineligible."
+  },
+  "csv_row": {
+    "case_id": "case_378",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 135,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_215\"},\"spend_usd\":637.14,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.6,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_175\",\"scope\":{\"scope_id\":\"scope_215\"},\"spend_usd\":637.14,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7.41,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_378\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening caption line\"],\"held_fixed\":[\"Audience\",\"Media asset\",\"CTA\",\"Offer\",\"Spend\"],\"finding\":\"Adding the opening copy line improved CPO to $3.93 while keeping cancellations within limits.\",\"decision_rule\":\"Claim the single creative edit improvement in Los Angeles; repeat scope unavailable in Orange County.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_378\",\"detail\":\"A/B test isolating copy edit in Los Angeles\"},{\"source_id\":\"ad_175\",\"detail\":\"Winning variant with added opening line\"},{\"source_id\":\"scope_216\",\"detail\":\"Orange County scope is ineligible\"}]",
+    "rationale": "The account team can claim the creative edit in Los Angeles reduced cost per fulfilled paid featured-drink order to $3.93 with safe cancellation rates. Repeating it is not possible because Orange County is ineligible."
+  }
+}

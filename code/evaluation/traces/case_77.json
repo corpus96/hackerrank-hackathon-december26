@@ -1,0 +1,348 @@
+{
+  "case_id": "case_77",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_46"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_158"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_47"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_167\", \"ad_id\": \"ad_158\", \"allocation_usd\": 120.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 27236,
+    "candidates_tokens": 4019,
+    "thoughts_tokens": 4746,
+    "cached_tokens": 5970,
+    "total_tokens": 36001
+  },
+  "plan": {
+    "case_id": "case_77",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "spend_usd": 720.12,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "spend_usd": 720.12,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_168"
+        },
+        "spend_usd": 612.12,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.07,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_158",
+        "element": "opening_line_and_cta_package",
+        "proposed_change": "Deploy the full winning ad_158 creative package (opening line plus 'See Details' CTA) in eligible scope_167 rather than crediting either edit alone.",
+        "reference": "ab-test_77",
+        "reason": "ad_158 increased unique_confirmed_ai_factory_guide_download from 78 to 162 ($9.23 to $4.45 CPO) at $720.12 spend while holding failed_guide_delivery_rate at 7.14% (<= 8.0%).",
+        "source_id": "ab-test_77"
+      },
+      {
+        "ad_variant_id": "ad_158",
+        "element": "cta_or_opening_line_isolation",
+        "proposed_change": "Run an isolated follow-up A/B test holding one element constant (e.g., keep the opening line 'Start here if you are planning AI factory infrastructure.' fixed and test 'Learn more' vs. 'See Details') using separate testing funds.",
+        "reference": "ab-test_77",
+        "reason": "ab-test_77 varied both the opening copy line and the CTA simultaneously, so neither single edit can be credited individually without an isolated test.",
+        "source_id": "ab-test_77"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "ad_46",
+          "ad_158"
+        ],
+        "varied": [
+          "Added opening line: 'Start here if you are planning AI factory infrastructure.'",
+          "Changed CTA button from 'Learn more' to 'See Details'"
+        ],
+        "held_fixed": [
+          "scope_167 (US Northeast, Facebook feed, mobile iOS, en-US, ages 35-54, Infrastructure leads planning their first AI factory build audience, eligible=1, max_spend_usd=120.0, delivery date 2026-03-30, media asset media/nvidia/ai-factory-build-1713723466935127.jpg, offer, original body copy, $720.12 arm spend)"
+        ],
+        "finding": "Cannot credit a single creative edit because two elements changed together. The combined ad_158 package outperformed ad_46 on qualifying unique_confirmed_ai_factory_guide_download outcomes (162 vs. 78; $4.45 vs. $9.23 CPO) while maintaining 7.14% failed_guide_delivery_rate in both arms (meeting <= 8.0%).",
+        "decision_rule": "Claim lift only for the combined ad_158 package in scope_167; run an isolated single-variable follow-up test to isolate the opening line versus CTA effect.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 0.0,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_158 (opening line + 'See Details' CTA + existing body copy + media/nvidia/ai-factory-build-1713723466935127.jpg) in scope_167",
+          "Single-element variant (opening line + 'Learn more' CTA, or no opening line + 'See Details' CTA) in scope_167"
+        ],
+        "varied": [
+          "CTA button ('See Details' vs. 'Learn more') OR opening copy line ('Start here if you are planning AI factory infrastructure.' vs. omitted), tested one at a time"
+        ],
+        "held_fixed": [
+          "scope_167 (US Northeast, Facebook feed, mobile iOS, en-US, ages 35-54)",
+          "media/nvidia/ai-factory-build-1713723466935127.jpg",
+          "original body copy",
+          "offer",
+          "equal arm spend and randomized split"
+        ],
+        "finding": null,
+        "decision_rule": "Promote the single-edit winner on confirmed cost_per_outcome (unique_confirmed_ai_factory_guide_download) provided failed_guide_delivery_rate remains <= 8.0%. Note: case_77 allocates all $120.00 to ad_158 rollout ($0.00 available_for_test_usd in case_77), so separate testing budget is required.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 0.0,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_77",
+        "detail": "Budget $120.00, as_of 2026-08-22, objective cost_per_outcome for unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_167",
+        "detail": "US Northeast, Facebook feed, mobile iOS, en-US, ages 35-54; eligible=1, max_spend_usd=120.0."
+      },
+      {
+        "source_id": "scope_168",
+        "detail": "US West Coast, Facebook feed, mobile Android, en-US, ages 35-54; eligible=0, max_spend_usd=null (ineligible for allocation or repeat testing)."
+      },
+      {
+        "source_id": "ab-test_77",
+        "detail": "Randomized A/B comparison on 2026-03-30 in scope_167 comparing ad_46 (arm_01) vs ad_158 (arm_02); both opening copy line and CTA changed simultaneously."
+      },
+      {
+        "source_id": "ad_46",
+        "detail": "Control ad with CTA 'Learn more' and copy starting 'Planning an AI factory?...' using media/nvidia/ai-factory-build-1713723466935127.jpg."
+      },
+      {
+        "source_id": "ad_158",
+        "detail": "Treatment ad with added opening line 'Start here if you are planning AI factory infrastructure.' and CTA 'See Details' using media/nvidia/ai-factory-build-1713723466935127.jpg."
+      },
+      {
+        "source_id": "delivery_584",
+        "detail": "Control delivery for ad_46 in scope_167 with $720.12 spend."
+      },
+      {
+        "source_id": "delivery_585",
+        "detail": "Treatment delivery for ad_158 in scope_167 with $720.12 spend."
+      },
+      {
+        "source_id": "outcome-report_1224",
+        "detail": "78 confirmed unique_confirmed_ai_factory_guide_download outcomes for delivery_584 ($9.23 CPO)."
+      },
+      {
+        "source_id": "outcome-report_1226",
+        "detail": "162 confirmed unique_confirmed_ai_factory_guide_download outcomes for delivery_585 ($4.45 CPO)."
+      },
+      {
+        "source_id": "secondary-report_675",
+        "detail": "36/504 (7.14%) failed_guide_delivery_rate for delivery_584, meeting <= 8.0%."
+      },
+      {
+        "source_id": "secondary-report_676",
+        "detail": "48/672 (7.14%) failed_guide_delivery_rate for delivery_585, meeting <= 8.0%."
+      },
+      {
+        "source_id": "campaign_10",
+        "detail": "NVIDIA campaign brief defining qualifying outcome as the first confirmed delivery of the assigned guide after an eligible attributed click and USD 400 testing allowance."
+      }
+    ],
+    "rationale": "We cannot credit a single creative edit because ab-test_77 changed both the opening copy line and the CTA ('Learn more' to 'See Details') simultaneously between ad_46 and ad_158. We can only claim that the combined ad_158 package improved unique_confirmed_ai_factory_guide_download outcomes from 78 ($9.23 CPO) to 162 ($4.45 CPO) at $720.12 spend in scope_167 while holding failed_guide_delivery_rate at 7.14% (<= 8.0%). We allocate the full $120.00 budget to repeat the winning ad_158 package in eligible scope_167 (Northeast, Facebook feed, mobile iOS), leaving $0.00 unallocated. We cannot repeat or allocate budget to scope_168 (West Coast, Android) because it is ineligible (eligible=0), and isolating which creative edit drove the lift requires a separate single-variable follow-up test."
+  },
+  "csv_row": {
+    "case_id": "case_77",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_158\",\"scope\":{\"scope_id\":\"scope_167\"},\"allocation_usd\":120.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_167\"},\"spend_usd\":720.12,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.23,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_158\",\"scope\":{\"scope_id\":\"scope_167\"},\"spend_usd\":720.12,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.45,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_168\"},\"spend_usd\":612.12,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.19,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.07,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_158\",\"element\":\"opening_line_and_cta_package\",\"proposed_change\":\"Deploy the full winning ad_158 creative package (opening line plus 'See Details' CTA) in eligible scope_167 rather than crediting either edit alone.\",\"reference\":\"ab-test_77\",\"reason\":\"ad_158 increased unique_confirmed_ai_factory_guide_download from 78 to 162 ($9.23 to $4.45 CPO) at $720.12 spend while holding failed_guide_delivery_rate at 7.14% (<= 8.0%).\",\"source_id\":\"ab-test_77\"},{\"ad_variant_id\":\"ad_158\",\"element\":\"cta_or_opening_line_isolation\",\"proposed_change\":\"Run an isolated follow-up A/B test holding one element constant (e.g., keep the opening line 'Start here if you are planning AI factory infrastructure.' fixed and test 'Learn more' vs. 'See Details') using separate testing funds.\",\"reference\":\"ab-test_77\",\"reason\":\"ab-test_77 varied both the opening copy line and the CTA simultaneously, so neither single edit can be credited individually without an isolated test.\",\"source_id\":\"ab-test_77\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_77\",\"arms\":[\"ad_46\",\"ad_158\"],\"varied\":[\"Added opening line: 'Start here if you are planning AI factory infrastructure.'\",\"Changed CTA button from 'Learn more' to 'See Details'\"],\"held_fixed\":[\"scope_167 (US Northeast, Facebook feed, mobile iOS, en-US, ages 35-54, Infrastructure leads planning their first AI factory build audience, eligible=1, max_spend_usd=120.0, delivery date 2026-03-30, media asset media/nvidia/ai-factory-build-1713723466935127.jpg, offer, original body copy, $720.12 arm spend)\"],\"finding\":\"Cannot credit a single creative edit because two elements changed together. The combined ad_158 package outperformed ad_46 on qualifying unique_confirmed_ai_factory_guide_download outcomes (162 vs. 78; $4.45 vs. $9.23 CPO) while maintaining 7.14% failed_guide_delivery_rate in both arms (meeting <= 8.0%).\",\"decision_rule\":\"Claim lift only for the combined ad_158 package in scope_167; run an isolated single-variable follow-up test to isolate the opening line versus CTA effect.\",\"available_for_test_usd\":0.0},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_158 (opening line + 'See Details' CTA + existing body copy + media/nvidia/ai-factory-build-1713723466935127.jpg) in scope_167\",\"Single-element variant (opening line + 'Learn more' CTA, or no opening line + 'See Details' CTA) in scope_167\"],\"varied\":[\"CTA button ('See Details' vs. 'Learn more') OR opening copy line ('Start here if you are planning AI factory infrastructure.' vs. omitted), tested one at a time\"],\"held_fixed\":[\"scope_167 (US Northeast, Facebook feed, mobile iOS, en-US, ages 35-54)\",\"media/nvidia/ai-factory-build-1713723466935127.jpg\",\"original body copy\",\"offer\",\"equal arm spend and randomized split\"],\"finding\":null,\"decision_rule\":\"Promote the single-edit winner on confirmed cost_per_outcome (unique_confirmed_ai_factory_guide_download) provided failed_guide_delivery_rate remains <= 8.0%. Note: case_77 allocates all $120.00 to ad_158 rollout ($0.00 available_for_test_usd in case_77), so separate testing budget is required.\",\"estimated_cost_usd\":null,\"available_for_test_usd\":0.0,\"fits_budget\":null,\"fits_deadline\":null}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_77\",\"detail\":\"Budget $120.00, as_of 2026-08-22, objective cost_per_outcome for unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8.0%.\"},{\"source_id\":\"scope_167\",\"detail\":\"US Northeast, Facebook feed, mobile iOS, en-US, ages 35-54; eligible=1, max_spend_usd=120.0.\"},{\"source_id\":\"scope_168\",\"detail\":\"US West Coast, Facebook feed, mobile Android, en-US, ages 35-54; eligible=0, max_spend_usd=null (ineligible for allocation or repeat testing).\"},{\"source_id\":\"ab-test_77\",\"detail\":\"Randomized A/B comparison on 2026-03-30 in scope_167 comparing ad_46 (arm_01) vs ad_158 (arm_02); both opening copy line and CTA changed simultaneously.\"},{\"source_id\":\"ad_46\",\"detail\":\"Control ad with CTA 'Learn more' and copy starting 'Planning an AI factory?...' using media/nvidia/ai-factory-build-1713723466935127.jpg.\"},{\"source_id\":\"ad_158\",\"detail\":\"Treatment ad with added opening line 'Start here if you are planning AI factory infrastructure.' and CTA 'See Details' using media/nvidia/ai-factory-build-1713723466935127.jpg.\"},{\"source_id\":\"delivery_584\",\"detail\":\"Control delivery for ad_46 in scope_167 with $720.12 spend.\"},{\"source_id\":\"delivery_585\",\"detail\":\"Treatment delivery for ad_158 in scope_167 with $720.12 spend.\"},{\"source_id\":\"outcome-report_1224\",\"detail\":\"78 confirmed unique_confirmed_ai_factory_guide_download outcomes for delivery_584 ($9.23 CPO).\"},{\"source_id\":\"outcome-report_1226\",\"detail\":\"162 confirmed unique_confirmed_ai_factory_guide_download outcomes for delivery_585 ($4.45 CPO).\"},{\"source_id\":\"secondary-report_675\",\"detail\":\"36/504 (7.14%) failed_guide_delivery_rate for delivery_584, meeting <= 8.0%.\"},{\"source_id\":\"secondary-report_676\",\"detail\":\"48/672 (7.14%) failed_guide_delivery_rate for delivery_585, meeting <= 8.0%.\"},{\"source_id\":\"campaign_10\",\"detail\":\"NVIDIA campaign brief defining qualifying outcome as the first confirmed delivery of the assigned guide after an eligible attributed click and USD 400 testing allowance.\"}]",
+    "rationale": "We cannot credit a single creative edit because ab-test_77 changed both the opening copy line and the CTA ('Learn more' to 'See Details') simultaneously between ad_46 and ad_158. We can only claim that the combined ad_158 package improved unique_confirmed_ai_factory_guide_download outcomes from 78 ($9.23 CPO) to 162 ($4.45 CPO) at $720.12 spend in scope_167 while holding failed_guide_delivery_rate at 7.14% (<= 8.0%). We allocate the full $120.00 budget to repeat the winning ad_158 package in eligible scope_167 (Northeast, Facebook feed, mobile iOS), leaving $0.00 unallocated. We cannot repeat or allocate budget to scope_168 (West Coast, Android) because it is ineligible (eligible=0), and isolating which creative edit drove the lift requires a separate single-variable follow-up test."
+  }
+}

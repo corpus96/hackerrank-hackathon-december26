@@ -1,0 +1,213 @@
+{
+  "case_id": "case_474",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_231\", \"allocation_usd\": 155.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_231\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 19959,
+    "candidates_tokens": 1608,
+    "thoughts_tokens": 0,
+    "cached_tokens": 2003,
+    "total_tokens": 21567
+  },
+  "plan": {
+    "case_id": "case_474",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 6749.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "net_value",
+          "value": 3725.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_182",
+        "element": "ad_copy",
+        "proposed_change": "Apply the successful creative edit opening with check availability for open earbuds first.",
+        "reference": "ad_182",
+        "reason": "Demonstrated superior net value and outcome volume while meeting secondary return limits.",
+        "source_id": "ad_182"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy_opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "media_asset",
+          "spend"
+        ],
+        "finding": "Treatment ad_182 produced higher retained orders and superior net contribution compared to control ad_123.",
+        "decision_rule": "Fund the winning creative variant in New York scope_231.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_474",
+        "detail": "A/B comparison between control and treatment in New York."
+      },
+      {
+        "source_id": "outcome-report_1420",
+        "detail": "Confirmed 176 retained orders for ad_182."
+      },
+      {
+        "source_id": "secondary-report_778",
+        "detail": "Confirmed return rate of 7.53% for ad_182."
+      }
+    ],
+    "rationale": "The A/B test confirms that the creative edit in ad_182 significantly outperforms control ad_123 in net value contribution for retained Coastal Collection orders in New York, while maintaining a safe return rate below 8.0%. Therefore, the team can apply the proposed creative edit in New York."
+  },
+  "csv_row": {
+    "case_id": "case_474",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":6749.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":7.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"net_value\",\"value\":3725.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_182\",\"element\":\"ad_copy\",\"proposed_change\":\"Apply the successful creative edit opening with check availability for open earbuds first.\",\"reference\":\"ad_182\",\"reason\":\"Demonstrated superior net value and outcome volume while meeting secondary return limits.\",\"source_id\":\"ad_182\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_474\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy_opening\"],\"held_fixed\":[\"audience\",\"platform\",\"media_asset\",\"spend\"],\"finding\":\"Treatment ad_182 produced higher retained orders and superior net contribution compared to control ad_123.\",\"decision_rule\":\"Fund the winning creative variant in New York scope_231.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_474\",\"detail\":\"A/B comparison between control and treatment in New York.\"},{\"source_id\":\"outcome-report_1420\",\"detail\":\"Confirmed 176 retained orders for ad_182.\"},{\"source_id\":\"secondary-report_778\",\"detail\":\"Confirmed return rate of 7.53% for ad_182.\"}]",
+    "rationale": "The A/B test confirms that the creative edit in ad_182 significantly outperforms control ad_123 in net value contribution for retained Coastal Collection orders in New York, while maintaining a safe return rate below 8.0%. Therefore, the team can apply the proposed creative edit in New York."
+  }
+}

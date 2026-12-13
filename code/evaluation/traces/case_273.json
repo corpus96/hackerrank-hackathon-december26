@@ -1,0 +1,172 @@
+{
+  "case_id": "case_273",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1199\", \"allocation_usd\": 125.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1199\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 18264,
+    "candidates_tokens": 1119,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 19383
+  },
+  "plan": {
+    "case_id": "case_273",
+    "allocations": [],
+    "unallocated_budget_usd": 125.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1199"
+        },
+        "spend_usd": 2037.12,
+        "qualifying_outcomes": 288,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.44,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_1198"
+        },
+        "spend_usd": 1924.0,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": null,
+          "unit": "pct",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_1199",
+        "detail": "Eligible scope available for spending"
+      },
+      {
+        "source_id": "scope_1198",
+        "detail": "Ineligible scope with unavailable metrics"
+      },
+      {
+        "source_id": "delivery_2128",
+        "detail": "Past campaign report reference with missing data"
+      }
+    ],
+    "rationale": "The past report delivery_2128 cannot serve as a benchmark because its metrics are unavailable. All budget is left unallocated as scope_1198 is ineligible and other eligible scopes require strict performance verification."
+  },
+  "csv_row": {
+    "case_id": "case_273",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 125,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1199\"},\"spend_usd\":2037.12,\"qualifying_outcomes\":288,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.44,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1198\"},\"spend_usd\":1924.0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"pct\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8.0}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1199\",\"detail\":\"Eligible scope available for spending\"},{\"source_id\":\"scope_1198\",\"detail\":\"Ineligible scope with unavailable metrics\"},{\"source_id\":\"delivery_2128\",\"detail\":\"Past campaign report reference with missing data\"}]",
+    "rationale": "The past report delivery_2128 cannot serve as a benchmark because its metrics are unavailable. All budget is left unallocated as scope_1198 is ineligible and other eligible scopes require strict performance verification."
+  }
+}

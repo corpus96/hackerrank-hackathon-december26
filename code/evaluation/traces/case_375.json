@@ -1,0 +1,191 @@
+{
+  "case_id": "case_375",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1415\", \"ad_id\": \"ad_113\", \"allocation_usd\": 82.0}, {\"scope_id\": \"scope_1416\", \"ad_id\": \"ad_114\", \"allocation_usd\": 63.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 9677,
+    "candidates_tokens": 1592,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 11269
+  },
+  "plan": {
+    "case_id": "case_375",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1415"
+        },
+        "allocation_usd": 82.0
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1416"
+        },
+        "allocation_usd": 63.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1415"
+        },
+        "spend_usd": 664.2,
+        "qualifying_outcomes": 102,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.69,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1416"
+        },
+        "spend_usd": 664.2,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.06,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.45,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_113",
+        "element": "workflow check timing",
+        "proposed_change": "Test earlier placement of the workflow check in the video",
+        "reference": null,
+        "reason": null,
+        "source_id": "ad_113"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_113",
+          "ad_114"
+        ],
+        "varied": [
+          "workflow check timestamp"
+        ],
+        "held_fixed": [
+          "starter brief",
+          "call to action"
+        ],
+        "finding": null,
+        "decision_rule": "Test workflow check appearance timing once approved.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ad-limit_554",
+        "detail": "Ad limit max spend $82.0 for ad_113"
+      },
+      {
+        "source_id": "ad-limit_555",
+        "detail": "Ad limit max spend $63.0 for ad_114"
+      },
+      {
+        "source_id": "case_375",
+        "detail": "Total remaining budget is $145.0"
+      }
+    ],
+    "rationale": "The client has $145.0 remaining budget. We allocate $82.0 to ad_113 under scope_1415 and $63.0 to ad_114 under scope_1416, fully exhausting the available funds with $0.0 left for next week. The test comparing workflow check timing is currently awaiting approval."
+  },
+  "csv_row": {
+    "case_id": "case_375",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"allocation_usd\":82.0},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"allocation_usd\":63.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"spend_usd\":664.2,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.69,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"spend_usd\":664.2,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.45,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_113\",\"element\":\"workflow check timing\",\"proposed_change\":\"Test earlier placement of the workflow check in the video\",\"source_id\":\"ad_113\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_113\",\"ad_114\"],\"varied\":[\"workflow check timestamp\"],\"held_fixed\":[\"starter brief\",\"call to action\"],\"finding\":null,\"decision_rule\":\"Test workflow check appearance timing once approved.\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":0.0,\"fits_budget\":false,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_554\",\"detail\":\"Ad limit max spend $82.0 for ad_113\"},{\"source_id\":\"ad-limit_555\",\"detail\":\"Ad limit max spend $63.0 for ad_114\"},{\"source_id\":\"case_375\",\"detail\":\"Total remaining budget is $145.0\"}]",
+    "rationale": "The client has $145.0 remaining budget. We allocate $82.0 to ad_113 under scope_1415 and $63.0 to ad_114 under scope_1416, fully exhausting the available funds with $0.0 left for next week. The test comparing workflow check timing is currently awaiting approval."
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "case_id": "case_444",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_925\", \"ad_id\": \"ad_85\", \"allocation_usd\": 60.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 10525,
+    "candidates_tokens": 1828,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 12353
+  },
+  "plan": {
+    "case_id": "case_444",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_925"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_925"
+        },
+        "spend_usd": 562.73,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_925"
+        },
+        "spend_usd": 562.73,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_926"
+        },
+        "spend_usd": 597.94,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_925",
+        "detail": "Eligible scope in Hyderabad with max spend USD 60.0"
+      },
+      {
+        "source_id": "scope_926",
+        "detail": "Ineligible scope in Pune with max spend USD 35.0"
+      },
+      {
+        "source_id": "delivery_1728",
+        "detail": "ad_85 delivered 147 outcomes at $3.83 CPO"
+      },
+      {
+        "source_id": "delivery_1727",
+        "detail": "ad_86 delivered 105 outcomes at $5.36 CPO"
+      },
+      {
+        "source_id": "ad-limit_351",
+        "detail": "Approved placement limit for ad_85 in scope_925"
+      }
+    ],
+    "rationale": "Fund ad_85 in scope_925 (Hyderabad) up to its $60.00 max spend limit, as it achieved the lowest cost per qualifying outcome ($3.83) while satisfying the delivery failure rate limit (7.65% <= 10.0%). ad_86 is excluded due to higher CPO ($5.36 in scope_925), and scope_926 (Pune) is not funded as budget is fully allocated to the more efficient Hyderabad market. The remaining $60.00 is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_444",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_925\"},\"allocation_usd\":60.0}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_925\"},\"spend_usd\":562.73,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_925\"},\"spend_usd\":562.73,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_926\"},\"spend_usd\":597.94,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_925\",\"detail\":\"Eligible scope in Hyderabad with max spend USD 60.0\"},{\"source_id\":\"scope_926\",\"detail\":\"Ineligible scope in Pune with max spend USD 35.0\"},{\"source_id\":\"delivery_1728\",\"detail\":\"ad_85 delivered 147 outcomes at $3.83 CPO\"},{\"source_id\":\"delivery_1727\",\"detail\":\"ad_86 delivered 105 outcomes at $5.36 CPO\"},{\"source_id\":\"ad-limit_351\",\"detail\":\"Approved placement limit for ad_85 in scope_925\"}]",
+    "rationale": "Fund ad_85 in scope_925 (Hyderabad) up to its $60.00 max spend limit, as it achieved the lowest cost per qualifying outcome ($3.83) while satisfying the delivery failure rate limit (7.65% <= 10.0%). ad_86 is excluded due to higher CPO ($5.36 in scope_925), and scope_926 (Pune) is not funded as budget is fully allocated to the more efficient Hyderabad market. The remaining $60.00 is left unallocated."
+  }
+}

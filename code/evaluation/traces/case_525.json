@@ -1,0 +1,166 @@
+{
+  "case_id": "case_525",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": true
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_601\", \"ad_id\": \"ad_108\", \"allocation_usd\": 70.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 17146,
+    "candidates_tokens": 1335,
+    "thoughts_tokens": 0,
+    "cached_tokens": 2011,
+    "total_tokens": 18481
+  },
+  "plan": {
+    "case_id": "case_525",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_601"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 70.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_601"
+        },
+        "spend_usd": 273.8,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_601"
+        },
+        "spend_usd": 230.56,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_525",
+        "detail": "Campaign case ID and total budget constraints."
+      },
+      {
+        "source_id": "scope_601",
+        "detail": "Eligible delivery scope in US Eastern region."
+      },
+      {
+        "source_id": "ad-limit_117",
+        "detail": "Approved spend ceiling of $70.0 for ad_108."
+      },
+      {
+        "source_id": "outcome-report_2574",
+        "detail": "Confirmed outcomes and $5.27 cost per outcome for ad_108."
+      },
+      {
+        "source_id": "outcome-report_2575",
+        "detail": "Pending outcome status for ad_107 cohort."
+      }
+    ],
+    "rationale": "Committed $70.0 to ad_108 under scope_601 due to strong performance ($5.27 CPO) and ad limit constraints. Left remaining budget unallocated. A follow-up creative test for ad_107 is not recommended yet as the current cohort count is pending rather than settled at zero."
+  },
+  "csv_row": {
+    "case_id": "case_525",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_601\"},\"allocation_usd\":70.0}]",
+    "unallocated_budget_usd": 70,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":273.8,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":230.56,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_525\",\"detail\":\"Campaign case ID and total budget constraints.\"},{\"source_id\":\"scope_601\",\"detail\":\"Eligible delivery scope in US Eastern region.\"},{\"source_id\":\"ad-limit_117\",\"detail\":\"Approved spend ceiling of $70.0 for ad_108.\"},{\"source_id\":\"outcome-report_2574\",\"detail\":\"Confirmed outcomes and $5.27 cost per outcome for ad_108.\"},{\"source_id\":\"outcome-report_2575\",\"detail\":\"Pending outcome status for ad_107 cohort.\"}]",
+    "rationale": "Committed $70.0 to ad_108 under scope_601 due to strong performance ($5.27 CPO) and ad limit constraints. Left remaining budget unallocated. A follow-up creative test for ad_107 is not recommended yet as the current cohort count is pending rather than settled at zero."
+  }
+}

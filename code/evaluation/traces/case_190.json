@@ -1,0 +1,181 @@
+{
+  "case_id": "case_190",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1159\", \"allocation_usd\": 135.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1159\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 22131,
+    "candidates_tokens": 1319,
+    "thoughts_tokens": 0,
+    "cached_tokens": 4017,
+    "total_tokens": 23450
+  },
+  "plan": {
+    "case_id": "case_190",
+    "allocations": [],
+    "unallocated_budget_usd": 135.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1158"
+        },
+        "spend_usd": 621.28,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": null,
+          "unit": "pct",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "copy",
+        "proposed_change": "Incorporate magical theme and festive emoji like mint series style",
+        "reference": "ad_105",
+        "reason": "Peer ad successful engagement inspiration",
+        "source_id": "ad_105"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2071",
+        "detail": "Reference delivery has unavailable outcomes and missing secondary metrics."
+      },
+      {
+        "source_id": "scope_1159",
+        "detail": "Only eligible scope fails verification."
+      },
+      {
+        "source_id": "ad_105",
+        "detail": "Gong cha Vietnam peer ad features mint series holiday styling."
+      }
+    ],
+    "rationale": "We cannot set an engagement target from Gong cha Vietnam because delivery_2071 has unavailable outcomes and missing secondary metrics. No client spend makes sense for fulfilled paid featured-drink orders because the eligible scope fails verification. Inspired by Gong cha Vietnam's mint series creative ad_105, we can adopt magic/sparkle holiday-themed emoji and visual hooks in future creative copy."
+  },
+  "csv_row": {
+    "case_id": "case_190",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 135,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1159\"},\"spend_usd\":657.76,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1158\"},\"spend_usd\":621.28,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"pct\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8.0}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_101\",\"element\":\"copy\",\"proposed_change\":\"Incorporate magical theme and festive emoji like mint series style\",\"reference\":\"ad_105\",\"reason\":\"Peer ad successful engagement inspiration\",\"source_id\":\"ad_105\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2071\",\"detail\":\"Reference delivery has unavailable outcomes and missing secondary metrics.\"},{\"source_id\":\"scope_1159\",\"detail\":\"Only eligible scope fails verification.\"},{\"source_id\":\"ad_105\",\"detail\":\"Gong cha Vietnam peer ad features mint series holiday styling.\"}]",
+    "rationale": "We cannot set an engagement target from Gong cha Vietnam because delivery_2071 has unavailable outcomes and missing secondary metrics. No client spend makes sense for fulfilled paid featured-drink orders because the eligible scope fails verification. Inspired by Gong cha Vietnam's mint series creative ad_105, we can adopt magic/sparkle holiday-themed emoji and visual hooks in future creative copy."
+  }
+}

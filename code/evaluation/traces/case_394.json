@@ -1,0 +1,288 @@
+{
+  "case_id": "case_394",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_192"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_193"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_1689"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_1690"
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_896\", \"ad_id\": \"ad_193\", \"allocation_usd\": 130.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 35606,
+    "candidates_tokens": 2469,
+    "thoughts_tokens": 0,
+    "cached_tokens": 12119,
+    "total_tokens": 38075
+  },
+  "plan": {
+    "case_id": "case_394",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_896"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_896"
+        },
+        "spend_usd": 593.44,
+        "qualifying_outcomes": 38,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_192",
+        "scope": {
+          "scope_id": "scope_896"
+        },
+        "spend_usd": 593.44,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 21.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_193",
+        "element": "copy hook",
+        "proposed_change": "Test an urgency-focused copy hook while holding winning CTA Install Now, video asset, audience, placement, and destination fixed.",
+        "reference": "ad_193",
+        "reason": "Optimize conversion rate further on the rollout-ready creative without altering structural elements.",
+        "source_id": "ad_193"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_394",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination",
+          "video asset"
+        ],
+        "finding": "Changing CTA from Learn More to Install Now improved outcomes and reduced cost per outcome.",
+        "decision_rule": "Select ad_193 for rollout based on lower cost per outcome.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "rollout_ready_ad_193",
+          "proposed_copy_test"
+        ],
+        "varied": [
+          "copy hook"
+        ],
+        "held_fixed": [
+          "CTA",
+          "audience",
+          "placement",
+          "media asset",
+          "destination"
+        ],
+        "finding": "Isolated follow-up test on ad copy hook.",
+        "decision_rule": "Test copy variation on rollout-ready ad.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_896",
+        "detail": "Seattle Instagram feed placement reopened"
+      },
+      {
+        "source_id": "delivery_1690",
+        "detail": "ad_193 delivery payload for winning arm"
+      },
+      {
+        "source_id": "outcome-report_5221",
+        "detail": "38 qualifying outcomes for ad_193 at $15.62 CPO"
+      },
+      {
+        "source_id": "ab-test_394",
+        "detail": "A/B comparison establishing CTA impact between Learn More and Install Now"
+      },
+      {
+        "source_id": "video-segment_514",
+        "detail": "Video timestamp 00:03.2-00:07.1 showing pickup-time selector"
+      }
+    ],
+    "rationale": "Ad ad_193 is selected for Seattle Instagram feed scope_896 because it delivered 38 qualifying outcomes at a superior cost per outcome of $15.62 while meeting the secondary uninstall rate limit. The completed A/B test established that updating the CTA to Install Now significantly improved conversion performance."
+  },
+  "csv_row": {
+    "case_id": "case_394",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_193\",\"scope\":{\"scope_id\":\"scope_896\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_193\",\"scope\":{\"scope_id\":\"scope_896\"},\"spend_usd\":593.44,\"qualifying_outcomes\":38,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_192\",\"scope\":{\"scope_id\":\"scope_896\"},\"spend_usd\":593.44,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":21.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_193\",\"element\":\"copy hook\",\"proposed_change\":\"Test an urgency-focused copy hook while holding winning CTA Install Now, video asset, audience, placement, and destination fixed.\",\"reference\":\"ad_193\",\"reason\":\"Optimize conversion rate further on the rollout-ready creative without altering structural elements.\",\"source_id\":\"ad_193\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_394\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"video asset\"],\"finding\":\"Changing CTA from Learn More to Install Now improved outcomes and reduced cost per outcome.\",\"decision_rule\":\"Select ad_193 for rollout based on lower cost per outcome.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"rollout_ready_ad_193\",\"proposed_copy_test\"],\"varied\":[\"copy hook\"],\"held_fixed\":[\"CTA\",\"audience\",\"placement\",\"media asset\",\"destination\"],\"finding\":\"Isolated follow-up test on ad copy hook.\",\"decision_rule\":\"Test copy variation on rollout-ready ad.\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":0.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_896\",\"detail\":\"Seattle Instagram feed placement reopened\"},{\"source_id\":\"delivery_1690\",\"detail\":\"ad_193 delivery payload for winning arm\"},{\"source_id\":\"outcome-report_5221\",\"detail\":\"38 qualifying outcomes for ad_193 at $15.62 CPO\"},{\"source_id\":\"ab-test_394\",\"detail\":\"A/B comparison establishing CTA impact between Learn More and Install Now\"},{\"source_id\":\"video-segment_514\",\"detail\":\"Video timestamp 00:03.2-00:07.1 showing pickup-time selector\"}]",
+    "rationale": "Ad ad_193 is selected for Seattle Instagram feed scope_896 because it delivered 38 qualifying outcomes at a superior cost per outcome of $15.62 while meeting the secondary uninstall rate limit. The completed A/B test established that updating the CTA to Install Now significantly improved conversion performance."
+  }
+}

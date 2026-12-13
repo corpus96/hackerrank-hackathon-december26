@@ -1,0 +1,160 @@
+{
+  "case_id": "case_442",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_293\", \"ad_id\": \"ad_13\", \"allocation_usd\": 42.0}, {\"scope_id\": \"scope_294\", \"ad_id\": \"ad_12\", \"allocation_usd\": 58.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 10439,
+    "candidates_tokens": 1465,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 11904
+  },
+  "plan": {
+    "case_id": "case_442",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "allocation_usd": 42.0
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "allocation_usd": 58.0
+      }
+    ],
+    "unallocated_budget_usd": 20.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_293"
+        },
+        "spend_usd": 42.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "first_fulfilled_attributed_app_order",
+          "value": 10.0,
+          "unit": "count",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "projected",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_294"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 7,
+        "primary": {
+          "name": "first_fulfilled_attributed_app_order",
+          "value": 7.0,
+          "unit": "count",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "projected",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_442",
+        "detail": "Campaign case ID for starbucks rollout budget allocation"
+      },
+      {
+        "source_id": "scope_293",
+        "detail": "Seattle target scope for ad_13"
+      },
+      {
+        "source_id": "scope_294",
+        "detail": "Boston target scope for ad_12"
+      }
+    ],
+    "rationale": "We book the Two-market bundle option ($100 total spend: $42 on Seattle ad_13 and $58 on Boston ad_12), which projects 17 qualifying orders from 30 installs. The combined uninstall rate of 6.67% meets the overall 10% secondary limit, and individual market uninstall rates satisfy the 12% market cap. This option maximizes expected orders while leaving $20 unallocated within the $120 budget."
+  },
+  "csv_row": {
+    "case_id": "case_442",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"allocation_usd\":42.0},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"allocation_usd\":58.0}]",
+    "unallocated_budget_usd": 20,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"spend_usd\":42.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"first_fulfilled_attributed_app_order\",\"value\":10.0,\"unit\":\"count\",\"status\":\"projected\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"projected\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"spend_usd\":58.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"first_fulfilled_attributed_app_order\",\"value\":7.0,\"unit\":\"count\",\"status\":\"projected\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"projected\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_442\",\"detail\":\"Campaign case ID for starbucks rollout budget allocation\"},{\"source_id\":\"scope_293\",\"detail\":\"Seattle target scope for ad_13\"},{\"source_id\":\"scope_294\",\"detail\":\"Boston target scope for ad_12\"}]",
+    "rationale": "We book the Two-market bundle option ($100 total spend: $42 on Seattle ad_13 and $58 on Boston ad_12), which projects 17 qualifying orders from 30 installs. The combined uninstall rate of 6.67% meets the overall 10% secondary limit, and individual market uninstall rates satisfy the 12% market cap. This option maximizes expected orders while leaving $20 unallocated within the $120 budget."
+  }
+}

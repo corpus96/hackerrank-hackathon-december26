@@ -1,0 +1,130 @@
+{
+  "case_id": "case_176",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": true,
+  "fallback_used": true,
+  "validation_errors": [
+    "ANALYZED_COMPARISON_MISSING_ID"
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_41"
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2061"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1154\", \"allocation_usd\": 160.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 21123,
+    "candidates_tokens": 2233,
+    "thoughts_tokens": 0,
+    "cached_tokens": 4961,
+    "total_tokens": 23356
+  },
+  "plan": {
+    "case_id": "case_176",
+    "allocations": [],
+    "unallocated_budget_usd": 160.0,
+    "decision_metrics": [],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_176",
+        "detail": "Conservative fallback after validation errors: ANALYZED_COMPARISON_MISSING_ID"
+      }
+    ],
+    "rationale": "Left budget unallocated pending manual review because candidate plan failed deterministic verification."
+  },
+  "csv_row": {
+    "case_id": "case_176",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 160,
+    "decision_metrics_json": "[]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_176\",\"detail\":\"Conservative fallback after validation errors: ANALYZED_COMPARISON_MISSING_ID\"}]",
+    "rationale": "Left budget unallocated pending manual review because candidate plan failed deterministic verification."
+  }
+}

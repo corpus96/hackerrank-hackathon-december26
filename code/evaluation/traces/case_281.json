@@ -1,0 +1,198 @@
+{
+  "case_id": "case_281",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_469\", \"ad_id\": \"ad_136\", \"allocation_usd\": 62.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 13298,
+    "candidates_tokens": 1710,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 15008
+  },
+  "plan": {
+    "case_id": "case_281",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_469"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_469"
+        },
+        "spend_usd": 522.84,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_469"
+        },
+        "spend_usd": 440.28,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.16,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_135",
+        "element": "creative_copy_and_cta",
+        "proposed_change": "Revise creative entirely due to zero settled outcomes.",
+        "reference": "ad_135",
+        "reason": "Current cohort has a settled count of zero qualifying outcomes, triggering the follow-up creative test recommendation.",
+        "source_id": "delivery_1028"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_135",
+          "ad_136"
+        ],
+        "varied": [
+          "creative_copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform"
+        ],
+        "finding": "ad_135 failed to generate any qualifying outcomes whereas ad_136 performed efficiently.",
+        "decision_rule": "Recommend follow-up creative test for ad_135 due to zero settled outcomes.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 63.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_469",
+        "detail": "Eligible scope for US Northeast Windows desktop"
+      },
+      {
+        "source_id": "ad-limit_100",
+        "detail": "Approved spending ceiling of $62.00 for ad_136 in scope_469"
+      },
+      {
+        "source_id": "delivery_1028",
+        "detail": "ad_135 recorded 0 qualifying outcomes on Northeast delivery"
+      },
+      {
+        "source_id": "delivery_1029",
+        "detail": "ad_136 delivered $11.88 cost per outcome in Northeast"
+      }
+    ],
+    "rationale": "Ad_136 is funded up to its active ad limit ceiling of $62.00 in scope_469 because it efficiently drives qualifying outcomes under the secondary error limit. Ad_135 has a settled qualifying outcome count of zero on significant spend, confirming that the creative must be revised and a follow-up creative test should be run. The remaining $63.00 is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_281",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_469\"},\"allocation_usd\":62.0}]",
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_469\"},\"spend_usd\":522.84,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_469\"},\"spend_usd\":440.28,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.16,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_135\",\"element\":\"creative_copy_and_cta\",\"proposed_change\":\"Revise creative entirely due to zero settled outcomes.\",\"reference\":\"ad_135\",\"reason\":\"Current cohort has a settled count of zero qualifying outcomes, triggering the follow-up creative test recommendation.\",\"source_id\":\"delivery_1028\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"creative_copy\",\"cta\"],\"held_fixed\":[\"audience\",\"platform\"],\"finding\":\"ad_135 failed to generate any qualifying outcomes whereas ad_136 performed efficiently.\",\"decision_rule\":\"Recommend follow-up creative test for ad_135 due to zero settled outcomes.\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":63.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_469\",\"detail\":\"Eligible scope for US Northeast Windows desktop\"},{\"source_id\":\"ad-limit_100\",\"detail\":\"Approved spending ceiling of $62.00 for ad_136 in scope_469\"},{\"source_id\":\"delivery_1028\",\"detail\":\"ad_135 recorded 0 qualifying outcomes on Northeast delivery\"},{\"source_id\":\"delivery_1029\",\"detail\":\"ad_136 delivered $11.88 cost per outcome in Northeast\"}]",
+    "rationale": "Ad_136 is funded up to its active ad limit ceiling of $62.00 in scope_469 because it efficiently drives qualifying outcomes under the secondary error limit. Ad_135 has a settled qualifying outcome count of zero on significant spend, confirming that the creative must be revised and a follow-up creative test should be run. The remaining $63.00 is left unallocated."
+  }
+}

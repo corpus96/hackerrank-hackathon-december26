@@ -1,0 +1,234 @@
+{
+  "case_id": "case_639",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_188"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_71"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1455\", \"ad_id\": \"ad_188\", \"allocation_usd\": 150.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 21187,
+    "candidates_tokens": 1711,
+    "thoughts_tokens": 0,
+    "cached_tokens": 2013,
+    "total_tokens": 22898
+  },
+  "plan": {
+    "case_id": "case_639",
+    "allocations": [],
+    "unallocated_budget_usd": 150.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.41,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percentage",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_188",
+        "element": "storefront image media",
+        "proposed_change": "Update media to display the correct Panchvati, Nashik address instead of Sambhajinagar",
+        "reference": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+        "reason": "Production rule requires correct location address",
+        "source_id": "ad_188"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_639",
+        "arms": [
+          "ad_71",
+          "ad_188"
+        ],
+        "varied": [
+          "primary_ad_copy_language"
+        ],
+        "held_fixed": [
+          "audience_eligibility",
+          "platform",
+          "placement",
+          "delivery_dates",
+          "media_asset",
+          "offer",
+          "destination",
+          "cta",
+          "total_arm_spend"
+        ],
+        "finding": "Switching primary ad copy from English to Marathi reduced cost per verified in-store purchase from 7.23 USD to 4.28 USD.",
+        "decision_rule": "cost_per_outcome",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_639",
+        "detail": "Case budget and objective parameters"
+      },
+      {
+        "source_id": "scope_1455",
+        "detail": "Eligible scope for Nashik parlour"
+      },
+      {
+        "source_id": "ad_188",
+        "detail": "Marathi ad showing Sambhajinagar address"
+      },
+      {
+        "source_id": "ad_71",
+        "detail": "English ad showing Sambhajinagar address"
+      },
+      {
+        "source_id": "ab-test_639",
+        "detail": "Historical A/B test isolating copy language"
+      }
+    ],
+    "rationale": "Inspection of the shared storefront asset reveals a Sambhajinagar address, violating the production rule for the Panchvati, Nashik parlour. Because production is locked and no alternate artwork or text-only version is approved for this flight, zero budget can be authorized and all 150.0 USD remains unallocated. The historical test successfully isolated primary ad copy language change from English to Marathi."
+  },
+  "csv_row": {
+    "case_id": "case_639",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 150,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1455\"},\"spend_usd\":115.62,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.41,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1455\"},\"spend_usd\":115.62,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percentage\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_188\",\"element\":\"storefront image media\",\"proposed_change\":\"Update media to display the correct Panchvati, Nashik address instead of Sambhajinagar\",\"reference\":\"media/amul/nashik-scooping-parlour-1931441694681199.jpg\",\"reason\":\"Production rule requires correct location address\",\"source_id\":\"ad_188\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_639\",\"arms\":[\"ad_71\",\"ad_188\"],\"varied\":[\"primary_ad_copy_language\"],\"held_fixed\":[\"audience_eligibility\",\"platform\",\"placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"destination\",\"cta\",\"total_arm_spend\"],\"finding\":\"Switching primary ad copy from English to Marathi reduced cost per verified in-store purchase from 7.23 USD to 4.28 USD.\",\"decision_rule\":\"cost_per_outcome\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_639\",\"detail\":\"Case budget and objective parameters\"},{\"source_id\":\"scope_1455\",\"detail\":\"Eligible scope for Nashik parlour\"},{\"source_id\":\"ad_188\",\"detail\":\"Marathi ad showing Sambhajinagar address\"},{\"source_id\":\"ad_71\",\"detail\":\"English ad showing Sambhajinagar address\"},{\"source_id\":\"ab-test_639\",\"detail\":\"Historical A/B test isolating copy language\"}]",
+    "rationale": "Inspection of the shared storefront asset reveals a Sambhajinagar address, violating the production rule for the Panchvati, Nashik parlour. Because production is locked and no alternate artwork or text-only version is approved for this flight, zero budget can be authorized and all 150.0 USD remains unallocated. The historical test successfully isolated primary ad copy language change from English to Marathi."
+  }
+}

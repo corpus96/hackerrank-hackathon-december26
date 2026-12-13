@@ -1,0 +1,310 @@
+{
+  "case_id": "case_103",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_54"
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_55"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_161"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1115\", \"ad_id\": \"ad_55\", \"allocation_usd\": 108.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "peers"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 5,
+    "prompt_tokens": 31013,
+    "candidates_tokens": 3665,
+    "thoughts_tokens": 3065,
+    "cached_tokens": 8225,
+    "total_tokens": 37743
+  },
+  "plan": {
+    "case_id": "case_103",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "allocation_usd": 108.0
+      }
+    ],
+    "unallocated_budget_usd": 22.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "spend_usd": 315.6,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1115"
+        },
+        "spend_usd": 315.6,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.74,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_1116"
+        },
+        "spend_usd": 340.74,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.35,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_55",
+        "element": "artwork_copy_and_cta",
+        "proposed_change": "Retain the on-screen copy 'AI spend changed. Know why.' and 'Trace changes by provider and model.' (00:00-00:05) along with the 'Request a demo' CTA to keep the Northeast provider-monitoring slot compliant.",
+        "reference": "media/ramp/ai-spend-visibility-29895819873336825.jpg (00:00-00:05)",
+        "reason": "ad-limit_644 requires provider-monitoring follow-up artwork explicitly using provider and model as the AI spend tracing dimensions and a 'Request a demo' destination CTA.",
+        "source_id": "ad_55"
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "element": "artwork_copy_and_cta",
+        "proposed_change": "Do not run ad_54 in the reserved Northeast slot unless revised: replace 'See spend by team, project or key where available.' (00:00-00:05) with provider-and-model tracing dimensions and change the 'Learn More' CTA to 'Request a demo'.",
+        "reference": "media/ramp/ai-cost-ownership-2699190287187759.jpg (00:00-00:05)",
+        "reason": "ad-limit_647 instructs cross-checking ad_54 against the same placement sign-off, which ad_54 fails on both artwork dimensions (team/project/key instead of provider/model) and CTA ('Learn More' instead of 'Request a demo').",
+        "source_id": "ad_54"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_103",
+        "detail": "Case budget USD 130.0, cost_per_outcome objective for attended_qualified_token_spend_demo, secondary rule qualified_demo_no_show_rate <= 20.0%."
+      },
+      {
+        "source_id": "campaign_12",
+        "detail": "Qualifying outcome counts one attended Token Spend Management demo per qualifying company; decision deadline within 4 days of cutoff."
+      },
+      {
+        "source_id": "scope_1115",
+        "detail": "US Northeast LinkedIn desktop ChromeOS scope is eligible (eligible=1) with max_spend_usd=130.0."
+      },
+      {
+        "source_id": "scope_1116",
+        "detail": "US West Coast scope is ineligible (eligible=0), disqualifying ad_161 despite $8.11 CPO."
+      },
+      {
+        "source_id": "ad-limit_644",
+        "detail": "Caps ad_55 in scope_1115 at max_spend_usd=108.0 and requires provider-monitoring follow-up, explicit provider and model dimensions in artwork, and 'Request a demo' CTA."
+      },
+      {
+        "source_id": "ad-limit_647",
+        "detail": "Lists max_spend_usd=130.0 for ad_54 in scope_1115 but requires cross-checking against the same provider/model artwork and 'Request a demo' CTA sign-off."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Artwork at 00:00-00:05 displays 'AI spend changed. Know why.' and 'Trace changes by provider and model.' with CTA 'Request a demo'."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Artwork at 00:00-00:05 displays 'AI costs. Clearer ownership. See spend by team, project or key where available.' with CTA 'Learn More'."
+      },
+      {
+        "source_id": "delivery_2009",
+        "detail": "ad_55 in scope_1115 spent $315.60 for 24 confirmed attended demos ($13.15 CPO) and 16.98% no-show rate (18/106)."
+      },
+      {
+        "source_id": "outcome-report_4221",
+        "detail": "Confirms 24 attended_qualified_token_spend_demo outcomes for ad_55 in scope_1115."
+      },
+      {
+        "source_id": "secondary-report_2072",
+        "detail": "Confirms 16.98% qualified_demo_no_show_rate (18/106 <= 20.0%) for ad_55 in scope_1115."
+      },
+      {
+        "source_id": "outcome-report_4219",
+        "detail": "Confirms 24 attended_qualified_token_spend_demo outcomes for ad_54 in scope_1115."
+      },
+      {
+        "source_id": "secondary-report_2071",
+        "detail": "Confirms 17.74% qualified_demo_no_show_rate (11/62 <= 20.0%) for ad_54 in scope_1115."
+      },
+      {
+        "source_id": "outcome-report_4223",
+        "detail": "Confirms 42 attended_qualified_token_spend_demo outcomes for ad_161 in ineligible scope_1116."
+      },
+      {
+        "source_id": "secondary-report_2073",
+        "detail": "Confirms 17.35% qualified_demo_no_show_rate (17/98 <= 20.0%) for ad_161 in scope_1116."
+      }
+    ],
+    "rationale": "Only ad_55 is eligible for the reserved Northeast follow-up slot (scope_1115). Cross-checking both Northeast units against the placement sign-off (ad-limit_644 and ad-limit_647), ad_55 meets every requirement: its artwork (00:00-00:05) explicitly states 'Trace changes by provider and model.' alongside 'AI spend changed. Know why.', its copy covers connected AI spend across supported providers, and its CTA is 'Request a demo'. Those provider-and-model tracing lines and dashboard elements must remain in the artwork. By contrast, ad_54 fails both checks because its artwork (00:00-00:05) focuses on cost ownership by 'team, project or key' rather than provider and model, and its CTA is 'Learn More'. West Coast scope_1116 (ad_161) is ineligible (eligible=0). With ad_55 achieving $13.15 CPO (24 confirmed attended demos counted once per qualifying company) and a 16.98% no-show rate (<= 20.0%) but capped at $108.00 by ad-limit_644, allocate $108.00 to ad_55 in scope_1115 and leave $22.00 unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_103",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1115\"},\"allocation_usd\":108.0}]",
+    "unallocated_budget_usd": 22,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1115\"},\"spend_usd\":315.6,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":16.98,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1115\"},\"spend_usd\":315.6,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.74,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_1116\"},\"spend_usd\":340.74,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.35,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_55\",\"element\":\"artwork_copy_and_cta\",\"proposed_change\":\"Retain the on-screen copy 'AI spend changed. Know why.' and 'Trace changes by provider and model.' (00:00-00:05) along with the 'Request a demo' CTA to keep the Northeast provider-monitoring slot compliant.\",\"reference\":\"media/ramp/ai-spend-visibility-29895819873336825.jpg (00:00-00:05)\",\"reason\":\"ad-limit_644 requires provider-monitoring follow-up artwork explicitly using provider and model as the AI spend tracing dimensions and a 'Request a demo' destination CTA.\",\"source_id\":\"ad_55\"},{\"ad_variant_id\":\"ad_54\",\"element\":\"artwork_copy_and_cta\",\"proposed_change\":\"Do not run ad_54 in the reserved Northeast slot unless revised: replace 'See spend by team, project or key where available.' (00:00-00:05) with provider-and-model tracing dimensions and change the 'Learn More' CTA to 'Request a demo'.\",\"reference\":\"media/ramp/ai-cost-ownership-2699190287187759.jpg (00:00-00:05)\",\"reason\":\"ad-limit_647 instructs cross-checking ad_54 against the same placement sign-off, which ad_54 fails on both artwork dimensions (team/project/key instead of provider/model) and CTA ('Learn More' instead of 'Request a demo').\",\"source_id\":\"ad_54\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_103\",\"detail\":\"Case budget USD 130.0, cost_per_outcome objective for attended_qualified_token_spend_demo, secondary rule qualified_demo_no_show_rate <= 20.0%.\"},{\"source_id\":\"campaign_12\",\"detail\":\"Qualifying outcome counts one attended Token Spend Management demo per qualifying company; decision deadline within 4 days of cutoff.\"},{\"source_id\":\"scope_1115\",\"detail\":\"US Northeast LinkedIn desktop ChromeOS scope is eligible (eligible=1) with max_spend_usd=130.0.\"},{\"source_id\":\"scope_1116\",\"detail\":\"US West Coast scope is ineligible (eligible=0), disqualifying ad_161 despite $8.11 CPO.\"},{\"source_id\":\"ad-limit_644\",\"detail\":\"Caps ad_55 in scope_1115 at max_spend_usd=108.0 and requires provider-monitoring follow-up, explicit provider and model dimensions in artwork, and 'Request a demo' CTA.\"},{\"source_id\":\"ad-limit_647\",\"detail\":\"Lists max_spend_usd=130.0 for ad_54 in scope_1115 but requires cross-checking against the same provider/model artwork and 'Request a demo' CTA sign-off.\"},{\"source_id\":\"ad_55\",\"detail\":\"Artwork at 00:00-00:05 displays 'AI spend changed. Know why.' and 'Trace changes by provider and model.' with CTA 'Request a demo'.\"},{\"source_id\":\"ad_54\",\"detail\":\"Artwork at 00:00-00:05 displays 'AI costs. Clearer ownership. See spend by team, project or key where available.' with CTA 'Learn More'.\"},{\"source_id\":\"delivery_2009\",\"detail\":\"ad_55 in scope_1115 spent $315.60 for 24 confirmed attended demos ($13.15 CPO) and 16.98% no-show rate (18/106).\"},{\"source_id\":\"outcome-report_4221\",\"detail\":\"Confirms 24 attended_qualified_token_spend_demo outcomes for ad_55 in scope_1115.\"},{\"source_id\":\"secondary-report_2072\",\"detail\":\"Confirms 16.98% qualified_demo_no_show_rate (18/106 <= 20.0%) for ad_55 in scope_1115.\"},{\"source_id\":\"outcome-report_4219\",\"detail\":\"Confirms 24 attended_qualified_token_spend_demo outcomes for ad_54 in scope_1115.\"},{\"source_id\":\"secondary-report_2071\",\"detail\":\"Confirms 17.74% qualified_demo_no_show_rate (11/62 <= 20.0%) for ad_54 in scope_1115.\"},{\"source_id\":\"outcome-report_4223\",\"detail\":\"Confirms 42 attended_qualified_token_spend_demo outcomes for ad_161 in ineligible scope_1116.\"},{\"source_id\":\"secondary-report_2073\",\"detail\":\"Confirms 17.35% qualified_demo_no_show_rate (17/98 <= 20.0%) for ad_161 in scope_1116.\"}]",
+    "rationale": "Only ad_55 is eligible for the reserved Northeast follow-up slot (scope_1115). Cross-checking both Northeast units against the placement sign-off (ad-limit_644 and ad-limit_647), ad_55 meets every requirement: its artwork (00:00-00:05) explicitly states 'Trace changes by provider and model.' alongside 'AI spend changed. Know why.', its copy covers connected AI spend across supported providers, and its CTA is 'Request a demo'. Those provider-and-model tracing lines and dashboard elements must remain in the artwork. By contrast, ad_54 fails both checks because its artwork (00:00-00:05) focuses on cost ownership by 'team, project or key' rather than provider and model, and its CTA is 'Learn More'. West Coast scope_1116 (ad_161) is ineligible (eligible=0). With ad_55 achieving $13.15 CPO (24 confirmed attended demos counted once per qualifying company) and a 16.98% no-show rate (<= 20.0%) but capped at $108.00 by ad-limit_644, allocate $108.00 to ad_55 in scope_1115 and leave $22.00 unallocated."
+  }
+}

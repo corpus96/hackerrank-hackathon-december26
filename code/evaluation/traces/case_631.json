@@ -1,0 +1,212 @@
+{
+  "case_id": "case_631",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1451\", \"ad_id\": \"ad_97\", \"allocation_usd\": 80.0}, {\"scope_id\": \"scope_1452\", \"ad_id\": \"ad_98\", \"allocation_usd\": 50.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 14159,
+    "candidates_tokens": 1991,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 16150
+  },
+  "plan": {
+    "case_id": "case_631",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1452"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.36,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1452"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.24,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_99",
+        "scope": {
+          "scope_id": "scope_1451"
+        },
+        "spend_usd": 642.6,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 15.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_631",
+        "detail": "Case budget is $130.0 for fulfilled first app orders."
+      },
+      {
+        "source_id": "scope_1451",
+        "detail": "Eligible Colorado Instagram mobile iOS scope."
+      },
+      {
+        "source_id": "scope_1452",
+        "detail": "Eligible Texas Instagram mobile Android scope."
+      },
+      {
+        "source_id": "ad-limit_622",
+        "detail": "Ad 97 capped at $80.00 spend."
+      },
+      {
+        "source_id": "ad-limit_623",
+        "detail": "Ad 98 capped at $75.00 spend."
+      },
+      {
+        "source_id": "delivery_2465",
+        "detail": "Ad 97 met secondary limit with 7.69% uninstall rate."
+      },
+      {
+        "source_id": "delivery_2466",
+        "detail": "Ad 98 met secondary limit with 6.76% uninstall rate."
+      },
+      {
+        "source_id": "delivery_2467",
+        "detail": "Ad 99 failed secondary limit with 15.0% uninstall rate."
+      }
+    ],
+    "rationale": "We allocate $80.00 to ad_97 in Colorado (reaching its ad limit cap) and $50.00 to ad_98 in Texas, fully spending the $130 budget. Ad 99 is excluded because it fails the secondary uninstall rate guardrail limit. The proposed creative test is awaiting approval and should not affect today's rollout spend."
+  },
+  "csv_row": {
+    "case_id": "case_631",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1451\"},\"allocation_usd\":80.0},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1452\"},\"allocation_usd\":50.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1451\"},\"spend_usd\":642.6,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.36,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1452\"},\"spend_usd\":642.6,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.24,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_99\",\"scope\":{\"scope_id\":\"scope_1451\"},\"spend_usd\":642.6,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.83,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":15.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_631\",\"detail\":\"Case budget is $130.0 for fulfilled first app orders.\"},{\"source_id\":\"scope_1451\",\"detail\":\"Eligible Colorado Instagram mobile iOS scope.\"},{\"source_id\":\"scope_1452\",\"detail\":\"Eligible Texas Instagram mobile Android scope.\"},{\"source_id\":\"ad-limit_622\",\"detail\":\"Ad 97 capped at $80.00 spend.\"},{\"source_id\":\"ad-limit_623\",\"detail\":\"Ad 98 capped at $75.00 spend.\"},{\"source_id\":\"delivery_2465\",\"detail\":\"Ad 97 met secondary limit with 7.69% uninstall rate.\"},{\"source_id\":\"delivery_2466\",\"detail\":\"Ad 98 met secondary limit with 6.76% uninstall rate.\"},{\"source_id\":\"delivery_2467\",\"detail\":\"Ad 99 failed secondary limit with 15.0% uninstall rate.\"}]",
+    "rationale": "We allocate $80.00 to ad_97 in Colorado (reaching its ad limit cap) and $50.00 to ad_98 in Texas, fully spending the $130 budget. Ad 99 is excluded because it fails the secondary uninstall rate guardrail limit. The proposed creative test is awaiting approval and should not affect today's rollout spend."
+  }
+}

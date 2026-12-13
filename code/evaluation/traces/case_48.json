@@ -1,0 +1,332 @@
+{
+  "case_id": "case_48",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_54"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_160"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_55"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_173\", \"ad_id\": \"ad_160\", \"allocation_usd\": 130.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 26948,
+    "candidates_tokens": 4523,
+    "thoughts_tokens": 3837,
+    "cached_tokens": 6424,
+    "total_tokens": 35308
+  },
+  "plan": {
+    "case_id": "case_48",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_160",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_160",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "spend_usd": 342.36,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.42,
+          "unit": "usd_per_outcome",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.2,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_173"
+        },
+        "spend_usd": 342.36,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.78,
+          "unit": "usd_per_outcome",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.75,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_174"
+        },
+        "spend_usd": 291.0,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.42,
+          "unit": "usd_per_outcome",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 19.54,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_160",
+        "element": "opening_ad_copy_line",
+        "proposed_change": "Scale ad_160 with the proven opening line ('See which team owns a charge before your next AI-spend review.') in eligible US Northeast scope_173.",
+        "reference": "ab-test_48",
+        "reason": "Isolated single-variable randomized test ab-test_48 proved this opening line lifted attended_qualified_token_spend_demo from 44 to 100 and reduced cost per outcome from $7.78 to $3.42 while meeting the <=20.0% no-show rate limit (19.2%).",
+        "source_id": "ab-test_48"
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "element": "opening_ad_copy_line",
+        "proposed_change": "Do not deploy to US West Coast scope_174 while eligible == 0; if scope_174 becomes eligible later, run an isolated single-variable test adding the opener before rolling out.",
+        "reference": "scope_174",
+        "reason": "scope_174 is currently ineligible (eligible == 0, max_spend_usd is null), and ad_55 uses a different image, body copy, and Request a demo CTA, so Northeast results cannot be assumed to transfer without localized testing.",
+        "source_id": "scope_174"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_48",
+        "arms": [
+          "ad_54",
+          "ad_160"
+        ],
+        "varied": [
+          "Added opening line 'See which team owns a charge before your next AI-spend review.' to ad_160 copy"
+        ],
+        "held_fixed": [
+          "US Northeast audience (scope_173)",
+          "LinkedIn linkedin_feed desktop web placement",
+          "Delivery date 2025-10-13",
+          "Image asset media/ramp/ai-cost-ownership-2699190287187759.jpg",
+          "Original body copy and Learn More CTA",
+          "Total arm spend $342.36"
+        ],
+        "finding": "Adding the single opening line causally increased attended_qualified_token_spend_demo from 44 to 100 and cut cost per outcome from $7.78 to $3.42 while keeping qualified_demo_no_show_rate at 19.2% (<=20.0% limit), even though funnel demo_booked dropped from 186 to 145.",
+        "decision_rule": "Fund ad_160 in eligible scope_173 with the full $130.00 budget; do not fund ineligible scope_174.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 0.0,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_48",
+        "detail": "Budget $130.00, objective cost_per_outcome on attended_qualified_token_spend_demo, secondary rule qualified_demo_no_show_rate <= 20.0% as of 2026-01-16."
+      },
+      {
+        "source_id": "campaign_12",
+        "detail": "Campaign brief targeting finance and operations leads in US Northeast and West Coast; count one attended demo per qualifying company."
+      },
+      {
+        "source_id": "scope_173",
+        "detail": "US Northeast LinkedIn feed desktop web (35-44) is eligible (eligible=1) with max_spend_usd=130.0."
+      },
+      {
+        "source_id": "scope_174",
+        "detail": "US West Coast LinkedIn feed desktop web (35-44) is ineligible (eligible=0, max_spend_usd=null) and cannot receive budget."
+      },
+      {
+        "source_id": "ab-test_48",
+        "detail": "Randomized A/B test in scope_173 on 2025-10-13 isolating only the added opening copy line in ad_160 vs control ad_54 at $342.36 spend each."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Control arm (delivery_593): 44 attended qualified demos ($7.78 CPO), 186 demo_booked funnel events, 18.75% no-show rate (33/176), Learn More CTA, image ai-cost-ownership-2699190287187759.jpg."
+      },
+      {
+        "source_id": "ad_160",
+        "detail": "Treatment arm (delivery_594): 100 attended qualified demos ($3.42 CPO), 145 demo_booked funnel events, 19.2% no-show rate (24/125), added opener 'See which team owns a charge before your next AI-spend review.'."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "West Coast placement in ineligible scope_174 (delivery_595): 120 attended qualified demos ($2.42 CPO), 215 demo_booked, 19.54% no-show rate (34/174), different image ai-spend-visibility-29895819873336825.jpg, different copy, and Request a demo CTA."
+      },
+      {
+        "source_id": "outcome-report_1242",
+        "detail": "Confirmed 44 attended_qualified_token_spend_demo for delivery_593 (ad_54)."
+      },
+      {
+        "source_id": "outcome-report_1244",
+        "detail": "Confirmed 100 attended_qualified_token_spend_demo for delivery_594 (ad_160)."
+      },
+      {
+        "source_id": "secondary-report_685",
+        "detail": "Confirmed 33/176 (18.75%) qualified_demo_no_show_rate for delivery_593 (ad_54), meets <= 20.0%."
+      },
+      {
+        "source_id": "secondary-report_686",
+        "detail": "Confirmed 24/125 (19.2%) qualified_demo_no_show_rate for delivery_594 (ad_160), meets <= 20.0%."
+      },
+      {
+        "source_id": "outcome-report_1241",
+        "detail": "Funnel report showing 186 demo_booked for delivery_593 (ad_54)."
+      },
+      {
+        "source_id": "outcome-report_1243",
+        "detail": "Funnel report showing 145 demo_booked for delivery_594 (ad_160)."
+      }
+    ],
+    "rationale": "We can causally credit the single creative edit in ad_160—adding the opening line 'See which team owns a charge before your next AI-spend review.'—for improving attended qualified demos in US Northeast (scope_173). In randomized experiment ab-test_48, ad_54 and ad_160 held audience, LinkedIn feed placement, delivery dates, image (ai-cost-ownership-2699190287187759.jpg), original body copy, Learn More CTA, and $342.36 spend constant, isolating only that opening line. That edit lifted attended_qualified_token_spend_demo from 44 to 100 and cut cost per outcome from $7.78 to $3.42 while keeping qualified_demo_no_show_rate within the <=20.0% guardrail (19.2% vs 18.75%), even though top-of-funnel demo_booked counts fell (145 vs 186). We can repeat ad_160 immediately in eligible scope_173 and allocate the entire $130.00 budget there ($0.00 unallocated). We cannot repeat or fund it in US West Coast (scope_174) because scope_174 is ineligible (eligible=0, max_spend_usd=null), and because West Coast ad_55 uses a different image, copy, and Request a demo CTA, requiring a separate isolated test if scope_174 later becomes eligible."
+  },
+  "csv_row": {
+    "case_id": "case_48",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_160\",\"scope\":{\"scope_id\":\"scope_173\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_160\",\"scope\":{\"scope_id\":\"scope_173\"},\"spend_usd\":342.36,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.42,\"unit\":\"usd_per_outcome\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.2,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_173\"},\"spend_usd\":342.36,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.78,\"unit\":\"usd_per_outcome\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.75,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_174\"},\"spend_usd\":291.0,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.42,\"unit\":\"usd_per_outcome\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.54,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_160\",\"element\":\"opening_ad_copy_line\",\"proposed_change\":\"Scale ad_160 with the proven opening line ('See which team owns a charge before your next AI-spend review.') in eligible US Northeast scope_173.\",\"reference\":\"ab-test_48\",\"reason\":\"Isolated single-variable randomized test ab-test_48 proved this opening line lifted attended_qualified_token_spend_demo from 44 to 100 and reduced cost per outcome from $7.78 to $3.42 while meeting the <=20.0% no-show rate limit (19.2%).\",\"source_id\":\"ab-test_48\"},{\"ad_variant_id\":\"ad_55\",\"element\":\"opening_ad_copy_line\",\"proposed_change\":\"Do not deploy to US West Coast scope_174 while eligible == 0; if scope_174 becomes eligible later, run an isolated single-variable test adding the opener before rolling out.\",\"reference\":\"scope_174\",\"reason\":\"scope_174 is currently ineligible (eligible == 0, max_spend_usd is null), and ad_55 uses a different image, body copy, and Request a demo CTA, so Northeast results cannot be assumed to transfer without localized testing.\",\"source_id\":\"scope_174\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_48\",\"arms\":[\"ad_54\",\"ad_160\"],\"varied\":[\"Added opening line 'See which team owns a charge before your next AI-spend review.' to ad_160 copy\"],\"held_fixed\":[\"US Northeast audience (scope_173)\",\"LinkedIn linkedin_feed desktop web placement\",\"Delivery date 2025-10-13\",\"Image asset media/ramp/ai-cost-ownership-2699190287187759.jpg\",\"Original body copy and Learn More CTA\",\"Total arm spend $342.36\"],\"finding\":\"Adding the single opening line causally increased attended_qualified_token_spend_demo from 44 to 100 and cut cost per outcome from $7.78 to $3.42 while keeping qualified_demo_no_show_rate at 19.2% (<=20.0% limit), even though funnel demo_booked dropped from 186 to 145.\",\"decision_rule\":\"Fund ad_160 in eligible scope_173 with the full $130.00 budget; do not fund ineligible scope_174.\",\"available_for_test_usd\":0.0}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_48\",\"detail\":\"Budget $130.00, objective cost_per_outcome on attended_qualified_token_spend_demo, secondary rule qualified_demo_no_show_rate <= 20.0% as of 2026-01-16.\"},{\"source_id\":\"campaign_12\",\"detail\":\"Campaign brief targeting finance and operations leads in US Northeast and West Coast; count one attended demo per qualifying company.\"},{\"source_id\":\"scope_173\",\"detail\":\"US Northeast LinkedIn feed desktop web (35-44) is eligible (eligible=1) with max_spend_usd=130.0.\"},{\"source_id\":\"scope_174\",\"detail\":\"US West Coast LinkedIn feed desktop web (35-44) is ineligible (eligible=0, max_spend_usd=null) and cannot receive budget.\"},{\"source_id\":\"ab-test_48\",\"detail\":\"Randomized A/B test in scope_173 on 2025-10-13 isolating only the added opening copy line in ad_160 vs control ad_54 at $342.36 spend each.\"},{\"source_id\":\"ad_54\",\"detail\":\"Control arm (delivery_593): 44 attended qualified demos ($7.78 CPO), 186 demo_booked funnel events, 18.75% no-show rate (33/176), Learn More CTA, image ai-cost-ownership-2699190287187759.jpg.\"},{\"source_id\":\"ad_160\",\"detail\":\"Treatment arm (delivery_594): 100 attended qualified demos ($3.42 CPO), 145 demo_booked funnel events, 19.2% no-show rate (24/125), added opener 'See which team owns a charge before your next AI-spend review.'.\"},{\"source_id\":\"ad_55\",\"detail\":\"West Coast placement in ineligible scope_174 (delivery_595): 120 attended qualified demos ($2.42 CPO), 215 demo_booked, 19.54% no-show rate (34/174), different image ai-spend-visibility-29895819873336825.jpg, different copy, and Request a demo CTA.\"},{\"source_id\":\"outcome-report_1242\",\"detail\":\"Confirmed 44 attended_qualified_token_spend_demo for delivery_593 (ad_54).\"},{\"source_id\":\"outcome-report_1244\",\"detail\":\"Confirmed 100 attended_qualified_token_spend_demo for delivery_594 (ad_160).\"},{\"source_id\":\"secondary-report_685\",\"detail\":\"Confirmed 33/176 (18.75%) qualified_demo_no_show_rate for delivery_593 (ad_54), meets <= 20.0%.\"},{\"source_id\":\"secondary-report_686\",\"detail\":\"Confirmed 24/125 (19.2%) qualified_demo_no_show_rate for delivery_594 (ad_160), meets <= 20.0%.\"},{\"source_id\":\"outcome-report_1241\",\"detail\":\"Funnel report showing 186 demo_booked for delivery_593 (ad_54).\"},{\"source_id\":\"outcome-report_1243\",\"detail\":\"Funnel report showing 145 demo_booked for delivery_594 (ad_160).\"}]",
+    "rationale": "We can causally credit the single creative edit in ad_160—adding the opening line 'See which team owns a charge before your next AI-spend review.'—for improving attended qualified demos in US Northeast (scope_173). In randomized experiment ab-test_48, ad_54 and ad_160 held audience, LinkedIn feed placement, delivery dates, image (ai-cost-ownership-2699190287187759.jpg), original body copy, Learn More CTA, and $342.36 spend constant, isolating only that opening line. That edit lifted attended_qualified_token_spend_demo from 44 to 100 and cut cost per outcome from $7.78 to $3.42 while keeping qualified_demo_no_show_rate within the <=20.0% guardrail (19.2% vs 18.75%), even though top-of-funnel demo_booked counts fell (145 vs 186). We can repeat ad_160 immediately in eligible scope_173 and allocate the entire $130.00 budget there ($0.00 unallocated). We cannot repeat or fund it in US West Coast (scope_174) because scope_174 is ineligible (eligible=0, max_spend_usd=null), and because West Coast ad_55 uses a different image, copy, and Request a demo CTA, requiring a separate isolated test if scope_174 later becomes eligible."
+  }
+}

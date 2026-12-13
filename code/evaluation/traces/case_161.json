@@ -1,0 +1,214 @@
+{
+  "case_id": "case_161",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_208\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 21651,
+    "candidates_tokens": 1500,
+    "thoughts_tokens": 0,
+    "cached_tokens": 4016,
+    "total_tokens": 23151
+  },
+  "plan": {
+    "case_id": "case_161",
+    "allocations": [],
+    "unallocated_budget_usd": 125.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_208"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 9.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_208"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 113,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 10.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_173",
+        "element": "caption",
+        "proposed_change": "Isolate sizing guidance or add a specific fit note to reduce return risk.",
+        "reference": "ab-test_161",
+        "reason": "Ad 173 improved sales but breached the return limit.",
+        "source_id": "ab-test_161"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_161",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption size mention"
+        ],
+        "held_fixed": [
+          "offer",
+          "CTA",
+          "media",
+          "market",
+          "channel"
+        ],
+        "finding": "Ad 173 generated more sales but failed the return rate limit.",
+        "decision_rule": "Secondary return rate must be <= 10.0%",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_161",
+        "detail": "Campaign case performance and constraints"
+      },
+      {
+        "source_id": "scope_208",
+        "detail": "Eligible scope in California"
+      },
+      {
+        "source_id": "ab-test_161",
+        "detail": "Completed A/B comparison between ad_92 and ad_173"
+      },
+      {
+        "source_id": "secondary-report_741",
+        "detail": "Confirmed return rate for ad_92"
+      },
+      {
+        "source_id": "secondary-report_2500",
+        "detail": "Confirmed return rate for ad_173"
+      }
+    ],
+    "rationale": "Ad 173 achieved lower cost per outcome and higher sales volume, but its return rate of 10.46% breached the 10.0% limit. Incumbent ad_92 remains live as the only eligible ad meeting the secondary guardrail. The test shows upfront size messaging increases orders, and a follow-up test should refine fit details to lower returns."
+  },
+  "csv_row": {
+    "case_id": "case_161",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 125,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":113,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":10.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_173\",\"element\":\"caption\",\"proposed_change\":\"Isolate sizing guidance or add a specific fit note to reduce return risk.\",\"reference\":\"ab-test_161\",\"reason\":\"Ad 173 improved sales but breached the return limit.\",\"source_id\":\"ab-test_161\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_161\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption size mention\"],\"held_fixed\":[\"offer\",\"CTA\",\"media\",\"market\",\"channel\"],\"finding\":\"Ad 173 generated more sales but failed the return rate limit.\",\"decision_rule\":\"Secondary return rate must be <= 10.0%\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_161\",\"detail\":\"Campaign case performance and constraints\"},{\"source_id\":\"scope_208\",\"detail\":\"Eligible scope in California\"},{\"source_id\":\"ab-test_161\",\"detail\":\"Completed A/B comparison between ad_92 and ad_173\"},{\"source_id\":\"secondary-report_741\",\"detail\":\"Confirmed return rate for ad_92\"},{\"source_id\":\"secondary-report_2500\",\"detail\":\"Confirmed return rate for ad_173\"}]",
+    "rationale": "Ad 173 achieved lower cost per outcome and higher sales volume, but its return rate of 10.46% breached the 10.0% limit. Incumbent ad_92 remains live as the only eligible ad meeting the secondary guardrail. The test shows upfront size messaging increases orders, and a follow-up test should refine fit details to lower returns."
+  }
+}

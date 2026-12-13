@@ -1,0 +1,257 @@
+{
+  "case_id": "case_87",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": true,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_12"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_13"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_861"
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_360\", \"ad_id\": \"ad_12\", \"allocation_usd\": 65.0}, {\"scope_id\": \"scope_360\", \"ad_id\": \"ad_13\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 5,
+    "prompt_tokens": 36984,
+    "candidates_tokens": 3901,
+    "thoughts_tokens": 2385,
+    "cached_tokens": 15454,
+    "total_tokens": 43270
+  },
+  "plan": {
+    "case_id": "case_87",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "spend_usd": 77.87,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "spend_usd": 77.87,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.38,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_87",
+        "detail": "Request as_of 2026-06-02 with $130.00 budget, cost_per_outcome objective, and <=10.0% seven_day_uninstall_rate guardrail."
+      },
+      {
+        "source_id": "campaign_03",
+        "detail": "Starbucks campaign targeting first fulfilled in-app order within 48 hours of an attributed new iOS install within 24 hours of click; 48-hour decision deadline."
+      },
+      {
+        "source_id": "scope_360",
+        "detail": "Eligible US Seattle iOS 35-44 Facebook Feed scope with $130.00 scope max_spend_usd."
+      },
+      {
+        "source_id": "ad-limit_77",
+        "detail": "Active ceiling capping ad_12 on scope_360 at $65.00 max_spend_usd."
+      },
+      {
+        "source_id": "ad_12",
+        "detail": "Approved text-and-CTA ad variant for scope_360."
+      },
+      {
+        "source_id": "delivery_862",
+        "detail": "Prior $77.87 delivery for ad_12 on scope_360."
+      },
+      {
+        "source_id": "outcome-report_1737",
+        "detail": "Confirmed 13 first_fulfilled_attributed_app_order outcomes at $5.99 cost per outcome for ad_12, meeting the >=11 confirmed outcomes threshold."
+      },
+      {
+        "source_id": "secondary-report_931",
+        "detail": "Confirmed 7.84% seven_day_uninstall_rate (8/102) for ad_12, passing <=10.0%."
+      },
+      {
+        "source_id": "ad_13",
+        "detail": "Video variant highlighting mobile pickup scheduling in media/starbucks/scheduled-pickup-1094349916323568.mp4 (00:05-00:07)."
+      },
+      {
+        "source_id": "delivery_861",
+        "detail": "Prior $77.87 delivery for ad_13 on scope_360."
+      },
+      {
+        "source_id": "outcome-report_1738",
+        "detail": "Pending first_fulfilled_attributed_app_order report for ad_13 as of 2026-06-02."
+      },
+      {
+        "source_id": "outcome-report_1735",
+        "detail": "Funnel count of 122 attributed_new_install events for ad_13; excluded from qualifying outcome decisions."
+      },
+      {
+        "source_id": "secondary-report_930",
+        "detail": "Confirmed 7.38% seven_day_uninstall_rate (9/122) for ad_13, passing <=10.0%."
+      }
+    ],
+    "rationale": "No, we cannot commit the full $130.00 today. Only $65.00 can be committed now to ad_12 on scope_360, leaving $65.00 unallocated. ad_12 has 13 confirmed first_fulfilled_attributed_app_order outcomes at $5.99 CPO (meeting the >=11 confirmed outcomes requirement) and passes the seven_day_uninstall_rate limit at 7.84% (<=10.0%), but active limit ad-limit_77 caps ad_12 on scope_360 at $65.00. ad_13 is not funded because its qualifying outcome report (outcome-report_1738) is still pending as of 2026-06-02, and its 122 attributed_new_install events (outcome-report_1735) are a funnel metric rather than fulfilled paid orders. Hold the remaining $65.00 unallocated until outcome-report_1738 settles with >=11 confirmed outcomes before the 2026-06-04 deadline or ad-limit_77 is raised."
+  },
+  "csv_row": {
+    "case_id": "case_87",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_360\"},\"allocation_usd\":65.0}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_360\"},\"spend_usd\":77.87,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_360\"},\"spend_usd\":77.87,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.38,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_87\",\"detail\":\"Request as_of 2026-06-02 with $130.00 budget, cost_per_outcome objective, and <=10.0% seven_day_uninstall_rate guardrail.\"},{\"source_id\":\"campaign_03\",\"detail\":\"Starbucks campaign targeting first fulfilled in-app order within 48 hours of an attributed new iOS install within 24 hours of click; 48-hour decision deadline.\"},{\"source_id\":\"scope_360\",\"detail\":\"Eligible US Seattle iOS 35-44 Facebook Feed scope with $130.00 scope max_spend_usd.\"},{\"source_id\":\"ad-limit_77\",\"detail\":\"Active ceiling capping ad_12 on scope_360 at $65.00 max_spend_usd.\"},{\"source_id\":\"ad_12\",\"detail\":\"Approved text-and-CTA ad variant for scope_360.\"},{\"source_id\":\"delivery_862\",\"detail\":\"Prior $77.87 delivery for ad_12 on scope_360.\"},{\"source_id\":\"outcome-report_1737\",\"detail\":\"Confirmed 13 first_fulfilled_attributed_app_order outcomes at $5.99 cost per outcome for ad_12, meeting the >=11 confirmed outcomes threshold.\"},{\"source_id\":\"secondary-report_931\",\"detail\":\"Confirmed 7.84% seven_day_uninstall_rate (8/102) for ad_12, passing <=10.0%.\"},{\"source_id\":\"ad_13\",\"detail\":\"Video variant highlighting mobile pickup scheduling in media/starbucks/scheduled-pickup-1094349916323568.mp4 (00:05-00:07).\"},{\"source_id\":\"delivery_861\",\"detail\":\"Prior $77.87 delivery for ad_13 on scope_360.\"},{\"source_id\":\"outcome-report_1738\",\"detail\":\"Pending first_fulfilled_attributed_app_order report for ad_13 as of 2026-06-02.\"},{\"source_id\":\"outcome-report_1735\",\"detail\":\"Funnel count of 122 attributed_new_install events for ad_13; excluded from qualifying outcome decisions.\"},{\"source_id\":\"secondary-report_930\",\"detail\":\"Confirmed 7.38% seven_day_uninstall_rate (9/122) for ad_13, passing <=10.0%.\"}]",
+    "rationale": "No, we cannot commit the full $130.00 today. Only $65.00 can be committed now to ad_12 on scope_360, leaving $65.00 unallocated. ad_12 has 13 confirmed first_fulfilled_attributed_app_order outcomes at $5.99 CPO (meeting the >=11 confirmed outcomes requirement) and passes the seven_day_uninstall_rate limit at 7.84% (<=10.0%), but active limit ad-limit_77 caps ad_12 on scope_360 at $65.00. ad_13 is not funded because its qualifying outcome report (outcome-report_1738) is still pending as of 2026-06-02, and its 122 attributed_new_install events (outcome-report_1735) are a funnel metric rather than fulfilled paid orders. Hold the remaining $65.00 unallocated until outcome-report_1738 settles with >=11 confirmed outcomes before the 2026-06-04 deadline or ad-limit_77 is raised."
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "case_id": "case_37",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_97"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_98"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"ad_id\": \"ad_98\", \"scope_id\": \"scope_655\", \"allocation_usd\": 65.0}, {\"ad_id\": \"ad_98\", \"scope_id\": \"scope_656\", \"allocation_usd\": 35.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 5,
+    "prompt_tokens": 19950,
+    "candidates_tokens": 2431,
+    "thoughts_tokens": 2992,
+    "cached_tokens": 2937,
+    "total_tokens": 25373
+  },
+  "plan": {
+    "case_id": "case_37",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "allocation_usd": 65.0
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.91,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.88,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "spend_usd": 1110.34,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.25,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_37",
+        "detail": "Budget USD 130.0, objective cost_per_outcome (fulfilled_first_app_order_from_new_install), secondary guardrail seven_day_uninstall_rate <= 10.0% as of 2026-10-15."
+      },
+      {
+        "source_id": "scope_655",
+        "detail": "US Colorado iOS facebook_feed mobile 18+ eligible scope capped at max_spend_usd 65.0."
+      },
+      {
+        "source_id": "scope_656",
+        "detail": "US Texas Android facebook_feed mobile 18+ eligible scope capped at max_spend_usd 35.0."
+      },
+      {
+        "source_id": "ad-limit_131",
+        "detail": "Active placement approval for ad_98 in scope_655 up to max_spend_usd 65.0."
+      },
+      {
+        "source_id": "ad-limit_132",
+        "detail": "Active placement approval for ad_97 in scope_655 up to max_spend_usd 65.0."
+      },
+      {
+        "source_id": "delivery_1314",
+        "detail": "ad_98 in scope_655 spent USD 1045.0 with 1112 attributed new installs."
+      },
+      {
+        "source_id": "outcome-report_2768",
+        "detail": "Confirmed 154 fulfilled first app orders from new installs for ad_98 in scope_655 (CPO USD 6.79)."
+      },
+      {
+        "source_id": "secondary-report_1383",
+        "detail": "Confirmed seven-day uninstall rate of 7.91% (88/1112) for ad_98 in scope_655, meeting <= 10.0%."
+      },
+      {
+        "source_id": "delivery_1315",
+        "detail": "ad_97 in scope_655 spent USD 1045.0 with 561 attributed new installs."
+      },
+      {
+        "source_id": "outcome-report_2773",
+        "detail": "Non-qualifying planning_deck_credited_outcomes event showed 154 on ad_97 in scope_655, misattributing ad_98's volume."
+      },
+      {
+        "source_id": "outcome-report_2770",
+        "detail": "Confirmed 88 fulfilled first app orders from new installs for ad_97 in scope_655 (CPO USD 11.88)."
+      },
+      {
+        "source_id": "secondary-report_1384",
+        "detail": "Confirmed seven-day uninstall rate of 5.88% (33/561) for ad_97 in scope_655, meeting <= 10.0%."
+      },
+      {
+        "source_id": "delivery_1316",
+        "detail": "ad_98 in scope_656 spent USD 1110.34 with 352 attributed new installs."
+      },
+      {
+        "source_id": "outcome-report_2772",
+        "detail": "Confirmed 55 fulfilled first app orders from new installs for ad_98 in scope_656 (CPO USD 20.19)."
+      },
+      {
+        "source_id": "secondary-report_1385",
+        "detail": "Confirmed seven-day uninstall rate of 6.25% (22/352) for ad_98 in scope_656, meeting <= 10.0%."
+      },
+      {
+        "source_id": "ad_98",
+        "detail": "Creative copy: 'Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.' with Install Now CTA."
+      },
+      {
+        "source_id": "ad_97",
+        "detail": "Creative copy: 'Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.' with Install Now CTA."
+      }
+    ],
+    "rationale": "Fund ad_98 ('Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.') across both eligible markets up to their respective scope caps: USD 65.0 in Colorado iOS (scope_655) and USD 35.0 in Texas Android (scope_656), totaling USD 100.0 with USD 30.0 unallocated. Although the planning deck credited 154 outcomes to ad_97 (outcome-report_2773), delivery-level confirmed qualifying outcomes show ad_98 actually drove the 154 fulfilled first app orders in scope_655 at USD 6.79 CPO (7.91% 7-day uninstall rate), strongly outperforming ad_97's 88 confirmed outcomes at USD 11.88 CPO (5.88% uninstall rate). Because scope_655 has a USD 65.0 total cap and ad-limit_131 approves ad_98 up to USD 65.0, allocating the full USD 65.0 to ad_98 leaves no room for ad_97. In scope_656 (Texas Android, max_spend_usd 35.0), ad_98 is the only creative with delivery evidence and delivers 55 confirmed fulfilled first app orders at USD 20.19 CPO with a 6.25% uninstall rate (passing <= 10.0%), supporting full use of the USD 35.0 cap. The remaining USD 30.0 of the USD 130.0 budget is left unallocated because both approved scopes are at their maximum spend caps."
+  },
+  "csv_row": {
+    "case_id": "case_37",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_655\"},\"allocation_usd\":65.0},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_656\"},\"allocation_usd\":35.0}]",
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_655\"},\"spend_usd\":1045.0,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.91,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_655\"},\"spend_usd\":1045.0,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.88,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_656\"},\"spend_usd\":1110.34,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.25,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_37\",\"detail\":\"Budget USD 130.0, objective cost_per_outcome (fulfilled_first_app_order_from_new_install), secondary guardrail seven_day_uninstall_rate <= 10.0% as of 2026-10-15.\"},{\"source_id\":\"scope_655\",\"detail\":\"US Colorado iOS facebook_feed mobile 18+ eligible scope capped at max_spend_usd 65.0.\"},{\"source_id\":\"scope_656\",\"detail\":\"US Texas Android facebook_feed mobile 18+ eligible scope capped at max_spend_usd 35.0.\"},{\"source_id\":\"ad-limit_131\",\"detail\":\"Active placement approval for ad_98 in scope_655 up to max_spend_usd 65.0.\"},{\"source_id\":\"ad-limit_132\",\"detail\":\"Active placement approval for ad_97 in scope_655 up to max_spend_usd 65.0.\"},{\"source_id\":\"delivery_1314\",\"detail\":\"ad_98 in scope_655 spent USD 1045.0 with 1112 attributed new installs.\"},{\"source_id\":\"outcome-report_2768\",\"detail\":\"Confirmed 154 fulfilled first app orders from new installs for ad_98 in scope_655 (CPO USD 6.79).\"},{\"source_id\":\"secondary-report_1383\",\"detail\":\"Confirmed seven-day uninstall rate of 7.91% (88/1112) for ad_98 in scope_655, meeting <= 10.0%.\"},{\"source_id\":\"delivery_1315\",\"detail\":\"ad_97 in scope_655 spent USD 1045.0 with 561 attributed new installs.\"},{\"source_id\":\"outcome-report_2773\",\"detail\":\"Non-qualifying planning_deck_credited_outcomes event showed 154 on ad_97 in scope_655, misattributing ad_98's volume.\"},{\"source_id\":\"outcome-report_2770\",\"detail\":\"Confirmed 88 fulfilled first app orders from new installs for ad_97 in scope_655 (CPO USD 11.88).\"},{\"source_id\":\"secondary-report_1384\",\"detail\":\"Confirmed seven-day uninstall rate of 5.88% (33/561) for ad_97 in scope_655, meeting <= 10.0%.\"},{\"source_id\":\"delivery_1316\",\"detail\":\"ad_98 in scope_656 spent USD 1110.34 with 352 attributed new installs.\"},{\"source_id\":\"outcome-report_2772\",\"detail\":\"Confirmed 55 fulfilled first app orders from new installs for ad_98 in scope_656 (CPO USD 20.19).\"},{\"source_id\":\"secondary-report_1385\",\"detail\":\"Confirmed seven-day uninstall rate of 6.25% (22/352) for ad_98 in scope_656, meeting <= 10.0%.\"},{\"source_id\":\"ad_98\",\"detail\":\"Creative copy: 'Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.' with Install Now CTA.\"},{\"source_id\":\"ad_97\",\"detail\":\"Creative copy: 'Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.' with Install Now CTA.\"}]",
+    "rationale": "Fund ad_98 ('Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.') across both eligible markets up to their respective scope caps: USD 65.0 in Colorado iOS (scope_655) and USD 35.0 in Texas Android (scope_656), totaling USD 100.0 with USD 30.0 unallocated. Although the planning deck credited 154 outcomes to ad_97 (outcome-report_2773), delivery-level confirmed qualifying outcomes show ad_98 actually drove the 154 fulfilled first app orders in scope_655 at USD 6.79 CPO (7.91% 7-day uninstall rate), strongly outperforming ad_97's 88 confirmed outcomes at USD 11.88 CPO (5.88% uninstall rate). Because scope_655 has a USD 65.0 total cap and ad-limit_131 approves ad_98 up to USD 65.0, allocating the full USD 65.0 to ad_98 leaves no room for ad_97. In scope_656 (Texas Android, max_spend_usd 35.0), ad_98 is the only creative with delivery evidence and delivers 55 confirmed fulfilled first app orders at USD 20.19 CPO with a 6.25% uninstall rate (passing <= 10.0%), supporting full use of the USD 35.0 cap. The remaining USD 30.0 of the USD 130.0 budget is left unallocated because both approved scopes are at their maximum spend caps."
+  }
+}

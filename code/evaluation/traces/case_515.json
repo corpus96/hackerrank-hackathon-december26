@@ -1,0 +1,256 @@
+{
+  "case_id": "case_515",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_71"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_72"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "{\"scope_1437\": {\"ad_72\": 85.0}, \"scope_1438\": {\"ad_71\": 65.0}}",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1437\", \"ad_id\": \"ad_72\", \"allocation_usd\": 85.0}, {\"scope_id\": \"scope_1438\", \"ad_id\": \"ad_71\", \"allocation_usd\": 65.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 16429,
+    "candidates_tokens": 1885,
+    "thoughts_tokens": 0,
+    "cached_tokens": 1999,
+    "total_tokens": 18314
+  },
+  "plan": {
+    "case_id": "case_515",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "allocation_usd": 85.0
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1437"
+        },
+        "spend_usd": 531.88,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.11,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1438"
+        },
+        "spend_usd": 531.88,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.65,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_72",
+        "element": "headline",
+        "proposed_change": "Test showing the correct parlour name first to measure location error rates.",
+        "reference": "draft creative question",
+        "reason": "Address location error hypothesis in awaiting-approval test.",
+        "source_id": "ad_72"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_72",
+          "ad_71"
+        ],
+        "varied": [
+          "parlour name prominence"
+        ],
+        "held_fixed": [
+          "visual style",
+          "channel",
+          "offer"
+        ],
+        "finding": null,
+        "decision_rule": "Test whether showing the correct parlour name first reduces location errors.",
+        "estimated_cost_usd": 20.0,
+        "available_for_test_usd": 200.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_515",
+        "detail": "Campaign 16 budget and objective parameters."
+      },
+      {
+        "source_id": "ad-limit_598",
+        "detail": "Spend clearance of 85 USD for ad_72."
+      },
+      {
+        "source_id": "ad-limit_599",
+        "detail": "Spend clearance of 65 USD for ad_71."
+      },
+      {
+        "source_id": "delivery_2445",
+        "detail": "Historical performance for ad_72."
+      },
+      {
+        "source_id": "delivery_2446",
+        "detail": "Historical performance for ad_71."
+      }
+    ],
+    "rationale": "Allocated $150.00 across scope_1437 ($85.00) and scope_1438 ($65.00) matching active ad limits and full budget. Proposed an isolated follow-up A/B test to evaluate parlour name prominence."
+  },
+  "csv_row": {
+    "case_id": "case_515",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"allocation_usd\":85.0},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1438\"},\"allocation_usd\":65.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"spend_usd\":531.88,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.11,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1438\"},\"spend_usd\":531.88,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.65,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_72\",\"element\":\"headline\",\"proposed_change\":\"Test showing the correct parlour name first to measure location error rates.\",\"reference\":\"draft creative question\",\"reason\":\"Address location error hypothesis in awaiting-approval test.\",\"source_id\":\"ad_72\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_72\",\"ad_71\"],\"varied\":[\"parlour name prominence\"],\"held_fixed\":[\"visual style\",\"channel\",\"offer\"],\"finding\":null,\"decision_rule\":\"Test whether showing the correct parlour name first reduces location errors.\",\"estimated_cost_usd\":20.0,\"available_for_test_usd\":200.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_515\",\"detail\":\"Campaign 16 budget and objective parameters.\"},{\"source_id\":\"ad-limit_598\",\"detail\":\"Spend clearance of 85 USD for ad_72.\"},{\"source_id\":\"ad-limit_599\",\"detail\":\"Spend clearance of 65 USD for ad_71.\"},{\"source_id\":\"delivery_2445\",\"detail\":\"Historical performance for ad_72.\"},{\"source_id\":\"delivery_2446\",\"detail\":\"Historical performance for ad_71.\"}]",
+    "rationale": "Allocated $150.00 across scope_1437 ($85.00) and scope_1438 ($65.00) matching active ad limits and full budget. Proposed an isolated follow-up A/B test to evaluate parlour name prominence."
+  }
+}

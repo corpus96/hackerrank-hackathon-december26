@@ -1,0 +1,173 @@
+{
+  "case_id": "case_437",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": true,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_237\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 21276,
+    "candidates_tokens": 2315,
+    "thoughts_tokens": 0,
+    "cached_tokens": 5158,
+    "total_tokens": 23591
+  },
+  "plan": {
+    "case_id": "case_437",
+    "allocations": [],
+    "unallocated_budget_usd": 160.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": null,
+          "unit": "%",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.79,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_437",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "media_asset"
+        ],
+        "finding": "Treatment ad_183 has pending secondary metric settling on 2026-05-13.",
+        "decision_rule": "Secondary metric must meet limit before rollout.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 160.0,
+        "fits_budget": true,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_437",
+        "detail": "Secondary metric settles on 2026-05-13 past deadline"
+      },
+      {
+        "source_id": "secondary-report_788",
+        "detail": "Secondary rate status is pending"
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit in Northeast before the next flight because its secondary metric is pending and does not settle until 2026-05-13, missing the 2026-05-12 decision deadline. Guardrails prohibit funding placements with pending secondary metrics, and zero budget is allocated."
+  },
+  "csv_row": {
+    "case_id": "case_437",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 160,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"unit\":\"%\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10.0}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.79,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_437\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"audience\",\"platform\",\"media_asset\"],\"finding\":\"Treatment ad_183 has pending secondary metric settling on 2026-05-13.\",\"decision_rule\":\"Secondary metric must meet limit before rollout.\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":160.0,\"fits_budget\":true,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_437\",\"detail\":\"Secondary metric settles on 2026-05-13 past deadline\"},{\"source_id\":\"secondary-report_788\",\"detail\":\"Secondary rate status is pending\"}]",
+    "rationale": "The team cannot apply the proposed creative edit in Northeast before the next flight because its secondary metric is pending and does not settle until 2026-05-13, missing the 2026-05-12 decision deadline. Guardrails prohibit funding placements with pending secondary metrics, and zero budget is allocated."
+  }
+}

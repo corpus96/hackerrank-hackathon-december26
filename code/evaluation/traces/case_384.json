@@ -1,0 +1,175 @@
+{
+  "case_id": "case_384",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_92"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1271\", \"allocation_usd\": 125.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1271\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 24407,
+    "candidates_tokens": 1208,
+    "thoughts_tokens": 0,
+    "cached_tokens": 4021,
+    "total_tokens": 25615
+  },
+  "plan": {
+    "case_id": "case_384",
+    "allocations": [],
+    "unallocated_budget_usd": 125.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "spend_usd": 1061.7,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "offer",
+        "proposed_change": "Incorporate a time-bound discount or sale percentage tag similar to peer ads.",
+        "reference": "ad_95",
+        "reason": "New Balance peer ad ad_95 successfully utilized promotional discount messaging to lift engagement.",
+        "source_id": "ad_95"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2225",
+        "detail": "New Balance delivery yielded 705 outbound clicks."
+      },
+      {
+        "source_id": "ad_95",
+        "detail": "New Balance peer ad featured discount messaging."
+      },
+      {
+        "source_id": "scope_1271",
+        "detail": "Eligible scope in California evaluated for spend."
+      }
+    ],
+    "rationale": "New Balance delivery_2225 generated 705 outbound clicks with 40 store sales, establishing a solid comparative benchmark for engagement. Because scope_1272 is ineligible and scope_1271 has no active winning placements requiring scale in this increment, the remaining budget is left unallocated. Inspired by peer ad ad_95 ('Take up to 40% off select styles'), we recommend incorporating discount incentives into future creative testing."
+  },
+  "csv_row": {
+    "case_id": "case_384",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 125,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1271\"},\"spend_usd\":1061.7,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"offer\",\"proposed_change\":\"Incorporate a time-bound discount or sale percentage tag similar to peer ads.\",\"reference\":\"ad_95\",\"reason\":\"New Balance peer ad ad_95 successfully utilized promotional discount messaging to lift engagement.\",\"source_id\":\"ad_95\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2225\",\"detail\":\"New Balance delivery yielded 705 outbound clicks.\"},{\"source_id\":\"ad_95\",\"detail\":\"New Balance peer ad featured discount messaging.\"},{\"source_id\":\"scope_1271\",\"detail\":\"Eligible scope in California evaluated for spend.\"}]",
+    "rationale": "New Balance delivery_2225 generated 705 outbound clicks with 40 store sales, establishing a solid comparative benchmark for engagement. Because scope_1272 is ineligible and scope_1271 has no active winning placements requiring scale in this increment, the remaining budget is left unallocated. Inspired by peer ad ad_95 ('Take up to 40% off select styles'), we recommend incorporating discount incentives into future creative testing."
+  }
+}

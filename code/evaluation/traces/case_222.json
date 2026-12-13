@@ -1,0 +1,169 @@
+{
+  "case_id": "case_222",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 11362,
+    "candidates_tokens": 1234,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 12596
+  },
+  "plan": {
+    "case_id": "case_222",
+    "allocations": [],
+    "unallocated_budget_usd": 125.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "spend_usd": 742.62,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "spend_usd": 742.62,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_159",
+        "element": "caption",
+        "proposed_change": "Add an opening line checking delivery timing before ordering.",
+        "reference": "ad_159",
+        "reason": "Secondary metric is pending settlement window until 2026-12-23.",
+        "source_id": "ad_159"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_222",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "media",
+          "CTA"
+        ],
+        "finding": "Treatment shows higher outcomes but secondary metric is pending.",
+        "decision_rule": "Secondary metric must meet <= 8.0% limit before rollout.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_222",
+        "detail": "Arm B secondary report settles on 2026-12-23"
+      },
+      {
+        "source_id": "case_222",
+        "detail": "Secondary rule late_gift_delivery_rate <= 8.0%"
+      },
+      {
+        "source_id": "secondary-report_682",
+        "detail": "Secondary status is pending"
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit in the Northeast yet because its secondary delivery rate report is pending past the as_of date. Budget remains unallocated until the secondary metric is verified."
+  },
+  "csv_row": {
+    "case_id": "case_222",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 125,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_171\"},\"spend_usd\":742.62,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_159\",\"scope\":{\"scope_id\":\"scope_171\"},\"spend_usd\":742.62,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8.0}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_159\",\"element\":\"caption\",\"proposed_change\":\"Add an opening line checking delivery timing before ordering.\",\"reference\":\"ad_159\",\"reason\":\"Secondary metric is pending settlement window until 2026-12-23.\",\"source_id\":\"ad_159\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_222\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening line\"],\"held_fixed\":[\"audience\",\"platform\",\"media\",\"CTA\"],\"finding\":\"Treatment shows higher outcomes but secondary metric is pending.\",\"decision_rule\":\"Secondary metric must meet <= 8.0% limit before rollout.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_222\",\"detail\":\"Arm B secondary report settles on 2026-12-23\"},{\"source_id\":\"case_222\",\"detail\":\"Secondary rule late_gift_delivery_rate <= 8.0%\"},{\"source_id\":\"secondary-report_682\",\"detail\":\"Secondary status is pending\"}]",
+    "rationale": "The team cannot apply the proposed creative edit in the Northeast yet because its secondary delivery rate report is pending past the as_of date. Budget remains unallocated until the secondary metric is verified."
+  }
+}

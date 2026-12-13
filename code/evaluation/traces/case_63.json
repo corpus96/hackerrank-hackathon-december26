@@ -1,0 +1,212 @@
+{
+  "case_id": "case_63",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_345\", \"ad_id\": \"ad_28\", \"allocation_usd\": 131.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 3,
+    "prompt_tokens": 16284,
+    "candidates_tokens": 2699,
+    "thoughts_tokens": 2984,
+    "cached_tokens": 1323,
+    "total_tokens": 21967
+  },
+  "plan": {
+    "case_id": "case_63",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 131.0
+      }
+    ],
+    "unallocated_budget_usd": 14.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "projected_outcomes",
+          "value": 15.0,
+          "unit": "outcomes",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "projected_outcomes",
+          "value": 9.0,
+          "unit": "outcomes",
+          "status": "projected"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_346"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "qualifying_outcomes",
+          "value": 108.0,
+          "unit": "outcomes",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.26,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_63",
+        "detail": "Budget is $145.00 as of 2026-03-13 with objective max_confirmed_outcomes and secondary ceiling number_transfer_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "campaign_06",
+        "detail": "Qualifying outcome requires one eligible household to activate four distinct lines and complete number transfers within seven days of ad click."
+      },
+      {
+        "source_id": "scope_345",
+        "detail": "Dallas-Fort Worth Instagram Feed mobile iOS scope is eligible (eligible=1)."
+      },
+      {
+        "source_id": "scope_346",
+        "detail": "Monterrey MX scope is ineligible (eligible=0) and excluded from Dallas-Fort Worth booking."
+      },
+      {
+        "source_id": "ad-limit_707",
+        "detail": "Signed indivisible block quote for scope_345 and ad_28 is $131.00 total with no partial placement."
+      },
+      {
+        "source_id": "ad-limit_709",
+        "detail": "Signed indivisible block quote for scope_345 and ad_29 is $62.00 total with no partial placement."
+      },
+      {
+        "source_id": "delivery_837",
+        "detail": "Historical delivery for scope_345 and ad_28 spent $414.16."
+      },
+      {
+        "source_id": "outcome-report_1682",
+        "detail": "Confirmed 48 qualifying outcomes for delivery_837, yielding floor((131.0 / 414.16) * 48) = 15 projected outcomes."
+      },
+      {
+        "source_id": "secondary-report_906",
+        "detail": "Confirmed number_transfer_failure_rate of 7.69% (36/468) for delivery_837, meeting the <= 10.0% ceiling."
+      },
+      {
+        "source_id": "delivery_838",
+        "detail": "Historical delivery for scope_345 and ad_29 spent $414.16."
+      },
+      {
+        "source_id": "outcome-report_1681",
+        "detail": "Confirmed 64 qualifying outcomes for delivery_838, yielding floor((62.0 / 414.16) * 64) = 9 projected outcomes."
+      },
+      {
+        "source_id": "secondary-report_907",
+        "detail": "Confirmed number_transfer_failure_rate of 7.46% (20/268) for delivery_838, meeting the <= 10.0% ceiling."
+      }
+    ],
+    "rationale": "Book the single indivisible $131.00 activation block for ad_28 in scope_345 (Dallas-Fort Worth), leaving $14.00 unallocated from the $145.00 budget. Both ad_28 (7.69%) and ad_29 (7.46%) satisfy the <= 10.0% number_transfer_failure_rate guardrail in scope_345, while scope_346 (Monterrey, MX) is ineligible. Under the one-block, no-partial-placement constraint, ad_28 produces floor((131.0 / 414.16) * 48) = 15 projected completed four-line households, beating ad_29 at floor((62.0 / 414.16) * 64) = 9."
+  },
+  "csv_row": {
+    "case_id": "case_63",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_345\"},\"allocation_usd\":131.0}]",
+    "unallocated_budget_usd": 14,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_345\"},\"spend_usd\":414.16,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"projected_outcomes\",\"value\":15.0,\"unit\":\"outcomes\",\"status\":\"projected\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.69,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_345\"},\"spend_usd\":414.16,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"projected_outcomes\",\"value\":9.0,\"unit\":\"outcomes\",\"status\":\"projected\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.46,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_346\"},\"spend_usd\":414.16,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"qualifying_outcomes\",\"value\":108.0,\"unit\":\"outcomes\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.26,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_63\",\"detail\":\"Budget is $145.00 as of 2026-03-13 with objective max_confirmed_outcomes and secondary ceiling number_transfer_failure_rate <= 10.0%.\"},{\"source_id\":\"campaign_06\",\"detail\":\"Qualifying outcome requires one eligible household to activate four distinct lines and complete number transfers within seven days of ad click.\"},{\"source_id\":\"scope_345\",\"detail\":\"Dallas-Fort Worth Instagram Feed mobile iOS scope is eligible (eligible=1).\"},{\"source_id\":\"scope_346\",\"detail\":\"Monterrey MX scope is ineligible (eligible=0) and excluded from Dallas-Fort Worth booking.\"},{\"source_id\":\"ad-limit_707\",\"detail\":\"Signed indivisible block quote for scope_345 and ad_28 is $131.00 total with no partial placement.\"},{\"source_id\":\"ad-limit_709\",\"detail\":\"Signed indivisible block quote for scope_345 and ad_29 is $62.00 total with no partial placement.\"},{\"source_id\":\"delivery_837\",\"detail\":\"Historical delivery for scope_345 and ad_28 spent $414.16.\"},{\"source_id\":\"outcome-report_1682\",\"detail\":\"Confirmed 48 qualifying outcomes for delivery_837, yielding floor((131.0 / 414.16) * 48) = 15 projected outcomes.\"},{\"source_id\":\"secondary-report_906\",\"detail\":\"Confirmed number_transfer_failure_rate of 7.69% (36/468) for delivery_837, meeting the <= 10.0% ceiling.\"},{\"source_id\":\"delivery_838\",\"detail\":\"Historical delivery for scope_345 and ad_29 spent $414.16.\"},{\"source_id\":\"outcome-report_1681\",\"detail\":\"Confirmed 64 qualifying outcomes for delivery_838, yielding floor((62.0 / 414.16) * 64) = 9 projected outcomes.\"},{\"source_id\":\"secondary-report_907\",\"detail\":\"Confirmed number_transfer_failure_rate of 7.46% (20/268) for delivery_838, meeting the <= 10.0% ceiling.\"}]",
+    "rationale": "Book the single indivisible $131.00 activation block for ad_28 in scope_345 (Dallas-Fort Worth), leaving $14.00 unallocated from the $145.00 budget. Both ad_28 (7.69%) and ad_29 (7.46%) satisfy the <= 10.0% number_transfer_failure_rate guardrail in scope_345, while scope_346 (Monterrey, MX) is ineligible. Under the one-block, no-partial-placement constraint, ad_28 produces floor((131.0 / 414.16) * 48) = 15 projected completed four-line households, beating ad_29 at floor((62.0 / 414.16) * 64) = 9."
+  }
+}

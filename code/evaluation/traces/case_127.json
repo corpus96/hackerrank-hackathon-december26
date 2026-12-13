@@ -1,0 +1,264 @@
+{
+  "case_id": "case_127",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_196"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_197"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2018"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2019"
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1122\", \"ad_id\": \"ad_197\", \"allocation_usd\": 145.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 24391,
+    "candidates_tokens": 2407,
+    "thoughts_tokens": 0,
+    "cached_tokens": 4025,
+    "total_tokens": 26798
+  },
+  "plan": {
+    "case_id": "case_127",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 23.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_196",
+        "scope": {
+          "scope_id": "scope_1122"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 31.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_197",
+        "element": "CTA button text",
+        "proposed_change": "Test an alternative direct-response CTA like 'Switch Now' against 'Shop Now'",
+        "reference": "media/att/bring-your-phone-video-1001434886017838.mp4",
+        "reason": "Isolate the CTA element while keeping the winning video creative, audience, and offer fixed.",
+        "source_id": "ad_197"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_127",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA",
+          "presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Ad 197 outperformed Ad 196 with a lower cost per outcome ($23.07 vs $31.57) and lower transfer failure rate (6.45% vs 7.35%).",
+        "decision_rule": "Select variant with lower cost per outcome meeting secondary transfer failure rate limit.",
+        "estimated_cost_usd": 0.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_127",
+        "detail": "Campaign objective and scope parameters for Dallas-Fort Worth."
+      },
+      {
+        "source_id": "scope_1122",
+        "detail": "Eligible scope and winning ad delivery for Dallas-Fort Worth mobile iOS."
+      },
+      {
+        "source_id": "ad_197",
+        "detail": "Winning ad variant featuring 'Shop Now' CTA."
+      },
+      {
+        "source_id": "ab-test_127",
+        "detail": "Completed A/B comparison between ad_196 and ad_197."
+      },
+      {
+        "source_id": "ad-limit_796",
+        "detail": "Signed trafficking handoff restricting spend to unpriced BYOP creative."
+      }
+    ],
+    "rationale": "Ad 197 achieved a superior cost per outcome ($23.07 versus $31.57 for Ad 196) and a lower transfer failure rate (6.45% <= 10.0%). The full $145.00 budget is allocated to scope_1122 using ad_197, satisfying all ad limits and guardrails."
+  },
+  "csv_row": {
+    "case_id": "case_127",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1122\"},\"allocation_usd\":145.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1122\"},\"spend_usd\":599.76,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":23.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_196\",\"scope\":{\"scope_id\":\"scope_1122\"},\"spend_usd\":599.76,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":31.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_197\",\"element\":\"CTA button text\",\"proposed_change\":\"Test an alternative direct-response CTA like 'Switch Now' against 'Shop Now'\",\"reference\":\"media/att/bring-your-phone-video-1001434886017838.mp4\",\"reason\":\"Isolate the CTA element while keeping the winning video creative, audience, and offer fixed.\",\"source_id\":\"ad_197\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_127\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"CTA\",\"presentation\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"Ad 197 outperformed Ad 196 with a lower cost per outcome ($23.07 vs $31.57) and lower transfer failure rate (6.45% vs 7.35%).\",\"decision_rule\":\"Select variant with lower cost per outcome meeting secondary transfer failure rate limit.\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":0.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_127\",\"detail\":\"Campaign objective and scope parameters for Dallas-Fort Worth.\"},{\"source_id\":\"scope_1122\",\"detail\":\"Eligible scope and winning ad delivery for Dallas-Fort Worth mobile iOS.\"},{\"source_id\":\"ad_197\",\"detail\":\"Winning ad variant featuring 'Shop Now' CTA.\"},{\"source_id\":\"ab-test_127\",\"detail\":\"Completed A/B comparison between ad_196 and ad_197.\"},{\"source_id\":\"ad-limit_796\",\"detail\":\"Signed trafficking handoff restricting spend to unpriced BYOP creative.\"}]",
+    "rationale": "Ad 197 achieved a superior cost per outcome ($23.07 versus $31.57 for Ad 196) and a lower transfer failure rate (6.45% <= 10.0%). The full $145.00 budget is allocated to scope_1122 using ad_197, satisfying all ad limits and guardrails."
+  }
+}

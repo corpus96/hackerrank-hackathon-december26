@@ -1,0 +1,189 @@
+{
+  "case_id": "case_578",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": true,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_632\", \"ad_id\": \"ad_108\", \"allocation_usd\": 70.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 14367,
+    "candidates_tokens": 2553,
+    "thoughts_tokens": 0,
+    "cached_tokens": 1504,
+    "total_tokens": 16920
+  },
+  "plan": {
+    "case_id": "case_578",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_632"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 70.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_632"
+        },
+        "spend_usd": 265.64,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_632"
+        },
+        "spend_usd": 223.68,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_107",
+        "element": "creative",
+        "proposed_change": "Revise creative and run an isolated follow-up test",
+        "reference": "ad_107",
+        "reason": "Current cohort has a settled count of zero qualifying outcomes",
+        "source_id": "ad_107"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_107",
+          "ad_107_revised"
+        ],
+        "varied": [
+          "creative"
+        ],
+        "held_fixed": [
+          "audience",
+          "scope",
+          "platform"
+        ],
+        "finding": null,
+        "decision_rule": "Proceed with revised creative if test-mode outcome cost is below baseline.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 70.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "scope_632",
+        "detail": "Eligible scope used for allocation"
+      },
+      {
+        "source_id": "ad-limit_124",
+        "detail": "Approved ceiling for ad_108 on scope_632"
+      },
+      {
+        "source_id": "ad_108",
+        "detail": "High performing winning ad"
+      },
+      {
+        "source_id": "ad_107",
+        "detail": "Disappointing launch with zero settled outcomes"
+      }
+    ],
+    "rationale": "We allocate $70.00 to ad_108 on scope_632 to maximize efficient outcomes while fully respecting the active ad limit. Ad_107 is left unallocated due to zero settled outcomes, and a follow-up creative test is recommended per account guidelines."
+  },
+  "csv_row": {
+    "case_id": "case_578",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_632\"},\"allocation_usd\":70.0}]",
+    "unallocated_budget_usd": 70,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_632\"},\"spend_usd\":265.64,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_632\"},\"spend_usd\":223.68,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"creative\",\"proposed_change\":\"Revise creative and run an isolated follow-up test\",\"reference\":\"ad_107\",\"reason\":\"Current cohort has a settled count of zero qualifying outcomes\",\"source_id\":\"ad_107\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_107\",\"ad_107_revised\"],\"varied\":[\"creative\"],\"held_fixed\":[\"audience\",\"scope\",\"platform\"],\"finding\":null,\"decision_rule\":\"Proceed with revised creative if test-mode outcome cost is below baseline.\",\"estimated_cost_usd\":null,\"available_for_test_usd\":70.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_632\",\"detail\":\"Eligible scope used for allocation\"},{\"source_id\":\"ad-limit_124\",\"detail\":\"Approved ceiling for ad_108 on scope_632\"},{\"source_id\":\"ad_108\",\"detail\":\"High performing winning ad\"},{\"source_id\":\"ad_107\",\"detail\":\"Disappointing launch with zero settled outcomes\"}]",
+    "rationale": "We allocate $70.00 to ad_108 on scope_632 to maximize efficient outcomes while fully respecting the active ad limit. Ad_107 is left unallocated due to zero settled outcomes, and a follow-up creative test is recommended per account guidelines."
+  }
+}

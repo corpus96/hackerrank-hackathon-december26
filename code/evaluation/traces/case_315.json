@@ -1,0 +1,175 @@
+{
+  "case_id": "case_315",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_487\", \"ad_id\": \"ad_117\", \"allocation_usd\": 75.0}, {\"scope_id\": \"scope_487\", \"ad_id\": \"ad_118\", \"allocation_zust\": 75.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_487\", \"ad_id\": \"ad_117\", \"allocation_usd\": 150.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 11887,
+    "candidates_tokens": 1576,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 13463
+  },
+  "plan": {
+    "case_id": "case_315",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "spend_usd": 85.12,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.26,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "spend_usd": 85.12,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.74,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_315",
+        "detail": "Case 315 budget and scope parameters"
+      },
+      {
+        "source_id": "outcome-report_2189",
+        "detail": "Ad 117 confirmed 20 qualifying outcomes"
+      },
+      {
+        "source_id": "secondary-report_1125",
+        "detail": "Ad 117 return rate 7.14% <= 10.0% limit"
+      },
+      {
+        "source_id": "ad-limit_103",
+        "detail": "Ad 118 current approved ceiling $75.00"
+      }
+    ],
+    "rationale": "We allocate the entire remaining $150.00 budget to ad_117 within scope_487, which delivered 20 qualifying outcomes at $4.26 per outcome and a 7.14% return rate. Ad_118 is capped at $75.00 by ad-limit_103 and has a higher cost per outcome ($7.74), making ad_117 the most efficient choice to maximize outcomes under our budget."
+  },
+  "csv_row": {
+    "case_id": "case_315",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_487\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_487\"},\"spend_usd\":85.12,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.26,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_487\"},\"spend_usd\":85.12,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.74,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.0,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_315\",\"detail\":\"Case 315 budget and scope parameters\"},{\"source_id\":\"outcome-report_2189\",\"detail\":\"Ad 117 confirmed 20 qualifying outcomes\"},{\"source_id\":\"secondary-report_1125\",\"detail\":\"Ad 117 return rate 7.14% <= 10.0% limit\"},{\"source_id\":\"ad-limit_103\",\"detail\":\"Ad 118 current approved ceiling $75.00\"}]",
+    "rationale": "We allocate the entire remaining $150.00 budget to ad_117 within scope_487, which delivered 20 qualifying outcomes at $4.26 per outcome and a 7.14% return rate. Ad_118 is capped at $75.00 by ad-limit_103 and has a higher cost per outcome ($7.74), making ad_117 the most efficient choice to maximize outcomes under our budget."
+  }
+}

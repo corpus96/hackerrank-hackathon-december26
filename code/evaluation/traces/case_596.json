@@ -1,0 +1,230 @@
+{
+  "case_id": "case_596",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": true,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_162\", \"allocation_usd\": 160.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_162\", \"allocation_usd\": 0.0}],proposed_test_cost_usd:0}় शासकीय솔루션후기출시형태나방향성에 따라 다음과 같이 결정합니다.",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_162\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 6,
+    "prompt_tokens": 27758,
+    "candidates_tokens": 2308,
+    "thoughts_tokens": 0,
+    "cached_tokens": 7206,
+    "total_tokens": 30066
+  },
+  "plan": {
+    "case_id": "case_596",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 582.48,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.7,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 349.44,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.74,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_156",
+        "element": "Caption prefix",
+        "proposed_change": "Isolate caption addition in a clean follow-up test without household overlap.",
+        "reference": "ab-test_596",
+        "reason": "Refill block used legacy CRM mapping causing household overlap.",
+        "source_id": "ab-test_596"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_596",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption prefix"
+        ],
+        "held_fixed": [
+          "offer",
+          "CTA",
+          "media",
+          "original body copy"
+        ],
+        "finding": "Control ad_41 performed better on cost per outcome (7.28 vs 8.74 USD) within scope_162.",
+        "decision_rule": "Rerun test with isolated follow-up controlling for household overlap.",
+        "estimated_cost_usd": 160.0,
+        "available_for_test_usd": 160.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_596",
+        "detail": "Campaign case_596 budget and scope parameters."
+      },
+      {
+        "source_id": "ab-test_596",
+        "detail": "A/B test comparison showing household overlap and performance."
+      },
+      {
+        "source_id": "delivery_577",
+        "detail": "Control delivery for ad_41 in California."
+      },
+      {
+        "source_id": "delivery_578",
+        "detail": "Treatment delivery for ad_156 in California."
+      }
+    ],
+    "rationale": "Control ad_41 achieved a lower cost per retained outcome (7.28 USD) compared to treatment ad_156 (8.74 USD) in California scope_162 while meeting the return rate threshold. The entire $160 budget is allocated to ad_41 to secure the next California booking, and an isolated rerun is recommended to properly evaluate the caption variation without legacy CRM overlap."
+  },
+  "csv_row": {
+    "case_id": "case_596",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_162\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_162\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.28,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.7,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_162\"},\"spend_usd\":349.44,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.74,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.0,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_156\",\"element\":\"Caption prefix\",\"proposed_change\":\"Isolate caption addition in a clean follow-up test without household overlap.\",\"reference\":\"ab-test_596\",\"reason\":\"Refill block used legacy CRM mapping causing household overlap.\",\"source_id\":\"ab-test_596\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_596\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption prefix\"],\"held_fixed\":[\"offer\",\"CTA\",\"media\",\"original body copy\"],\"finding\":\"Control ad_41 performed better on cost per outcome (7.28 vs 8.74 USD) within scope_162.\",\"decision_rule\":\"Rerun test with isolated follow-up controlling for household overlap.\",\"estimated_cost_usd\":160.0,\"available_for_test_usd\":160.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_596\",\"detail\":\"Campaign case_596 budget and scope parameters.\"},{\"source_id\":\"ab-test_596\",\"detail\":\"A/B test comparison showing household overlap and performance.\"},{\"source_id\":\"delivery_577\",\"detail\":\"Control delivery for ad_41 in California.\"},{\"source_id\":\"delivery_578\",\"detail\":\"Treatment delivery for ad_156 in California.\"}]",
+    "rationale": "Control ad_41 achieved a lower cost per retained outcome (7.28 USD) compared to treatment ad_156 (8.74 USD) in California scope_162 while meeting the return rate threshold. The entire $160 budget is allocated to ad_41 to secure the next California booking, and an isolated rerun is recommended to properly evaluate the caption variation without legacy CRM overlap."
+  }
+}

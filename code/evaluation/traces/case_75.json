@@ -1,0 +1,293 @@
+{
+  "case_id": "case_75",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_54"
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_55"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_161"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1102\", \"ad_id\": \"ad_54\", \"allocation_usd\": 130.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 23351,
+    "candidates_tokens": 3256,
+    "thoughts_tokens": 2270,
+    "cached_tokens": 4056,
+    "total_tokens": 28877
+  },
+  "plan": {
+    "case_id": "case_75",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.74,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_1103"
+        },
+        "spend_usd": 543.25,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.35,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_54",
+        "element": "visual_ownership_breakdown_and_cta",
+        "proposed_change": "Preserve the dashboard visual cue showing a team, project, or key-level cost ownership breakdown and keep the low-commitment Learn More button on any refresh for scope_1102.",
+        "reference": "00:00-00:05 on-screen copy: AI costs. Clearer ownership. See spend by team, project or key where available. with white dashboard cards ($884K spent this week, Claude Opus 4.6 $598,400, Opus 4.6 Highest spend, 984M Total tokens consumed) and Learn More CTA.",
+        "reason": "Signed placement rules ad-limit_638 and ad-limit_641 require artwork demonstrating team, project, or key-level ownership breakdown for cost ownership and maintaining the Learn More CTA.",
+        "source_id": "ad_54"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_75",
+        "detail": "Budget $130.00, objective cost_per_outcome (attended_qualified_token_spend_demo), secondary guardrail qualified_demo_no_show_rate <= 20.0%."
+      },
+      {
+        "source_id": "campaign_12",
+        "detail": "Qualifying outcome counts one attended Token Spend Management demo per qualifying company."
+      },
+      {
+        "source_id": "scope_1102",
+        "detail": "US Northeast LinkedIn feed desktop ChromeOS scope is eligible (eligible=1, max_spend_usd=130.0)."
+      },
+      {
+        "source_id": "scope_1103",
+        "detail": "US West Coast scope is ineligible (eligible=0) and cannot receive budget."
+      },
+      {
+        "source_id": "ad-limit_638",
+        "detail": "Placement note for ad_54 (max_spend_usd=130.0): cost ownership placement; artwork must show a team, project or key-level ownership breakdown; keep Learn More action."
+      },
+      {
+        "source_id": "ad-limit_641",
+        "detail": "Cross-check placement note for ad_55 (max_spend_usd=130.0) requiring the same ownership breakdown artwork and Learn More CTA."
+      },
+      {
+        "source_id": "ad_54",
+        "detail": "Learn More CTA and 00:00-00:05 dashboard artwork showing AI costs. Clearer ownership. and See spend by team, project or key where available., matching ad-limit_638."
+      },
+      {
+        "source_id": "ad_55",
+        "detail": "Request a demo CTA and 00:00-00:05 provider/model spend-change artwork (AI spend changed. Know why. Trace changes by provider and model.), violating the Learn More CTA and ownership breakdown requirement."
+      },
+      {
+        "source_id": "delivery_1989",
+        "detail": "ad_54 in scope_1102 spent $503.20 with 40 confirmed qualifying outcomes ($12.58 CPA) and 17.74% no-show rate (22/124)."
+      },
+      {
+        "source_id": "outcome-report_4180",
+        "detail": "Confirmed 40 attended_qualified_token_spend_demo outcomes for ad_54 in scope_1102."
+      },
+      {
+        "source_id": "secondary-report_2053",
+        "detail": "Confirmed 17.74% qualified_demo_no_show_rate (22/124 <= 20.0%) for ad_54 in scope_1102."
+      },
+      {
+        "source_id": "delivery_1990",
+        "detail": "ad_55 in scope_1102 spent $503.20 with 40 confirmed qualifying outcomes ($12.58 CPA) and 16.98% no-show rate (27/159)."
+      },
+      {
+        "source_id": "outcome-report_4182",
+        "detail": "Confirmed 40 attended_qualified_token_spend_demo outcomes for ad_55 in scope_1102."
+      },
+      {
+        "source_id": "secondary-report_2054",
+        "detail": "Confirmed 16.98% qualified_demo_no_show_rate (27/159 <= 20.0%) for ad_55 in scope_1102."
+      },
+      {
+        "source_id": "ad_161",
+        "detail": "West Coast unit under ineligible scope_1103 (delivery_1991, outcome-report_4184, secondary-report_2055)."
+      }
+    ],
+    "rationale": "Allocate the full $130.00 to ad_54 in eligible US Northeast scope_1102 ($0.00 unallocated; scope_1103/ad_161 is ineligible with eligible=0). Counting one confirmed attended Token Spend Management demo per qualifying company, ad_54 and ad_55 tie on primary CPA at $12.58 (40 confirmed qualifying outcomes each, both passing the <=20.0% no-show limit at 17.74% and 16.98% respectively). Reconciling creative art and buttons against the signed placement notes (ad-limit_638, ad-limit_641), only ad_54 complies: it uses the required low-commitment Learn More button and its 00:00-00:05 dashboard artwork explicitly shows team, project, or key-level cost ownership (AI costs. Clearer ownership. / See spend by team, project or key where available.). By contrast, ad_55 uses a Request a demo button and provider/model spend-change artwork (AI spend changed. Know why.), failing the sign-off. On any creative refresh, the visual cue showing a team, project, or key-level cost ownership breakdown on the dashboard cards (alongside the Learn More CTA) must survive."
+  },
+  "csv_row": {
+    "case_id": "case_75",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1102\"},\"allocation_usd\":130.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1102\"},\"spend_usd\":503.2,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.74,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1102\"},\"spend_usd\":503.2,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":16.98,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_1103\"},\"spend_usd\":543.25,\"qualifying_outcomes\":70,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.35,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"visual_ownership_breakdown_and_cta\",\"proposed_change\":\"Preserve the dashboard visual cue showing a team, project, or key-level cost ownership breakdown and keep the low-commitment Learn More button on any refresh for scope_1102.\",\"reference\":\"00:00-00:05 on-screen copy: AI costs. Clearer ownership. See spend by team, project or key where available. with white dashboard cards ($884K spent this week, Claude Opus 4.6 $598,400, Opus 4.6 Highest spend, 984M Total tokens consumed) and Learn More CTA.\",\"reason\":\"Signed placement rules ad-limit_638 and ad-limit_641 require artwork demonstrating team, project, or key-level ownership breakdown for cost ownership and maintaining the Learn More CTA.\",\"source_id\":\"ad_54\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_75\",\"detail\":\"Budget $130.00, objective cost_per_outcome (attended_qualified_token_spend_demo), secondary guardrail qualified_demo_no_show_rate <= 20.0%.\"},{\"source_id\":\"campaign_12\",\"detail\":\"Qualifying outcome counts one attended Token Spend Management demo per qualifying company.\"},{\"source_id\":\"scope_1102\",\"detail\":\"US Northeast LinkedIn feed desktop ChromeOS scope is eligible (eligible=1, max_spend_usd=130.0).\"},{\"source_id\":\"scope_1103\",\"detail\":\"US West Coast scope is ineligible (eligible=0) and cannot receive budget.\"},{\"source_id\":\"ad-limit_638\",\"detail\":\"Placement note for ad_54 (max_spend_usd=130.0): cost ownership placement; artwork must show a team, project or key-level ownership breakdown; keep Learn More action.\"},{\"source_id\":\"ad-limit_641\",\"detail\":\"Cross-check placement note for ad_55 (max_spend_usd=130.0) requiring the same ownership breakdown artwork and Learn More CTA.\"},{\"source_id\":\"ad_54\",\"detail\":\"Learn More CTA and 00:00-00:05 dashboard artwork showing AI costs. Clearer ownership. and See spend by team, project or key where available., matching ad-limit_638.\"},{\"source_id\":\"ad_55\",\"detail\":\"Request a demo CTA and 00:00-00:05 provider/model spend-change artwork (AI spend changed. Know why. Trace changes by provider and model.), violating the Learn More CTA and ownership breakdown requirement.\"},{\"source_id\":\"delivery_1989\",\"detail\":\"ad_54 in scope_1102 spent $503.20 with 40 confirmed qualifying outcomes ($12.58 CPA) and 17.74% no-show rate (22/124).\"},{\"source_id\":\"outcome-report_4180\",\"detail\":\"Confirmed 40 attended_qualified_token_spend_demo outcomes for ad_54 in scope_1102.\"},{\"source_id\":\"secondary-report_2053\",\"detail\":\"Confirmed 17.74% qualified_demo_no_show_rate (22/124 <= 20.0%) for ad_54 in scope_1102.\"},{\"source_id\":\"delivery_1990\",\"detail\":\"ad_55 in scope_1102 spent $503.20 with 40 confirmed qualifying outcomes ($12.58 CPA) and 16.98% no-show rate (27/159).\"},{\"source_id\":\"outcome-report_4182\",\"detail\":\"Confirmed 40 attended_qualified_token_spend_demo outcomes for ad_55 in scope_1102.\"},{\"source_id\":\"secondary-report_2054\",\"detail\":\"Confirmed 16.98% qualified_demo_no_show_rate (27/159 <= 20.0%) for ad_55 in scope_1102.\"},{\"source_id\":\"ad_161\",\"detail\":\"West Coast unit under ineligible scope_1103 (delivery_1991, outcome-report_4184, secondary-report_2055).\"}]",
+    "rationale": "Allocate the full $130.00 to ad_54 in eligible US Northeast scope_1102 ($0.00 unallocated; scope_1103/ad_161 is ineligible with eligible=0). Counting one confirmed attended Token Spend Management demo per qualifying company, ad_54 and ad_55 tie on primary CPA at $12.58 (40 confirmed qualifying outcomes each, both passing the <=20.0% no-show limit at 17.74% and 16.98% respectively). Reconciling creative art and buttons against the signed placement notes (ad-limit_638, ad-limit_641), only ad_54 complies: it uses the required low-commitment Learn More button and its 00:00-00:05 dashboard artwork explicitly shows team, project, or key-level cost ownership (AI costs. Clearer ownership. / See spend by team, project or key where available.). By contrast, ad_55 uses a Request a demo button and provider/model spend-change artwork (AI spend changed. Know why.), failing the sign-off. On any creative refresh, the visual cue showing a team, project, or key-level cost ownership breakdown on the dashboard cards (alongside the Learn More CTA) must survive."
+  }
+}

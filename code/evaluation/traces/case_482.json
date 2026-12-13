@@ -1,0 +1,175 @@
+{
+  "case_id": "case_482",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_574\", \"ad_id\": \"ad_101\", \"allocation_usd\": 67.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 4,
+    "prompt_tokens": 13179,
+    "candidates_tokens": 1292,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 14471
+  },
+  "plan": {
+    "case_id": "case_482",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "spend_usd": 540.0,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.94,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "spend_usd": 454.72,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "visual and copy",
+        "proposed_change": "Revise the creative for ad_102 due to zero qualifying outcomes.",
+        "reference": null,
+        "reason": "Current cohort settled with a zero outcome count.",
+        "source_id": "ad_102"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_482",
+        "detail": "Campaign case performance loaded"
+      },
+      {
+        "source_id": "ad-limit_113",
+        "detail": "Active ad limit ceiling of $67.00 for ad_101"
+      },
+      {
+        "source_id": "delivery_1188",
+        "detail": "ad_101 delivered 48 qualifying outcomes"
+      },
+      {
+        "source_id": "delivery_1187",
+        "detail": "ad_102 delivered 0 qualifying outcomes"
+      }
+    ],
+    "rationale": "Ad 101 achieved 48 qualifying orders at a strong $11.25 CPO and met cancellation rate limits, receiving its full active limit allocation of $67.00. Ad 102 produced zero qualifying outcomes, satisfying the requirement to recommend a follow-up test when the current cohort settles at zero."
+  },
+  "csv_row": {
+    "case_id": "case_482",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"allocation_usd\":67.0}]",
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":540.0,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.94,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":454.72,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"visual and copy\",\"proposed_change\":\"Revise the creative for ad_102 due to zero qualifying outcomes.\",\"reason\":\"Current cohort settled with a zero outcome count.\",\"source_id\":\"ad_102\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_482\",\"detail\":\"Campaign case performance loaded\"},{\"source_id\":\"ad-limit_113\",\"detail\":\"Active ad limit ceiling of $67.00 for ad_101\"},{\"source_id\":\"delivery_1188\",\"detail\":\"ad_101 delivered 48 qualifying outcomes\"},{\"source_id\":\"delivery_1187\",\"detail\":\"ad_102 delivered 0 qualifying outcomes\"}]",
+    "rationale": "Ad 101 achieved 48 qualifying orders at a strong $11.25 CPO and met cancellation rate limits, receiving its full active limit allocation of $67.00. Ad 102 produced zero qualifying outcomes, satisfying the requirement to recommend a follow-up test when the current cohort settles at zero."
+  }
+}

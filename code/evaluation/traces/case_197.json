@@ -1,0 +1,161 @@
+{
+  "case_id": "case_197",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_417\", \"ad_id\": \"ad_75\", \"allocation_usd\": 69.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 10623,
+    "candidates_tokens": 1529,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 12152
+  },
+  "plan": {
+    "case_id": "case_197",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "allocation_usd": 69.0
+      }
+    ],
+    "unallocated_budget_usd": 86.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 432.6,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.66,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 432.6,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_197",
+        "detail": "Campaign case ID 197 budget and objective definition."
+      },
+      {
+        "source_id": "scope_417",
+        "detail": "Eligible scope for Greater London Instagram Stories."
+      },
+      {
+        "source_id": "ad-limit_725",
+        "detail": "Signed indivisible booking for ad_75 at $69 total."
+      },
+      {
+        "source_id": "ad-limit_727",
+        "detail": "Signed indivisible booking for ad_76 at $142 total."
+      },
+      {
+        "source_id": "delivery_949",
+        "detail": "Historical delivery and metrics for ad_75."
+      }
+    ],
+    "rationale": "Ad 75 is the optimal choice for the Greater London dealer reservation. It is available under the $155 budget at an indivisible block quote of $69, projects 20 confirmed qualifying outcomes, and maintains a safe secondary no-show rate of 15.66%, fully meeting limits."
+  },
+  "csv_row": {
+    "case_id": "case_197",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_417\"},\"allocation_usd\":69.0}]",
+    "unallocated_budget_usd": 86,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_417\"},\"spend_usd\":432.6,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.66,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_417\"},\"spend_usd\":432.6,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_197\",\"detail\":\"Campaign case ID 197 budget and objective definition.\"},{\"source_id\":\"scope_417\",\"detail\":\"Eligible scope for Greater London Instagram Stories.\"},{\"source_id\":\"ad-limit_725\",\"detail\":\"Signed indivisible booking for ad_75 at $69 total.\"},{\"source_id\":\"ad-limit_727\",\"detail\":\"Signed indivisible booking for ad_76 at $142 total.\"},{\"source_id\":\"delivery_949\",\"detail\":\"Historical delivery and metrics for ad_75.\"}]",
+    "rationale": "Ad 75 is the optimal choice for the Greater London dealer reservation. It is available under the $155 budget at an indivisible block quote of $69, projects 20 confirmed qualifying outcomes, and maintains a safe secondary no-show rate of 15.66%, fully meeting limits."
+  }
+}

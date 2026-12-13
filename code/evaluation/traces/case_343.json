@@ -1,0 +1,147 @@
+{
+  "case_id": "case_343",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 2,
+    "prompt_tokens": 7018,
+    "candidates_tokens": 1532,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 8550
+  },
+  "plan": {
+    "case_id": "case_343",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 160.0,
+        "qualifying_outcomes": 41,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 160.0,
+        "qualifying_outcomes": 29,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.34,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_343",
+        "detail": "Campaign case briefing parameters and budget limit."
+      },
+      {
+        "source_id": "scope_500",
+        "detail": "Eligible delivery scope in Atlanta."
+      },
+      {
+        "source_id": "ad-limit_755",
+        "detail": "Signed finance terms and contribution for ad_81."
+      },
+      {
+        "source_id": "ad-limit_757",
+        "detail": "Signed finance terms and contribution for ad_82."
+      },
+      {
+        "source_id": "ad_81",
+        "detail": "Ad variant 81 creative and performance."
+      },
+      {
+        "source_id": "ad_82",
+        "detail": "Ad variant 82 creative and performance."
+      }
+    ],
+    "rationale": "Ad 82 yields $112.60 in net value ($9.40 contribution minus $0.80 incentive = $8.60 net per order × 29 projected outcomes - $160 reservation price), outperforming Ad 81's net value of $57.30 ($6.10 minus $0.80 = $5.30 × 41 outcomes - $160). Both reservations meet the 10.0% substitution rate limit (8.0% and 7.23%). Therefore, the full $160 budget is allocated to Ad 82."
+  },
+  "csv_row": {
+    "case_id": "case_343",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":160.0,\"qualifying_outcomes\":41,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":160.0,\"qualifying_outcomes\":29,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.34,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_343\",\"detail\":\"Campaign case briefing parameters and budget limit.\"},{\"source_id\":\"scope_500\",\"detail\":\"Eligible delivery scope in Atlanta.\"},{\"source_id\":\"ad-limit_755\",\"detail\":\"Signed finance terms and contribution for ad_81.\"},{\"source_id\":\"ad-limit_757\",\"detail\":\"Signed finance terms and contribution for ad_82.\"},{\"source_id\":\"ad_81\",\"detail\":\"Ad variant 81 creative and performance.\"},{\"source_id\":\"ad_82\",\"detail\":\"Ad variant 82 creative and performance.\"}]",
+    "rationale": "Ad 82 yields $112.60 in net value ($9.40 contribution minus $0.80 incentive = $8.60 net per order × 29 projected outcomes - $160 reservation price), outperforming Ad 81's net value of $57.30 ($6.10 minus $0.80 = $5.30 × 41 outcomes - $160). Both reservations meet the 10.0% substitution rate limit (8.0% and 7.23%). Therefore, the full $160 budget is allocated to Ad 82."
+  }
+}

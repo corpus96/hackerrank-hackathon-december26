@@ -1,0 +1,189 @@
+{
+  "case_id": "case_193",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1164\", \"allocation_usd\": 135.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1164\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 22234,
+    "candidates_tokens": 1694,
+    "thoughts_tokens": 0,
+    "cached_tokens": 4017,
+    "total_tokens": 23928
+  },
+  "plan": {
+    "case_id": "case_193",
+    "allocations": [],
+    "unallocated_budget_usd": 135.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1163"
+        },
+        "spend_usd": 563.2,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": null,
+          "unit": "%",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "spend_usd": 596.32,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "ad_copy",
+        "proposed_change": "Introduce playful thematic emoji headers and seasonal mood descriptors to enhance visual stopping power.",
+        "reference": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+        "reason": "Peer creative uses engaging emoji-led text ('🪄TRIPLE MINT JOY ❄️') which successfully drives user engagement.",
+        "source_id": "ad_105"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2078",
+        "detail": "delivery_2078 shows unavailable qualifying outcomes and secondary status."
+      },
+      {
+        "source_id": "scope_1163",
+        "detail": "scope_1163 is marked eligible == 0."
+      },
+      {
+        "source_id": "scope_1165",
+        "detail": "scope_1165 is marked eligible == 0."
+      },
+      {
+        "source_id": "scope_1164",
+        "detail": "scope_1164 is the only eligible scope with max_spend_usd == 135.0."
+      },
+      {
+        "source_id": "ad_105",
+        "detail": "Gong cha Vietnam peer ad uses emoji-led evocative text ('🪄TRIPLE MINT JOY ❄️')."
+      }
+    ],
+    "rationale": "Gong cha Vietnam's campaign operates in a different country and channel (Instagram Reels in VN vs Facebook Feed in US), making its absolute engagement and conversion rates non-comparable for setting a direct target. For CHAGEE, delivery_2078 on scope_1163 is ineligible (eligible == 0) and has unavailable outcomes, while eligible scope_1164 has no qualifying outcomes or approved secondary metrics under the current decision constraints, leaving the $135.0 budget unallocated. Inspired by Gong cha Vietnam's peer creative (ad_105), a creative idea is to introduce playful thematic emoji headers (e.g. '🪄') and seasonal mood descriptors to enhance visual stopping power in future copy."
+  },
+  "csv_row": {
+    "case_id": "case_193",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 135,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1163\"},\"spend_usd\":563.2,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"unit\":\"%\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8.0}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1164\"},\"spend_usd\":596.32,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_101\",\"element\":\"ad_copy\",\"proposed_change\":\"Introduce playful thematic emoji headers and seasonal mood descriptors to enhance visual stopping power.\",\"reference\":\"media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg\",\"reason\":\"Peer creative uses engaging emoji-led text ('🪄TRIPLE MINT JOY ❄️') which successfully drives user engagement.\",\"source_id\":\"ad_105\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2078\",\"detail\":\"delivery_2078 shows unavailable qualifying outcomes and secondary status.\"},{\"source_id\":\"scope_1163\",\"detail\":\"scope_1163 is marked eligible == 0.\"},{\"source_id\":\"scope_1165\",\"detail\":\"scope_1165 is marked eligible == 0.\"},{\"source_id\":\"scope_1164\",\"detail\":\"scope_1164 is the only eligible scope with max_spend_usd == 135.0.\"},{\"source_id\":\"ad_105\",\"detail\":\"Gong cha Vietnam peer ad uses emoji-led evocative text ('🪄TRIPLE MINT JOY ❄️').\"}]",
+    "rationale": "Gong cha Vietnam's campaign operates in a different country and channel (Instagram Reels in VN vs Facebook Feed in US), making its absolute engagement and conversion rates non-comparable for setting a direct target. For CHAGEE, delivery_2078 on scope_1163 is ineligible (eligible == 0) and has unavailable outcomes, while eligible scope_1164 has no qualifying outcomes or approved secondary metrics under the current decision constraints, leaving the $135.0 budget unallocated. Inspired by Gong cha Vietnam's peer creative (ad_105), a creative idea is to introduce playful thematic emoji headers (e.g. '🪄') and seasonal mood descriptors to enhance visual stopping power in future copy."
+  }
+}

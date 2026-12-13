@@ -1,0 +1,346 @@
+{
+  "case_id": "case_47",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_58"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_162"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_61"
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_177\", \"ad_id\": \"ad_162\", \"allocation_usd\": 135.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 22016,
+    "candidates_tokens": 4239,
+    "thoughts_tokens": 2876,
+    "cached_tokens": 3109,
+    "total_tokens": 29131
+  },
+  "plan": {
+    "case_id": "case_47",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": 453.12,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.24,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_162",
+        "scope": {
+          "scope_id": "scope_177"
+        },
+        "spend_usd": 453.12,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.75,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_178"
+        },
+        "spend_usd": 385.16,
+        "qualifying_outcomes": 124,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 11.11,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_162",
+        "element": "opening_copy_line",
+        "proposed_change": "Deploy ad_162 with the added opening line 'Open the preview and check both publishing destinations.' across eligible US Eastern placement scope_177.",
+        "reference": "ab-test_47 (ad_162 vs ad_58 in US Eastern)",
+        "reason": "Isolated single-variable test in scope_177 increased first_confirmed_two_channel_cross_post outcomes from 48 to 104 at equal $453.12 spend, cutting cost_per_outcome from $9.44 to $4.36 while keeping publication failure rate at 10.75% (<= 12.0%).",
+        "source_id": "ab-test_47"
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "element": "opening_copy_line",
+        "proposed_change": "Do not spend in US Pacific (scope_178) while eligible is 0; if scope_178 becomes eligible later, run an isolated test adding 'Open the preview and check both publishing destinations.' to baseline ad_61.",
+        "reference": "scope_178 / ad_61",
+        "reason": "scope_178 is currently ineligible (eligible=0, max_spend_usd=null), and ab-test_47 only validated the edit against ad_58 in US Eastern, whereas US Pacific used different baseline copy in ad_61 ($3.11 cost_per_outcome, 11.11% failure rate).",
+        "source_id": "scope_178"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "ad_58",
+          "ad_162"
+        ],
+        "varied": [
+          "opening_copy_line ('Open the preview and check both publishing destinations.' added in ad_162)"
+        ],
+        "held_fixed": [
+          "audience_eligibility",
+          "platform_and_placement (Fanout workspace_home_prompt in US Eastern)",
+          "delivery_dates (2025-10-11)",
+          "media_asset",
+          "offer",
+          "original_body_copy",
+          "cta_label ('Schedule a test post')",
+          "total_arm_spend ($453.12)"
+        ],
+        "finding": "Adding the single opening line in ad_162 causally improved first_confirmed_two_channel_cross_post outcomes from 48 ($9.44 CPO) to 104 ($4.36 CPO) in US Eastern (scope_177), while two_channel_publication_failure_rate improved slightly from 11.24% to 10.75% (both <= 12.0%).",
+        "decision_rule": "Fund ad_162 in eligible scope_177; withhold spend from ineligible scope_178 and test the edit separately if scope_178 opens.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 0.0,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_47",
+        "detail": "Budget $135.00, objective cost_per_outcome for first_confirmed_two_channel_cross_post, guardrail two_channel_publication_failure_rate <= 12.0%, as_of 2026-04-10."
+      },
+      {
+        "source_id": "campaign_13",
+        "detail": "Campaign brief defining qualifying outcome as one scheduled launch post confirmed on both assigned test channels, counting each eligible workspace once."
+      },
+      {
+        "source_id": "scope_177",
+        "detail": "US Eastern workspace_home_prompt desktop/web scope is eligible (eligible=1) with max_spend_usd 135.0."
+      },
+      {
+        "source_id": "scope_178",
+        "detail": "US Pacific workspace_home_prompt desktop/web scope is ineligible (eligible=0, max_spend_usd=null) and cannot receive budget."
+      },
+      {
+        "source_id": "ab-test_47",
+        "detail": "Randomized A/B test in US Eastern comparing control ad_58 (arm_01, delivery_599) vs treatment ad_162 (arm_02, delivery_600) on 2025-10-11 with only the opening copy line varied."
+      },
+      {
+        "source_id": "ad_58",
+        "detail": "Control creative copy: 'Schedule a test post / Open on the calendar', CTA 'Schedule a test post'."
+      },
+      {
+        "source_id": "ad_162",
+        "detail": "Treatment creative copy: 'Open the preview and check both publishing destinations. / Schedule a test post / Open on the calendar', CTA 'Schedule a test post'."
+      },
+      {
+        "source_id": "ad_61",
+        "detail": "US Pacific creative copy: 'Schedule a test post / Open on the scheduled post preview / Scheduling checklist', CTA 'Schedule a test post'."
+      },
+      {
+        "source_id": "delivery_599",
+        "detail": "ad_58 delivery in scope_177 with $453.12 spend."
+      },
+      {
+        "source_id": "outcome-report_1254",
+        "detail": "ad_58 recorded 48 confirmed first_confirmed_two_channel_cross_post outcomes ($9.44 cost_per_outcome)."
+      },
+      {
+        "source_id": "secondary-report_691",
+        "detail": "ad_58 recorded 40/356 (11.24%) two_channel_publication_failure_rate, meeting <= 12.0% limit."
+      },
+      {
+        "source_id": "delivery_600",
+        "detail": "ad_162 delivery in scope_177 with $453.12 spend."
+      },
+      {
+        "source_id": "outcome-report_1256",
+        "detail": "ad_162 recorded 104 confirmed first_confirmed_two_channel_cross_post outcomes ($4.36 cost_per_outcome)."
+      },
+      {
+        "source_id": "secondary-report_692",
+        "detail": "ad_162 recorded 40/372 (10.75%) two_channel_publication_failure_rate, meeting <= 12.0% limit."
+      },
+      {
+        "source_id": "delivery_601",
+        "detail": "ad_61 delivery in ineligible scope_178 with $385.16 spend."
+      },
+      {
+        "source_id": "outcome-report_1258",
+        "detail": "ad_61 recorded 124 confirmed first_confirmed_two_channel_cross_post outcomes ($3.11 cost_per_outcome)."
+      },
+      {
+        "source_id": "secondary-report_693",
+        "detail": "ad_61 recorded 44/396 (11.11%) two_channel_publication_failure_rate, meeting <= 12.0% limit."
+      }
+    ],
+    "rationale": "We can causally claim that adding the single opening line 'Open the preview and check both publishing destinations.' drove the improvement in first verified two-channel cross-posts in US Eastern (scope_177): in randomized test ab-test_47, ad_162 and control ad_58 held audience, placement, timing, offer, original body copy, CTA, and $453.12 spend fixed, and ad_162 more than doubled qualifying outcomes (104 vs 48) and lowered cost_per_outcome from $9.44 to $4.36 while passing the <=12.0% failure-rate guardrail (10.75% vs 11.24%). We can repeat this immediately by allocating the full $135.00 budget to ad_162 in eligible scope_177. We cannot allocate budget or claim proven lift in US Pacific (scope_178) because scope_178 is currently ineligible (eligible=0) and ran a different baseline creative (ad_61); if scope_178 becomes eligible later, we should test adding the same opening line against ad_61 in a dedicated randomized comparison."
+  },
+  "csv_row": {
+    "case_id": "case_47",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_162\",\"scope\":{\"scope_id\":\"scope_177\"},\"allocation_usd\":135.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_177\"},\"spend_usd\":453.12,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":11.24,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_162\",\"scope\":{\"scope_id\":\"scope_177\"},\"spend_usd\":453.12,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.75,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_178\"},\"spend_usd\":385.16,\"qualifying_outcomes\":124,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":11.11,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_162\",\"element\":\"opening_copy_line\",\"proposed_change\":\"Deploy ad_162 with the added opening line 'Open the preview and check both publishing destinations.' across eligible US Eastern placement scope_177.\",\"reference\":\"ab-test_47 (ad_162 vs ad_58 in US Eastern)\",\"reason\":\"Isolated single-variable test in scope_177 increased first_confirmed_two_channel_cross_post outcomes from 48 to 104 at equal $453.12 spend, cutting cost_per_outcome from $9.44 to $4.36 while keeping publication failure rate at 10.75% (<= 12.0%).\",\"source_id\":\"ab-test_47\"},{\"ad_variant_id\":\"ad_61\",\"element\":\"opening_copy_line\",\"proposed_change\":\"Do not spend in US Pacific (scope_178) while eligible is 0; if scope_178 becomes eligible later, run an isolated test adding 'Open the preview and check both publishing destinations.' to baseline ad_61.\",\"reference\":\"scope_178 / ad_61\",\"reason\":\"scope_178 is currently ineligible (eligible=0, max_spend_usd=null), and ab-test_47 only validated the edit against ad_58 in US Eastern, whereas US Pacific used different baseline copy in ad_61 ($3.11 cost_per_outcome, 11.11% failure rate).\",\"source_id\":\"scope_178\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_47\",\"arms\":[\"ad_58\",\"ad_162\"],\"varied\":[\"opening_copy_line ('Open the preview and check both publishing destinations.' added in ad_162)\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement (Fanout workspace_home_prompt in US Eastern)\",\"delivery_dates (2025-10-11)\",\"media_asset\",\"offer\",\"original_body_copy\",\"cta_label ('Schedule a test post')\",\"total_arm_spend ($453.12)\"],\"finding\":\"Adding the single opening line in ad_162 causally improved first_confirmed_two_channel_cross_post outcomes from 48 ($9.44 CPO) to 104 ($4.36 CPO) in US Eastern (scope_177), while two_channel_publication_failure_rate improved slightly from 11.24% to 10.75% (both <= 12.0%).\",\"decision_rule\":\"Fund ad_162 in eligible scope_177; withhold spend from ineligible scope_178 and test the edit separately if scope_178 opens.\",\"available_for_test_usd\":0.0}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_47\",\"detail\":\"Budget $135.00, objective cost_per_outcome for first_confirmed_two_channel_cross_post, guardrail two_channel_publication_failure_rate <= 12.0%, as_of 2026-04-10.\"},{\"source_id\":\"campaign_13\",\"detail\":\"Campaign brief defining qualifying outcome as one scheduled launch post confirmed on both assigned test channels, counting each eligible workspace once.\"},{\"source_id\":\"scope_177\",\"detail\":\"US Eastern workspace_home_prompt desktop/web scope is eligible (eligible=1) with max_spend_usd 135.0.\"},{\"source_id\":\"scope_178\",\"detail\":\"US Pacific workspace_home_prompt desktop/web scope is ineligible (eligible=0, max_spend_usd=null) and cannot receive budget.\"},{\"source_id\":\"ab-test_47\",\"detail\":\"Randomized A/B test in US Eastern comparing control ad_58 (arm_01, delivery_599) vs treatment ad_162 (arm_02, delivery_600) on 2025-10-11 with only the opening copy line varied.\"},{\"source_id\":\"ad_58\",\"detail\":\"Control creative copy: 'Schedule a test post / Open on the calendar', CTA 'Schedule a test post'.\"},{\"source_id\":\"ad_162\",\"detail\":\"Treatment creative copy: 'Open the preview and check both publishing destinations. / Schedule a test post / Open on the calendar', CTA 'Schedule a test post'.\"},{\"source_id\":\"ad_61\",\"detail\":\"US Pacific creative copy: 'Schedule a test post / Open on the scheduled post preview / Scheduling checklist', CTA 'Schedule a test post'.\"},{\"source_id\":\"delivery_599\",\"detail\":\"ad_58 delivery in scope_177 with $453.12 spend.\"},{\"source_id\":\"outcome-report_1254\",\"detail\":\"ad_58 recorded 48 confirmed first_confirmed_two_channel_cross_post outcomes ($9.44 cost_per_outcome).\"},{\"source_id\":\"secondary-report_691\",\"detail\":\"ad_58 recorded 40/356 (11.24%) two_channel_publication_failure_rate, meeting <= 12.0% limit.\"},{\"source_id\":\"delivery_600\",\"detail\":\"ad_162 delivery in scope_177 with $453.12 spend.\"},{\"source_id\":\"outcome-report_1256\",\"detail\":\"ad_162 recorded 104 confirmed first_confirmed_two_channel_cross_post outcomes ($4.36 cost_per_outcome).\"},{\"source_id\":\"secondary-report_692\",\"detail\":\"ad_162 recorded 40/372 (10.75%) two_channel_publication_failure_rate, meeting <= 12.0% limit.\"},{\"source_id\":\"delivery_601\",\"detail\":\"ad_61 delivery in ineligible scope_178 with $385.16 spend.\"},{\"source_id\":\"outcome-report_1258\",\"detail\":\"ad_61 recorded 124 confirmed first_confirmed_two_channel_cross_post outcomes ($3.11 cost_per_outcome).\"},{\"source_id\":\"secondary-report_693\",\"detail\":\"ad_61 recorded 44/396 (11.11%) two_channel_publication_failure_rate, meeting <= 12.0% limit.\"}]",
+    "rationale": "We can causally claim that adding the single opening line 'Open the preview and check both publishing destinations.' drove the improvement in first verified two-channel cross-posts in US Eastern (scope_177): in randomized test ab-test_47, ad_162 and control ad_58 held audience, placement, timing, offer, original body copy, CTA, and $453.12 spend fixed, and ad_162 more than doubled qualifying outcomes (104 vs 48) and lowered cost_per_outcome from $9.44 to $4.36 while passing the <=12.0% failure-rate guardrail (10.75% vs 11.24%). We can repeat this immediately by allocating the full $135.00 budget to ad_162 in eligible scope_177. We cannot allocate budget or claim proven lift in US Pacific (scope_178) because scope_178 is currently ineligible (eligible=0) and ran a different baseline creative (ad_61); if scope_178 becomes eligible later, we should test adding the same opening line against ad_61 in a dedicated randomized comparison."
+  }
+}

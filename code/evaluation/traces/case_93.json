@@ -1,0 +1,361 @@
+{
+  "case_id": "case_93",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_214"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_215"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_40"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1108\", \"ad_id\": \"ad_214\", \"allocation_usd\": 155.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 5,
+    "prompt_tokens": 37708,
+    "candidates_tokens": 4651,
+    "thoughts_tokens": 7377,
+    "cached_tokens": 10302,
+    "total_tokens": 49736
+  },
+  "plan": {
+    "case_id": "case_93",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_214",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_214",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 74,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 4.76,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.97,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_40",
+        "scope": {
+          "scope_id": "scope_1109"
+        },
+        "spend_usd": 835.44,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.12,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_214",
+        "element": "ad_copy",
+        "proposed_change": "Keep the approved matte-black dark device hero render (00:00-00:00), CTA ('Check trade-in value'), audience, placement, offer, and destination fixed, and test one isolated copy variant stating the iPhone 18 Pro trade-in upgrade benefit (e.g., 'Check if your current phone qualifies for trade-in credit toward iPhone 18 Pro.') against the control copy ('Check your current phone model and condition for an eligible trade-in estimate.').",
+        "reference": "ad_214 at 00:00-00:00 (matte black smartphone front-and-back render with Apple logo, triple-lens camera plateau, and Dynamic Island); copy: 'Check your current phone model and condition for an eligible trade-in estimate.'; CTA: 'Check trade-in value'",
+        "reason": "ad_214 is the only render cleared under the active inventory requirement for a dark device hero (ad-limit_903), while ad_215's white/silver render is not approved (ad-limit_904). Isolating ad copy on ad_214 tests whether clearer upgrade framing improves CPO below $9.51 while keeping invalid_estimate_rate <= 8.0%.",
+        "source_id": "ad_214"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_93",
+        "arms": [
+          "ad_214 (arm_01, delivery_1998): $703.52 spend, 74 qualifying outcomes, $9.51 CPO, 4.76% invalid_estimate_rate",
+          "ad_215 (arm_02, delivery_1999): $703.52 spend, 100 qualifying outcomes, $7.04 CPO, 5.97% invalid_estimate_rate"
+        ],
+        "varied": [
+          "device colorway / render presentation: matte black iPhone front-and-back render (ad_214) vs. white/silver iPhone front-and-back render (ad_215)"
+        ],
+        "held_fixed": [
+          "ad_copy ('Check your current phone model and condition for an eligible trade-in estimate.')",
+          "cta ('Check trade-in value')",
+          "audience (scope_1108 California Android owners 25-34 looking up eligible phones for trade-in on Facebook mobile feed iOS en-US)",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "Counting only first_completed_eligible_trade_in_estimate (excluding 504 and 536 trade_in_estimate_started funnel events), ad_215 outperformed ad_214 ($7.04 vs. $9.51 CPO; 100 vs. 74 outcomes on $703.52 spend each) while both satisfied invalid_estimate_rate <= 8.0% (5.97% vs. 4.76%). However, ad_215 cannot run under this reservation because it uses an unapproved silver/white front-and-back render.",
+        "decision_rule": "Launch ad_214 in scope_1108 ($155.00) and withhold ad_215 under ad-limit_904.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_214 control copy ('Check your current phone model and condition for an eligible trade-in estimate.')",
+          "ad_214 isolated copy variant (trade-in credit toward iPhone 18 Pro)"
+        ],
+        "varied": [
+          "ad_copy (single isolated message change)"
+        ],
+        "held_fixed": [
+          "approved dark-device hero render (ad_214 at 00:00-00:00, matte black iPhone front-and-back with Apple logo and Dynamic Island)",
+          "audience (scope_1108 California)",
+          "placement (Facebook mobile feed)",
+          "offer",
+          "destination",
+          "cta ('Check trade-in value')"
+        ],
+        "finding": null,
+        "decision_rule": "Promote the arm with lower cost_per_outcome on first_completed_eligible_trade_in_estimate if invalid_estimate_rate <= 8.0%. Because case_93's full $155.00 is allocated to today's live rollout (available_for_test_usd = $0.00), funding this test requires drawing from campaign_08's broader $390 testing allowance or a future tranche before the 2026-11-10 decision deadline.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_93",
+        "detail": "Budget $155.00, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, secondary rule invalid_estimate_rate <= 8.0%, as_of 2026-11-06, decision_deadline 2026-11-10."
+      },
+      {
+        "source_id": "campaign_08",
+        "detail": "Campaign brief specifies total budget $780, testing allowance up to $390, and counting first completed eligible trade-in estimate."
+      },
+      {
+        "source_id": "scope_1108",
+        "detail": "California Facebook mobile feed placement eligible=1, max_spend_usd=155.0."
+      },
+      {
+        "source_id": "scope_1109",
+        "detail": "New York placement eligible=0, max_spend_usd=null (excluded from allocation)."
+      },
+      {
+        "source_id": "ad-limit_903",
+        "detail": "ad_214 cap $155.00 in scope_1108; clears the dark device hero render under this display inventory and excludes a silver-device front-and-back render."
+      },
+      {
+        "source_id": "ad-limit_904",
+        "detail": "ad_215 cap $155.00 numerically, but reason states silver-device front-and-back render is not approved for this reservation."
+      },
+      {
+        "source_id": "ad_214",
+        "detail": "Media inspection at 00:00-00:00 confirms matte black iPhone front-and-back render (2 smartphones, 1 Apple logo, triple-lens camera visor, Dynamic Island); copy 'Check your current phone model and condition for an eligible trade-in estimate.'; CTA 'Check trade-in value'."
+      },
+      {
+        "source_id": "ad_215",
+        "detail": "Media inspection at 00:00-00:00 confirms white/silver iPhone front-and-back render (2 smartphones, triple-lens camera visor, Apple logo, Dynamic Island); same copy and CTA as ad_214, violating ad-limit_904."
+      },
+      {
+        "source_id": "ab-test_93",
+        "detail": "Completed two-arm randomized pilot comparing ad_214 (arm_01) and ad_215 (arm_02) with audience, placement, offer, destination, copy, and CTA held fixed."
+      },
+      {
+        "source_id": "delivery_1998",
+        "detail": "ad_214 pilot delivery: $703.52 spend."
+      },
+      {
+        "source_id": "delivery_1999",
+        "detail": "ad_215 pilot delivery: $703.52 spend."
+      },
+      {
+        "source_id": "outcome-report_5262",
+        "detail": "ad_214 confirmed qualifying outcomes: 74 first_completed_eligible_trade_in_estimate ($9.51 CPO)."
+      },
+      {
+        "source_id": "outcome-report_5263",
+        "detail": "ad_215 confirmed qualifying outcomes: 100 first_completed_eligible_trade_in_estimate ($7.04 CPO)."
+      },
+      {
+        "source_id": "outcome-report_4197",
+        "detail": "ad_214 funnel count: 504 trade_in_estimate_started (not counted as outcome)."
+      },
+      {
+        "source_id": "outcome-report_4199",
+        "detail": "ad_215 funnel count: 536 trade_in_estimate_started (not counted as outcome)."
+      },
+      {
+        "source_id": "secondary-report_2062",
+        "detail": "ad_214 confirmed invalid_estimate_rate: 24/504 = 4.76% (<= 8.0%, meets_limit=true)."
+      },
+      {
+        "source_id": "secondary-report_2063",
+        "detail": "ad_215 confirmed invalid_estimate_rate: 32/536 = 5.97% (<= 8.0%, meets_limit=true)."
+      }
+    ],
+    "rationale": "Allocate the full $155.00 request budget to ad_214 in California (scope_1108), leaving $0.00 unallocated. Although ad_215 delivered a lower past CPO ($7.04 vs. $9.51) in ab-test_93 and both arms met invalid_estimate_rate <= 8.0% (5.97% vs. 4.76%), media inspection at 00:00-00:00 confirms ad_215 uses a white/silver front-and-back iPhone render, which is barred by ad-limit_904. Media inspection confirms ad_214 renders a matte-black iPhone front-and-back hero with Apple logo and Dynamic Island, satisfying ad-limit_903 despite its filename. New York (scope_1109) is ineligible (eligible=0). In ab-test_93, only the device colorway/render changed between arms while copy ('Check your current phone model and condition for an eligible trade-in estimate.') and CTA ('Check trade-in value') remained fixed. For the controlled follow-up test on rollout-ready ad_214, isolate ad_copy alone while holding the approved dark-device cue, audience, placement, offer, destination, and CTA fixed; since case_93's $155.00 is fully deployed today (available_for_test_usd = $0.00), separate funding from campaign_08's $390 testing allowance is required."
+  },
+  "csv_row": {
+    "case_id": "case_93",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_214\",\"scope\":{\"scope_id\":\"scope_1108\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_214\",\"scope\":{\"scope_id\":\"scope_1108\"},\"spend_usd\":703.52,\"qualifying_outcomes\":74,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":4.76,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1108\"},\"spend_usd\":703.52,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.97,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_40\",\"scope\":{\"scope_id\":\"scope_1109\"},\"spend_usd\":835.44,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.12,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_214\",\"element\":\"ad_copy\",\"proposed_change\":\"Keep the approved matte-black dark device hero render (00:00-00:00), CTA ('Check trade-in value'), audience, placement, offer, and destination fixed, and test one isolated copy variant stating the iPhone 18 Pro trade-in upgrade benefit (e.g., 'Check if your current phone qualifies for trade-in credit toward iPhone 18 Pro.') against the control copy ('Check your current phone model and condition for an eligible trade-in estimate.').\",\"reference\":\"ad_214 at 00:00-00:00 (matte black smartphone front-and-back render with Apple logo, triple-lens camera plateau, and Dynamic Island); copy: 'Check your current phone model and condition for an eligible trade-in estimate.'; CTA: 'Check trade-in value'\",\"reason\":\"ad_214 is the only render cleared under the active inventory requirement for a dark device hero (ad-limit_903), while ad_215's white/silver render is not approved (ad-limit_904). Isolating ad copy on ad_214 tests whether clearer upgrade framing improves CPO below $9.51 while keeping invalid_estimate_rate <= 8.0%.\",\"source_id\":\"ad_214\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_93\",\"arms\":[\"ad_214 (arm_01, delivery_1998): $703.52 spend, 74 qualifying outcomes, $9.51 CPO, 4.76% invalid_estimate_rate\",\"ad_215 (arm_02, delivery_1999): $703.52 spend, 100 qualifying outcomes, $7.04 CPO, 5.97% invalid_estimate_rate\"],\"varied\":[\"device colorway / render presentation: matte black iPhone front-and-back render (ad_214) vs. white/silver iPhone front-and-back render (ad_215)\"],\"held_fixed\":[\"ad_copy ('Check your current phone model and condition for an eligible trade-in estimate.')\",\"cta ('Check trade-in value')\",\"audience (scope_1108 California Android owners 25-34 looking up eligible phones for trade-in on Facebook mobile feed iOS en-US)\",\"delivery dates\",\"offer\",\"destination\"],\"finding\":\"Counting only first_completed_eligible_trade_in_estimate (excluding 504 and 536 trade_in_estimate_started funnel events), ad_215 outperformed ad_214 ($7.04 vs. $9.51 CPO; 100 vs. 74 outcomes on $703.52 spend each) while both satisfied invalid_estimate_rate <= 8.0% (5.97% vs. 4.76%). However, ad_215 cannot run under this reservation because it uses an unapproved silver/white front-and-back render.\",\"decision_rule\":\"Launch ad_214 in scope_1108 ($155.00) and withhold ad_215 under ad-limit_904.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_214 control copy ('Check your current phone model and condition for an eligible trade-in estimate.')\",\"ad_214 isolated copy variant (trade-in credit toward iPhone 18 Pro)\"],\"varied\":[\"ad_copy (single isolated message change)\"],\"held_fixed\":[\"approved dark-device hero render (ad_214 at 00:00-00:00, matte black iPhone front-and-back with Apple logo and Dynamic Island)\",\"audience (scope_1108 California)\",\"placement (Facebook mobile feed)\",\"offer\",\"destination\",\"cta ('Check trade-in value')\"],\"finding\":null,\"decision_rule\":\"Promote the arm with lower cost_per_outcome on first_completed_eligible_trade_in_estimate if invalid_estimate_rate <= 8.0%. Because case_93's full $155.00 is allocated to today's live rollout (available_for_test_usd = $0.00), funding this test requires drawing from campaign_08's broader $390 testing allowance or a future tranche before the 2026-11-10 decision deadline.\",\"estimated_cost_usd\":null,\"available_for_test_usd\":0.0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_93\",\"detail\":\"Budget $155.00, objective cost_per_outcome on first_completed_eligible_trade_in_estimate, secondary rule invalid_estimate_rate <= 8.0%, as_of 2026-11-06, decision_deadline 2026-11-10.\"},{\"source_id\":\"campaign_08\",\"detail\":\"Campaign brief specifies total budget $780, testing allowance up to $390, and counting first completed eligible trade-in estimate.\"},{\"source_id\":\"scope_1108\",\"detail\":\"California Facebook mobile feed placement eligible=1, max_spend_usd=155.0.\"},{\"source_id\":\"scope_1109\",\"detail\":\"New York placement eligible=0, max_spend_usd=null (excluded from allocation).\"},{\"source_id\":\"ad-limit_903\",\"detail\":\"ad_214 cap $155.00 in scope_1108; clears the dark device hero render under this display inventory and excludes a silver-device front-and-back render.\"},{\"source_id\":\"ad-limit_904\",\"detail\":\"ad_215 cap $155.00 numerically, but reason states silver-device front-and-back render is not approved for this reservation.\"},{\"source_id\":\"ad_214\",\"detail\":\"Media inspection at 00:00-00:00 confirms matte black iPhone front-and-back render (2 smartphones, 1 Apple logo, triple-lens camera visor, Dynamic Island); copy 'Check your current phone model and condition for an eligible trade-in estimate.'; CTA 'Check trade-in value'.\"},{\"source_id\":\"ad_215\",\"detail\":\"Media inspection at 00:00-00:00 confirms white/silver iPhone front-and-back render (2 smartphones, triple-lens camera visor, Apple logo, Dynamic Island); same copy and CTA as ad_214, violating ad-limit_904.\"},{\"source_id\":\"ab-test_93\",\"detail\":\"Completed two-arm randomized pilot comparing ad_214 (arm_01) and ad_215 (arm_02) with audience, placement, offer, destination, copy, and CTA held fixed.\"},{\"source_id\":\"delivery_1998\",\"detail\":\"ad_214 pilot delivery: $703.52 spend.\"},{\"source_id\":\"delivery_1999\",\"detail\":\"ad_215 pilot delivery: $703.52 spend.\"},{\"source_id\":\"outcome-report_5262\",\"detail\":\"ad_214 confirmed qualifying outcomes: 74 first_completed_eligible_trade_in_estimate ($9.51 CPO).\"},{\"source_id\":\"outcome-report_5263\",\"detail\":\"ad_215 confirmed qualifying outcomes: 100 first_completed_eligible_trade_in_estimate ($7.04 CPO).\"},{\"source_id\":\"outcome-report_4197\",\"detail\":\"ad_214 funnel count: 504 trade_in_estimate_started (not counted as outcome).\"},{\"source_id\":\"outcome-report_4199\",\"detail\":\"ad_215 funnel count: 536 trade_in_estimate_started (not counted as outcome).\"},{\"source_id\":\"secondary-report_2062\",\"detail\":\"ad_214 confirmed invalid_estimate_rate: 24/504 = 4.76% (<= 8.0%, meets_limit=true).\"},{\"source_id\":\"secondary-report_2063\",\"detail\":\"ad_215 confirmed invalid_estimate_rate: 32/536 = 5.97% (<= 8.0%, meets_limit=true).\"}]",
+    "rationale": "Allocate the full $155.00 request budget to ad_214 in California (scope_1108), leaving $0.00 unallocated. Although ad_215 delivered a lower past CPO ($7.04 vs. $9.51) in ab-test_93 and both arms met invalid_estimate_rate <= 8.0% (5.97% vs. 4.76%), media inspection at 00:00-00:00 confirms ad_215 uses a white/silver front-and-back iPhone render, which is barred by ad-limit_904. Media inspection confirms ad_214 renders a matte-black iPhone front-and-back hero with Apple logo and Dynamic Island, satisfying ad-limit_903 despite its filename. New York (scope_1109) is ineligible (eligible=0). In ab-test_93, only the device colorway/render changed between arms while copy ('Check your current phone model and condition for an eligible trade-in estimate.') and CTA ('Check trade-in value') remained fixed. For the controlled follow-up test on rollout-ready ad_214, isolate ad_copy alone while holding the approved dark-device cue, audience, placement, offer, destination, and CTA fixed; since case_93's $155.00 is fully deployed today (available_for_test_usd = $0.00), separate funding from campaign_08's $390 testing allowance is required."
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "case_id": "case_390",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_529\", \"ad_id\": \"ad_118\", \"allocation_usd\": 75.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 8682,
+    "candidates_tokens": 1444,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 10126
+  },
+  "plan": {
+    "case_id": "case_390",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "spend_usd": 82.11,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_529"
+        },
+        "spend_usd": 82.11,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_390",
+        "detail": "Campaign requires at least 9 confirmed outcomes before funding unproven options."
+      },
+      {
+        "source_id": "ad-limit_107",
+        "detail": "Approved ceiling for ad_118 caps funding at $75.00."
+      },
+      {
+        "source_id": "outcome-report_2332",
+        "detail": "ad_118 achieved 11 confirmed qualifying outcomes meeting the threshold."
+      },
+      {
+        "source_id": "outcome-report_2333",
+        "detail": "ad_117 outcome status remains pending."
+      }
+    ],
+    "rationale": "We allocate the maximum permitted $75.00 to ad_118 under limit ad-limit_107 because it successfully generated 11 confirmed qualifying outcomes, satisfying the client requirement of at least 9 confirmed outcomes. ad_117 remains unfunded due to a pending outcome status. The remaining $75.00 of the requested $150.00 is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_390",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"allocation_usd\":75.0}]",
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"primary\":{\"name\":\"cost_per_outcome\",\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_390\",\"detail\":\"Campaign requires at least 9 confirmed outcomes before funding unproven options.\"},{\"source_id\":\"ad-limit_107\",\"detail\":\"Approved ceiling for ad_118 caps funding at $75.00.\"},{\"source_id\":\"outcome-report_2332\",\"detail\":\"ad_118 achieved 11 confirmed qualifying outcomes meeting the threshold.\"},{\"source_id\":\"outcome-report_2333\",\"detail\":\"ad_117 outcome status remains pending.\"}]",
+    "rationale": "We allocate the maximum permitted $75.00 to ad_118 under limit ad-limit_107 because it successfully generated 11 confirmed qualifying outcomes, satisfying the client requirement of at least 9 confirmed outcomes. ad_117 remains unfunded due to a pending outcome status. The remaining $75.00 of the requested $150.00 is left unallocated."
+  }
+}

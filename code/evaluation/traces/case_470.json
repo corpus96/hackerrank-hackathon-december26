@@ -1,0 +1,157 @@
+{
+  "case_id": "case_470",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_564\", \"ad_id\": \"ad_102\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 10614,
+    "candidates_tokens": 1308,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 11922
+  },
+  "plan": {
+    "case_id": "case_470",
+    "allocations": [],
+    "unallocated_budget_usd": 135.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_564"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_564"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_470",
+        "detail": "Case budget is $135.0"
+      },
+      {
+        "source_id": "scope_564",
+        "detail": "Los Angeles scope eligible for booking"
+      },
+      {
+        "source_id": "ad-limit_740",
+        "detail": "Ad 101 contribution is $5.85 per order"
+      },
+      {
+        "source_id": "ad-limit_742",
+        "detail": "Ad 102 contribution is $7.10 per order"
+      },
+      {
+        "source_id": "delivery_1173",
+        "detail": "Ad 101 historical cost per outcome $6.86"
+      },
+      {
+        "source_id": "delivery_1172",
+        "detail": "Ad 102 historical cost per outcome $9.15"
+      }
+    ],
+    "rationale": "Both reservation options yield negative net values when accounting for the $135 reservation price and per-order incentive costs. Ad 101 projects 28 outcomes with a net value of -$3.68, while Ad 102 projects 14 outcomes with a net value of -$50.72. Therefore, neither reservation is worth reserving, and the full $135 budget is left unallocated."
+  },
+  "csv_row": {
+    "case_id": "case_470",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 135,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":0.0,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":0.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_470\",\"detail\":\"Case budget is $135.0\"},{\"source_id\":\"scope_564\",\"detail\":\"Los Angeles scope eligible for booking\"},{\"source_id\":\"ad-limit_740\",\"detail\":\"Ad 101 contribution is $5.85 per order\"},{\"source_id\":\"ad-limit_742\",\"detail\":\"Ad 102 contribution is $7.10 per order\"},{\"source_id\":\"delivery_1173\",\"detail\":\"Ad 101 historical cost per outcome $6.86\"},{\"source_id\":\"delivery_1172\",\"detail\":\"Ad 102 historical cost per outcome $9.15\"}]",
+    "rationale": "Both reservation options yield negative net values when accounting for the $135 reservation price and per-order incentive costs. Ad 101 projects 28 outcomes with a net value of -$3.68, while Ad 102 projects 14 outcomes with a net value of -$50.72. Therefore, neither reservation is worth reserving, and the full $135 budget is left unallocated."
+  }
+}

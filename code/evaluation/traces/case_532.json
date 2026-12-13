@@ -1,0 +1,157 @@
+{
+  "case_id": "case_532",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1441\", \"ad_id\": \"ad_11\", \"allocation_usd\": 125.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 8620,
+    "candidates_tokens": 1330,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 9950
+  },
+  "plan": {
+    "case_id": "case_532",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "spend_usd": 1261.56,
+        "qualifying_outcomes": 240,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "value": 240.0,
+          "unit": "units",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.61,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "spend_usd": 1261.56,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "net_fulfilled_featured_apple_unit",
+          "value": 192.0,
+          "unit": "units",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_532",
+        "detail": "Case settings and budget parameters"
+      },
+      {
+        "source_id": "scope_1441",
+        "detail": "Eligible scope for Twin Cities mobile"
+      },
+      {
+        "source_id": "ad_11",
+        "detail": "AirPods Max 2 ad variant"
+      },
+      {
+        "source_id": "ad_09",
+        "detail": "Apple Watch Series 12 ad variant"
+      }
+    ],
+    "rationale": "Ad 11 delivers a higher net contribution per dollar ($25 contribution / $6.57 CPO = $3.81 per dollar) than Ad 09 ($18 contribution / $5.26 CPO = $3.42 per dollar). Both variants easily satisfy the secondary late gift fulfillment rate limit of <= 6.0%. Allocating the full $125 budget to Ad 11 maximizes net contribution."
+  },
+  "csv_row": {
+    "case_id": "case_532",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1441\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1441\"},\"spend_usd\":1261.56,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"value\":240.0,\"unit\":\"units\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.61,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1441\"},\"spend_usd\":1261.56,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_fulfilled_featured_apple_unit\",\"value\":192.0,\"unit\":\"units\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.85,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_532\",\"detail\":\"Case settings and budget parameters\"},{\"source_id\":\"scope_1441\",\"detail\":\"Eligible scope for Twin Cities mobile\"},{\"source_id\":\"ad_11\",\"detail\":\"AirPods Max 2 ad variant\"},{\"source_id\":\"ad_09\",\"detail\":\"Apple Watch Series 12 ad variant\"}]",
+    "rationale": "Ad 11 delivers a higher net contribution per dollar ($25 contribution / $6.57 CPO = $3.81 per dollar) than Ad 09 ($18 contribution / $5.26 CPO = $3.42 per dollar). Both variants easily satisfy the secondary late gift fulfillment rate limit of <= 6.0%. Allocating the full $125 budget to Ad 11 maximizes net contribution."
+  }
+}

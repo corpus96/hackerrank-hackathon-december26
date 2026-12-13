@@ -1,0 +1,161 @@
+{
+  "case_id": "case_477",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_568\", \"ad_id\": \"ad_13\", \"allocation_usd\": 57.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 10564,
+    "candidates_tokens": 1433,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 11997
+  },
+  "plan": {
+    "case_id": "case_477",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "allocation_usd": 57.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "spend_usd": 57.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.68,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "spend_usd": 0.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "scope_568",
+        "detail": "Seattle target market scope"
+      },
+      {
+        "source_id": "ad-limit_721",
+        "detail": "Signed indivisible booking for ad_13 at $57"
+      },
+      {
+        "source_id": "ad-limit_719",
+        "detail": "Signed indivisible booking for ad_12 at $116"
+      },
+      {
+        "source_id": "delivery_1178",
+        "detail": "Historical delivery performance for ad_13"
+      },
+      {
+        "source_id": "delivery_1179",
+        "detail": "Historical delivery performance for ad_12"
+      }
+    ],
+    "rationale": "Seattle has two fixed bookings (`ad_12` for $116 and `ad_13` for $57). Projecting outcomes by scaling historical delivery by quoted budget (`ad_13`: 57 / 1183.49 * 253 = 12; `ad_12`: 116 / 1183.49 * 187 = 18), `ad_12` exceeds the remaining $130 budget when combined. Booking `ad_13` for $57 fits the budget, meets the uninstall ceiling (7.89% <= 10%), and yields 12 confirmed outcomes."
+  },
+  "csv_row": {
+    "case_id": "case_477",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_568\"},\"allocation_usd\":57.0}]",
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_568\"},\"spend_usd\":57.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.68,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_568\"},\"spend_usd\":0.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_568\",\"detail\":\"Seattle target market scope\"},{\"source_id\":\"ad-limit_721\",\"detail\":\"Signed indivisible booking for ad_13 at $57\"},{\"source_id\":\"ad-limit_719\",\"detail\":\"Signed indivisible booking for ad_12 at $116\"},{\"source_id\":\"delivery_1178\",\"detail\":\"Historical delivery performance for ad_13\"},{\"source_id\":\"delivery_1179\",\"detail\":\"Historical delivery performance for ad_12\"}]",
+    "rationale": "Seattle has two fixed bookings (`ad_12` for $116 and `ad_13` for $57). Projecting outcomes by scaling historical delivery by quoted budget (`ad_13`: 57 / 1183.49 * 253 = 12; `ad_12`: 116 / 1183.49 * 187 = 18), `ad_12` exceeds the remaining $130 budget when combined. Booking `ad_13` for $57 fits the budget, meets the uninstall ceiling (7.89% <= 10%), and yields 12 confirmed outcomes."
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "case_id": "case_89",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_33"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_153"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_154\", \"ad_id\": \"ad_33\", \"allocation_usd\": 150.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 26338,
+    "candidates_tokens": 3731,
+    "thoughts_tokens": 2755,
+    "cached_tokens": 5803,
+    "total_tokens": 32824
+  },
+  "plan": {
+    "case_id": "case_89",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.74,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": null,
+          "unit": "%",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_155"
+        },
+        "spend_usd": 583.26,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 9.32,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "opening_copy_line",
+        "proposed_change": "Do not apply the opening copy edit ('Check your iPhone model before choosing a Stack Leatherette color.') before the 2026-05-18 decision deadline; hold until eligible_case_return_rate settles on 2026-05-19 and meets <= 10.0%.",
+        "reference": "secondary-report_655 settles_on 2026-05-19",
+        "reason": "Primary CPO improved from $8.17 to $4.97, but return rate is pending as of 2026-05-16 and settles after the 2026-05-18 deadline.",
+        "source_id": "ad_153"
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "element": "active_mumbai_creative",
+        "proposed_change": "Keep running control copy ('Find the Stack Leatherette case for your phone model and pick the colour that suits you.') for the next Mumbai flight.",
+        "reference": "confirmed return rate 8.74% (54/618) <= 10.0%",
+        "reason": "Only eligible Mumbai creative with both confirmed retained eligible case orders and confirmed return rate compliance as of 2026-05-16.",
+        "source_id": "ad_33"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_89",
+        "arms": [
+          "ad_33",
+          "ad_153"
+        ],
+        "varied": [
+          "Added opening copy line in ad_153: 'Check your iPhone model before choosing a Stack Leatherette color.'"
+        ],
+        "held_fixed": [
+          "Mumbai audience (iPhone owners browsing Stack Leatherette colors)",
+          "Instagram feed placement",
+          "2026-05-04 delivery date",
+          "Carousel media assets",
+          "Offer and base body copy",
+          "No CTA label",
+          "Spend ($686.16 per arm)."
+        ],
+        "finding": "ad_153 achieved 138 retained eligible orders ($4.97 CPO) vs. ad_33's 84 ($8.17 CPO), but ad_153's eligible_case_return_rate (denominator 522, numerator pending) is still pending as of 2026-05-16 and settles on 2026-05-19.",
+        "decision_rule": "Cannot deploy ad_153 before the 2026-05-18 decision deadline because secondary-report_655 settles on 2026-05-19; promote ad_153 only if settled return rate <= 10.0%.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": false
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_89",
+        "detail": "as_of 2026-05-16, decision_deadline 2026-05-18, budget $150.00, objective cost_per_outcome for retained_eligible_stack_case_order, guardrail eligible_case_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "campaign_07",
+        "detail": "DailyObjects Stack Leatherette campaign counting paid, fulfilled eligible orders after cancellations and returns settle."
+      },
+      {
+        "source_id": "scope_154",
+        "detail": "Mumbai Instagram feed iOS mobile 25-34 scope is eligible (eligible=1, max_spend_usd=150.0)."
+      },
+      {
+        "source_id": "scope_155",
+        "detail": "Delhi NCR scope is ineligible (eligible=0, max_spend_usd=null) and cannot receive budget despite ad_34 CPO of $3.47."
+      },
+      {
+        "source_id": "ab-test_89",
+        "detail": "Randomized Mumbai test on 2026-05-04 comparing control ad_33 against treatment ad_153 with $686.16 spend per arm."
+      },
+      {
+        "source_id": "ad_33",
+        "detail": "Control creative with base copy and no CTA."
+      },
+      {
+        "source_id": "delivery_564",
+        "detail": "Mumbai control delivery with $686.16 spend."
+      },
+      {
+        "source_id": "outcome-report_1184",
+        "detail": "Confirmed 84 retained_eligible_stack_case_order outcomes for ad_33 ($8.17 CPO)."
+      },
+      {
+        "source_id": "outcome-report_1183",
+        "detail": "Funnel count of 839 case_order_placed events for ad_33 (not used for allocation)."
+      },
+      {
+        "source_id": "secondary-report_654",
+        "detail": "Confirmed ad_33 eligible_case_return_rate of 8.74% (54/618) <= 10.0% (meets_limit=true)."
+      },
+      {
+        "source_id": "ad_153",
+        "detail": "Treatment creative adding opening line 'Check your iPhone model before choosing a Stack Leatherette color.'"
+      },
+      {
+        "source_id": "delivery_565",
+        "detail": "Mumbai treatment delivery with $686.16 spend."
+      },
+      {
+        "source_id": "outcome-report_1186",
+        "detail": "Confirmed 138 retained_eligible_stack_case_order outcomes for ad_153 ($4.97 CPO)."
+      },
+      {
+        "source_id": "outcome-report_1185",
+        "detail": "Funnel count of 814 case_order_placed events for ad_153 (not used for allocation)."
+      },
+      {
+        "source_id": "secondary-report_655",
+        "detail": "Pending eligible_case_return_rate for ad_153 (denominator 522, numerator pending as of 2026-05-16); settles_on 2026-05-19, after the 2026-05-18 deadline."
+      }
+    ],
+    "rationale": "No, the team cannot apply the proposed creative edit (ad_153) in Mumbai before the next flight. In A/B test ab-test_89, ad_153 improved confirmed retained eligible orders to 138 ($4.97 CPO) versus control ad_33 at 84 ($8.17 CPO), but ad_153's required secondary guardrail (eligible_case_return_rate <= 10.0%) is still pending as of 2026-05-16 (secondary-report_655) and does not settle until 2026-05-19, which is after the 2026-05-18 decision deadline. Because placements with pending guardrails cannot be funded and Delhi NCR (scope_155, ad_34) is ineligible (eligible=0), allocate the full $150.00 Mumbai (scope_154) budget to confirmed control ad_33 (8.74% return rate <= 10.0%, $8.17 CPO), leaving $0.00 unallocated. Re-evaluate ad_153 for future flights once secondary-report_655 settles on 2026-05-19."
+  },
+  "csv_row": {
+    "case_id": "case_89",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"allocation_usd\":150.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.74,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_153\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"unit\":\"%\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10.0}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_155\"},\"spend_usd\":583.26,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":9.32,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_153\",\"element\":\"opening_copy_line\",\"proposed_change\":\"Do not apply the opening copy edit ('Check your iPhone model before choosing a Stack Leatherette color.') before the 2026-05-18 decision deadline; hold until eligible_case_return_rate settles on 2026-05-19 and meets <= 10.0%.\",\"reference\":\"secondary-report_655 settles_on 2026-05-19\",\"reason\":\"Primary CPO improved from $8.17 to $4.97, but return rate is pending as of 2026-05-16 and settles after the 2026-05-18 deadline.\",\"source_id\":\"ad_153\"},{\"ad_variant_id\":\"ad_33\",\"element\":\"active_mumbai_creative\",\"proposed_change\":\"Keep running control copy ('Find the Stack Leatherette case for your phone model and pick the colour that suits you.') for the next Mumbai flight.\",\"reference\":\"confirmed return rate 8.74% (54/618) <= 10.0%\",\"reason\":\"Only eligible Mumbai creative with both confirmed retained eligible case orders and confirmed return rate compliance as of 2026-05-16.\",\"source_id\":\"ad_33\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_89\",\"arms\":[\"ad_33\",\"ad_153\"],\"varied\":[\"Added opening copy line in ad_153: 'Check your iPhone model before choosing a Stack Leatherette color.'\"],\"held_fixed\":[\"Mumbai audience (iPhone owners browsing Stack Leatherette colors)\",\"Instagram feed placement\",\"2026-05-04 delivery date\",\"Carousel media assets\",\"Offer and base body copy\",\"No CTA label\",\"Spend ($686.16 per arm).\"],\"finding\":\"ad_153 achieved 138 retained eligible orders ($4.97 CPO) vs. ad_33's 84 ($8.17 CPO), but ad_153's eligible_case_return_rate (denominator 522, numerator pending) is still pending as of 2026-05-16 and settles on 2026-05-19.\",\"decision_rule\":\"Cannot deploy ad_153 before the 2026-05-18 decision deadline because secondary-report_655 settles on 2026-05-19; promote ad_153 only if settled return rate <= 10.0%.\",\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_89\",\"detail\":\"as_of 2026-05-16, decision_deadline 2026-05-18, budget $150.00, objective cost_per_outcome for retained_eligible_stack_case_order, guardrail eligible_case_return_rate <= 10.0%.\"},{\"source_id\":\"campaign_07\",\"detail\":\"DailyObjects Stack Leatherette campaign counting paid, fulfilled eligible orders after cancellations and returns settle.\"},{\"source_id\":\"scope_154\",\"detail\":\"Mumbai Instagram feed iOS mobile 25-34 scope is eligible (eligible=1, max_spend_usd=150.0).\"},{\"source_id\":\"scope_155\",\"detail\":\"Delhi NCR scope is ineligible (eligible=0, max_spend_usd=null) and cannot receive budget despite ad_34 CPO of $3.47.\"},{\"source_id\":\"ab-test_89\",\"detail\":\"Randomized Mumbai test on 2026-05-04 comparing control ad_33 against treatment ad_153 with $686.16 spend per arm.\"},{\"source_id\":\"ad_33\",\"detail\":\"Control creative with base copy and no CTA.\"},{\"source_id\":\"delivery_564\",\"detail\":\"Mumbai control delivery with $686.16 spend.\"},{\"source_id\":\"outcome-report_1184\",\"detail\":\"Confirmed 84 retained_eligible_stack_case_order outcomes for ad_33 ($8.17 CPO).\"},{\"source_id\":\"outcome-report_1183\",\"detail\":\"Funnel count of 839 case_order_placed events for ad_33 (not used for allocation).\"},{\"source_id\":\"secondary-report_654\",\"detail\":\"Confirmed ad_33 eligible_case_return_rate of 8.74% (54/618) <= 10.0% (meets_limit=true).\"},{\"source_id\":\"ad_153\",\"detail\":\"Treatment creative adding opening line 'Check your iPhone model before choosing a Stack Leatherette color.'\"},{\"source_id\":\"delivery_565\",\"detail\":\"Mumbai treatment delivery with $686.16 spend.\"},{\"source_id\":\"outcome-report_1186\",\"detail\":\"Confirmed 138 retained_eligible_stack_case_order outcomes for ad_153 ($4.97 CPO).\"},{\"source_id\":\"outcome-report_1185\",\"detail\":\"Funnel count of 814 case_order_placed events for ad_153 (not used for allocation).\"},{\"source_id\":\"secondary-report_655\",\"detail\":\"Pending eligible_case_return_rate for ad_153 (denominator 522, numerator pending as of 2026-05-16); settles_on 2026-05-19, after the 2026-05-18 deadline.\"}]",
+    "rationale": "No, the team cannot apply the proposed creative edit (ad_153) in Mumbai before the next flight. In A/B test ab-test_89, ad_153 improved confirmed retained eligible orders to 138 ($4.97 CPO) versus control ad_33 at 84 ($8.17 CPO), but ad_153's required secondary guardrail (eligible_case_return_rate <= 10.0%) is still pending as of 2026-05-16 (secondary-report_655) and does not settle until 2026-05-19, which is after the 2026-05-18 decision deadline. Because placements with pending guardrails cannot be funded and Delhi NCR (scope_155, ad_34) is ineligible (eligible=0), allocate the full $150.00 Mumbai (scope_154) budget to confirmed control ad_33 (8.74% return rate <= 10.0%, $8.17 CPO), leaving $0.00 unallocated. Re-evaluate ad_153 for future flights once secondary-report_655 settles on 2026-05-19."
+  }
+}

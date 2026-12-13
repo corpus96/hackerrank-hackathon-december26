@@ -1,0 +1,411 @@
+{
+  "case_id": "case_86",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_208"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_209"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_1995"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_1996"
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1106\", \"ad_id\": \"ad_208\", \"allocation_usd\": 160.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "error": "TOOL_BUDGET_EXCEEDED: max 8 tool calls reached; finalize now."
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 37025,
+    "candidates_tokens": 7279,
+    "thoughts_tokens": 7693,
+    "cached_tokens": 10233,
+    "total_tokens": 51997
+  },
+  "plan": {
+    "case_id": "case_86",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_130",
+        "scope": {
+          "scope_id": "scope_1107"
+        },
+        "spend_usd": 835.44,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.19,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "delivered_opening_and_approved_package",
+        "proposed_change": "Deploy ad_208 as delivered for the Northeast commuter-story placement with zero edits.",
+        "reference": "00:00-00:01 blonde woman holding a Hershey's chocolate bar on a subway train; 00:01-00:03 close-up taking a bite; delivered playback 00:00-00:03.1; copy 'Check which featured HERSHEY’S Creme Bars are available at a participating retailer.'; CTA 'Shop Now'; 00:11-00:14 on-screen text 'NEW HERSHEY'S Creme Bars'.",
+        "reason": "Satisfies ad-limit_867 commuter-story requirement (train rider visibly holding the bar in the delivered opening) and outperformed ad_209 on cost per retained order ($7.84 vs $10.55) and substitution rate (6.52% vs 7.41%).",
+        "source_id": "ad_208"
+      },
+      {
+        "ad_variant_id": "ad_208",
+        "element": "video_duration_edit",
+        "proposed_change": "Test a 6s cut of ad_208 that keeps the exact 00:00-00:03 train-rider holding and biting opening and cuts to the 00:11-00:14 two-bar end card, against the 15s ad_208 control.",
+        "reference": "Keep 00:00-00:03 blonde train rider opening cue, copy 'Check which featured HERSHEY’S Creme Bars are available at a participating retailer.', CTA 'Shop Now', and end-card text 'NEW HERSHEY'S Creme Bars' fixed.",
+        "reason": "Isolates video length (15s vs 6s) without changing the required train-rider opening cue, audience, placement, offer, destination, or CTA, resolving the confounded comparison in ab-test_86.",
+        "source_id": "ab-test_86"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_86",
+        "arms": [
+          "arm_02 (ad_208 / delivery_1995)",
+          "arm_01 (ad_209 / delivery_1996)"
+        ],
+        "varied": [
+          "video cut length (15s creme-bars-15s-1419606686685883.mp4 vs 6s creme-bars-6s-1071196952278470.mp4)",
+          "opening visual and flavor presentation (00:00-00:03 blonde train rider holding and biting a chocolate bar on a subway train vs 00:00-00:03 isolated hand switching between Salted Caramel and Affogato Creme bars against a blurred subway background)"
+        ],
+        "held_fixed": [
+          "scope_1106 eligible randomized audience (US Northeast mobile iOS 55+)",
+          "youtube_in_feed placement and delivery dates",
+          "offer and destination",
+          "ad copy ('Check which featured HERSHEY’S Creme Bars are available at a participating retailer.')",
+          "CTA ('Shop Now')",
+          "on-screen brand text ('NEW HERSHEY'S Creme Bars')"
+        ],
+        "finding": "arm_02 (ad_208) achieved 101 retained orders at $7.84 cost per retained order and 6.52% substitution rate (24/368) vs arm_01 (ad_209) with 75 retained orders at $10.55 CPO and 7.41% substitution rate (32/432), even though ad_209 had more initial funnel orders (432 vs 368). Because both duration and opening visual changed together, ab-test_86 supports rolling out the full ad_208 package but does not isolate which single element drove the lift.",
+        "decision_rule": "Adopt ad_208 for today's Northeast placement because it meets ad-limit_867's train-rider opening requirement, satisfies featured_bar_substitution_rate <= 10.0%, and delivers lower cost per retained order ($7.84 vs $10.55).",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_208_15s_control",
+          "ad_208_6s_train_rider_opening_cut"
+        ],
+        "varied": [
+          "video duration (15s full cut vs 6s cut keeping the 00:00-00:03 train-rider holding/biting opening and 00:11-00:14 two-bar end card)"
+        ],
+        "held_fixed": [
+          "approved opening cue (00:00-00:03 blonde train rider holding and biting the bar on the subway train)",
+          "audience (scope_1106: US Northeast mobile iOS 55+)",
+          "placement (youtube_in_feed)",
+          "offer and destination",
+          "ad copy ('Check which featured HERSHEY’S Creme Bars are available at a participating retailer.')",
+          "CTA ('Shop Now')"
+        ],
+        "finding": null,
+        "decision_rule": "Run only with external campaign_27 testing allowance (up to $310.00 of the $620.00 total budget) before the 2026-05-11 decision deadline; promote the 6s cut only if it maintains the compliant opening cue, satisfies featured_bar_substitution_rate <= 10.0%, and beats ad_208 15s on cost per retained_order_with_featured_creme_bar.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": 0.0,
+        "fits_budget": null,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_86",
+        "detail": "Budget $160.00, as_of 2026-05-07, decision_deadline 2026-05-11, objective cost_per_outcome on retained_order_with_featured_creme_bar, secondary rule featured_bar_substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "campaign_27",
+        "detail": "Campaign brief specifies $620.00 total budget, up to $310.00 testing allowance, and qualifying outcome as paid fulfilled orders retaining at least one featured Creme Bar after returns and substitutions."
+      },
+      {
+        "source_id": "scope_1106",
+        "detail": "Eligible US Northeast YouTube in-feed mobile iOS 55+ scope with max_spend_usd $160.00."
+      },
+      {
+        "source_id": "scope_1107",
+        "detail": "US Midwest Android 55+ scope is ineligible (eligible=0, max_spend_usd=null) and excluded from allocation."
+      },
+      {
+        "source_id": "ad-limit_867",
+        "detail": "Active cap $160.00 on ad_208 in scope_1106; commuter-story placement requires train rider visibly holding the bar in the footage that actually played."
+      },
+      {
+        "source_id": "ad-limit_868",
+        "detail": "Active rule on ad_209 in scope_1106 states an isolated pack shot cannot fill this reservation based on the footage that actually played."
+      },
+      {
+        "source_id": "ab-test_86",
+        "detail": "Randomized pilot comparing arm_02 (ad_208, delivery_1995) vs arm_01 (ad_209, delivery_1996) at $791.44 spend each with audience, placement, dates, offer, and destination held fixed."
+      },
+      {
+        "source_id": "ad_208",
+        "detail": "15s video; 00:00-00:01 blonde woman holding a Hershey's bar on a subway train, 00:01-00:03 taking a bite, 00:11-00:14 two hands holding two bars with 'NEW HERSHEY'S Creme Bars'; copy 'Check which featured HERSHEY’S Creme Bars are available at a participating retailer.'; CTA 'Shop Now'."
+      },
+      {
+        "source_id": "ad_209",
+        "detail": "6s video; 00:00-00:01 hand holds Salted Caramel bar against blurred subway background, 00:01-00:02 switches to Affogato bar, 00:02-00:03 points upward with Affogato bar; three women dance only at 00:03-00:05."
+      },
+      {
+        "source_id": "delivery_1995",
+        "detail": "Delivered ad_208 playback: $791.44 spend, 101 retained orders ($7.84 CPO), 6.52% substitution rate (24/368)."
+      },
+      {
+        "source_id": "delivery_1996",
+        "detail": "Delivered ad_209 playback: $791.44 spend, 75 retained orders ($10.55 CPO), 7.41% substitution rate (32/432)."
+      },
+      {
+        "source_id": "video-segment_606",
+        "detail": "delivery_1995 00:00-00:01 segment played: 15,070 starts, 11,905 ends, 47 CTA clicks (0.31 per 100 starts), showing train rider holding bar."
+      },
+      {
+        "source_id": "video-segment_607",
+        "detail": "delivery_1995 00:01-00:02.2 segment played: 11,905 starts, 9,343 ends, 79 CTA clicks (0.66 per 100 starts), showing train rider biting bar."
+      },
+      {
+        "source_id": "video-segment_608",
+        "detail": "delivery_1995 00:02.2-00:03.1 segment played: 9,343 starts, 8,288 ends, 63 CTA clicks (0.67 per 100 starts)."
+      },
+      {
+        "source_id": "video-segment_603",
+        "detail": "delivery_1996 00:00-00:01 segment played: 15,685 starts, 12,391 ends, 61 CTA clicks (0.39 per 100 starts), showing isolated hand holding Salted Caramel bar."
+      },
+      {
+        "source_id": "video-segment_604",
+        "detail": "delivery_1996 00:01-00:02.2 segment played: 12,391 starts, 9,724 ends, 102 CTA clicks (0.82 per 100 starts), showing hand switching to Affogato bar."
+      },
+      {
+        "source_id": "video-segment_605",
+        "detail": "delivery_1996 00:02.2-00:03.1 segment played: 9,724 starts, 8,626 ends, 82 CTA clicks (0.84 per 100 starts), showing hand pointing upward with Affogato bar."
+      },
+      {
+        "source_id": "outcome-report_5250",
+        "detail": "Confirmed 101 retained_order_with_featured_creme_bar outcomes for ad_208 (delivery_1995)."
+      },
+      {
+        "source_id": "outcome-report_5251",
+        "detail": "Confirmed 75 retained_order_with_featured_creme_bar outcomes for ad_209 (delivery_1996)."
+      },
+      {
+        "source_id": "outcome-report_4191",
+        "detail": "Funnel count of 368 featured_bar_order_placed events for delivery_1995 (not qualifying outcome)."
+      },
+      {
+        "source_id": "outcome-report_4193",
+        "detail": "Funnel count of 432 featured_bar_order_placed events for delivery_1996 (not qualifying outcome)."
+      },
+      {
+        "source_id": "secondary-report_2059",
+        "detail": "Confirmed 6.52% featured_bar_substitution_rate (24/368) for delivery_1995, meeting <= 10.0% limit."
+      },
+      {
+        "source_id": "secondary-report_2060",
+        "detail": "Confirmed 7.41% featured_bar_substitution_rate (32/432) for delivery_1996, meeting <= 10.0% limit."
+      },
+      {
+        "source_id": "ad_130",
+        "detail": "Midwest delivery_1997 creative in ineligible scope_1107; excluded from Northeast allocation."
+      },
+      {
+        "source_id": "delivery_1997",
+        "detail": "Ineligible Midwest delivery ($835.44 spend, 168 outcomes, $4.97 CPO) in scope_1107."
+      },
+      {
+        "source_id": "outcome-report_4196",
+        "detail": "168 retained_order_with_featured_creme_bar outcomes for ineligible delivery_1997."
+      },
+      {
+        "source_id": "outcome-report_4195",
+        "detail": "1,112 featured_bar_order_placed funnel events for ineligible delivery_1997."
+      },
+      {
+        "source_id": "secondary-report_2061",
+        "detail": "7.19% featured_bar_substitution_rate (80/1,112) for ineligible delivery_1997."
+      }
+    ],
+    "rationale": "Allocate all $160.00 ($0.00 unallocated) in case_86 to ad_208 in eligible Northeast scope_1106 (scope_1107 is ineligible with eligible=0). In delivered playback (00:00-00:03.1 via video-segment_606, video-segment_607, video-segment_608), ad_208 opens at 00:00-00:01 with a blonde woman holding a Hershey's chocolate bar on a subway train and taking a bite at 00:01-00:03, paired with copy 'Check which featured HERSHEY’S Creme Bars are available at a participating retailer.', CTA 'Shop Now', and 00:11-00:14 text 'NEW HERSHEY'S Creme Bars'. This satisfies ad-limit_867's commuter-story rule, whereas ad_209's played opening (00:00-00:03.1 via video-segment_603, video-segment_604, video-segment_605) shows only an isolated hand switching between Salted Caramel and Affogato bars against a blurred background (three women dancing appear only at 00:03-00:05), violating ad-limit_868. In completed test ab-test_86 ($791.44 spend per arm), counting only confirmed retained orders (retained_order_with_featured_creme_bar) rather than funnel orders placed (featured_bar_order_placed), ad_208 delivered 101 retained orders at $7.84 CPO and a 6.52% substitution rate (24/368 <= 10.0%) versus ad_209's 75 retained orders at $10.55 CPO and 7.41% substitution rate (32/432). Because ab-test_86 simultaneously changed video length (15s vs 6s) and opening visual/flavor presentation while holding copy, CTA, audience, placement, offer, and destination fixed, it supports rolling out the full ad_208 package today but does not isolate length vs opening cue. Next, test 15s ad_208 against a 6s cut that retains the exact 00:00-00:03 train-rider opening and 00:11-00:14 end card while keeping cue, audience, placement, offer, destination, copy, and CTA fixed (funded from campaign_27's $310.00 testing allowance since $0.00 remains unallocated in case_86)."
+  },
+  "csv_row": {
+    "case_id": "case_86",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1106\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1106\"},\"spend_usd\":791.44,\"qualifying_outcomes\":101,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.52,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_209\",\"scope\":{\"scope_id\":\"scope_1106\"},\"spend_usd\":791.44,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.41,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_130\",\"scope\":{\"scope_id\":\"scope_1107\"},\"spend_usd\":835.44,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.19,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_208\",\"element\":\"delivered_opening_and_approved_package\",\"proposed_change\":\"Deploy ad_208 as delivered for the Northeast commuter-story placement with zero edits.\",\"reference\":\"00:00-00:01 blonde woman holding a Hershey's chocolate bar on a subway train; 00:01-00:03 close-up taking a bite; delivered playback 00:00-00:03.1; copy 'Check which featured HERSHEY’S Creme Bars are available at a participating retailer.'; CTA 'Shop Now'; 00:11-00:14 on-screen text 'NEW HERSHEY'S Creme Bars'.\",\"reason\":\"Satisfies ad-limit_867 commuter-story requirement (train rider visibly holding the bar in the delivered opening) and outperformed ad_209 on cost per retained order ($7.84 vs $10.55) and substitution rate (6.52% vs 7.41%).\",\"source_id\":\"ad_208\"},{\"ad_variant_id\":\"ad_208\",\"element\":\"video_duration_edit\",\"proposed_change\":\"Test a 6s cut of ad_208 that keeps the exact 00:00-00:03 train-rider holding and biting opening and cuts to the 00:11-00:14 two-bar end card, against the 15s ad_208 control.\",\"reference\":\"Keep 00:00-00:03 blonde train rider opening cue, copy 'Check which featured HERSHEY’S Creme Bars are available at a participating retailer.', CTA 'Shop Now', and end-card text 'NEW HERSHEY'S Creme Bars' fixed.\",\"reason\":\"Isolates video length (15s vs 6s) without changing the required train-rider opening cue, audience, placement, offer, destination, or CTA, resolving the confounded comparison in ab-test_86.\",\"source_id\":\"ab-test_86\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_86\",\"arms\":[\"arm_02 (ad_208 / delivery_1995)\",\"arm_01 (ad_209 / delivery_1996)\"],\"varied\":[\"video cut length (15s creme-bars-15s-1419606686685883.mp4 vs 6s creme-bars-6s-1071196952278470.mp4)\",\"opening visual and flavor presentation (00:00-00:03 blonde train rider holding and biting a chocolate bar on a subway train vs 00:00-00:03 isolated hand switching between Salted Caramel and Affogato Creme bars against a blurred subway background)\"],\"held_fixed\":[\"scope_1106 eligible randomized audience (US Northeast mobile iOS 55+)\",\"youtube_in_feed placement and delivery dates\",\"offer and destination\",\"ad copy ('Check which featured HERSHEY’S Creme Bars are available at a participating retailer.')\",\"CTA ('Shop Now')\",\"on-screen brand text ('NEW HERSHEY'S Creme Bars')\"],\"finding\":\"arm_02 (ad_208) achieved 101 retained orders at $7.84 cost per retained order and 6.52% substitution rate (24/368) vs arm_01 (ad_209) with 75 retained orders at $10.55 CPO and 7.41% substitution rate (32/432), even though ad_209 had more initial funnel orders (432 vs 368). Because both duration and opening visual changed together, ab-test_86 supports rolling out the full ad_208 package but does not isolate which single element drove the lift.\",\"decision_rule\":\"Adopt ad_208 for today's Northeast placement because it meets ad-limit_867's train-rider opening requirement, satisfies featured_bar_substitution_rate <= 10.0%, and delivers lower cost per retained order ($7.84 vs $10.55).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_208_15s_control\",\"ad_208_6s_train_rider_opening_cut\"],\"varied\":[\"video duration (15s full cut vs 6s cut keeping the 00:00-00:03 train-rider holding/biting opening and 00:11-00:14 two-bar end card)\"],\"held_fixed\":[\"approved opening cue (00:00-00:03 blonde train rider holding and biting the bar on the subway train)\",\"audience (scope_1106: US Northeast mobile iOS 55+)\",\"placement (youtube_in_feed)\",\"offer and destination\",\"ad copy ('Check which featured HERSHEY’S Creme Bars are available at a participating retailer.')\",\"CTA ('Shop Now')\"],\"finding\":null,\"decision_rule\":\"Run only with external campaign_27 testing allowance (up to $310.00 of the $620.00 total budget) before the 2026-05-11 decision deadline; promote the 6s cut only if it maintains the compliant opening cue, satisfies featured_bar_substitution_rate <= 10.0%, and beats ad_208 15s on cost per retained_order_with_featured_creme_bar.\",\"estimated_cost_usd\":null,\"available_for_test_usd\":0.0,\"fits_budget\":null,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_86\",\"detail\":\"Budget $160.00, as_of 2026-05-07, decision_deadline 2026-05-11, objective cost_per_outcome on retained_order_with_featured_creme_bar, secondary rule featured_bar_substitution_rate <= 10.0%.\"},{\"source_id\":\"campaign_27\",\"detail\":\"Campaign brief specifies $620.00 total budget, up to $310.00 testing allowance, and qualifying outcome as paid fulfilled orders retaining at least one featured Creme Bar after returns and substitutions.\"},{\"source_id\":\"scope_1106\",\"detail\":\"Eligible US Northeast YouTube in-feed mobile iOS 55+ scope with max_spend_usd $160.00.\"},{\"source_id\":\"scope_1107\",\"detail\":\"US Midwest Android 55+ scope is ineligible (eligible=0, max_spend_usd=null) and excluded from allocation.\"},{\"source_id\":\"ad-limit_867\",\"detail\":\"Active cap $160.00 on ad_208 in scope_1106; commuter-story placement requires train rider visibly holding the bar in the footage that actually played.\"},{\"source_id\":\"ad-limit_868\",\"detail\":\"Active rule on ad_209 in scope_1106 states an isolated pack shot cannot fill this reservation based on the footage that actually played.\"},{\"source_id\":\"ab-test_86\",\"detail\":\"Randomized pilot comparing arm_02 (ad_208, delivery_1995) vs arm_01 (ad_209, delivery_1996) at $791.44 spend each with audience, placement, dates, offer, and destination held fixed.\"},{\"source_id\":\"ad_208\",\"detail\":\"15s video; 00:00-00:01 blonde woman holding a Hershey's bar on a subway train, 00:01-00:03 taking a bite, 00:11-00:14 two hands holding two bars with 'NEW HERSHEY'S Creme Bars'; copy 'Check which featured HERSHEY’S Creme Bars are available at a participating retailer.'; CTA 'Shop Now'.\"},{\"source_id\":\"ad_209\",\"detail\":\"6s video; 00:00-00:01 hand holds Salted Caramel bar against blurred subway background, 00:01-00:02 switches to Affogato bar, 00:02-00:03 points upward with Affogato bar; three women dance only at 00:03-00:05.\"},{\"source_id\":\"delivery_1995\",\"detail\":\"Delivered ad_208 playback: $791.44 spend, 101 retained orders ($7.84 CPO), 6.52% substitution rate (24/368).\"},{\"source_id\":\"delivery_1996\",\"detail\":\"Delivered ad_209 playback: $791.44 spend, 75 retained orders ($10.55 CPO), 7.41% substitution rate (32/432).\"},{\"source_id\":\"video-segment_606\",\"detail\":\"delivery_1995 00:00-00:01 segment played: 15,070 starts, 11,905 ends, 47 CTA clicks (0.31 per 100 starts), showing train rider holding bar.\"},{\"source_id\":\"video-segment_607\",\"detail\":\"delivery_1995 00:01-00:02.2 segment played: 11,905 starts, 9,343 ends, 79 CTA clicks (0.66 per 100 starts), showing train rider biting bar.\"},{\"source_id\":\"video-segment_608\",\"detail\":\"delivery_1995 00:02.2-00:03.1 segment played: 9,343 starts, 8,288 ends, 63 CTA clicks (0.67 per 100 starts).\"},{\"source_id\":\"video-segment_603\",\"detail\":\"delivery_1996 00:00-00:01 segment played: 15,685 starts, 12,391 ends, 61 CTA clicks (0.39 per 100 starts), showing isolated hand holding Salted Caramel bar.\"},{\"source_id\":\"video-segment_604\",\"detail\":\"delivery_1996 00:01-00:02.2 segment played: 12,391 starts, 9,724 ends, 102 CTA clicks (0.82 per 100 starts), showing hand switching to Affogato bar.\"},{\"source_id\":\"video-segment_605\",\"detail\":\"delivery_1996 00:02.2-00:03.1 segment played: 9,724 starts, 8,626 ends, 82 CTA clicks (0.84 per 100 starts), showing hand pointing upward with Affogato bar.\"},{\"source_id\":\"outcome-report_5250\",\"detail\":\"Confirmed 101 retained_order_with_featured_creme_bar outcomes for ad_208 (delivery_1995).\"},{\"source_id\":\"outcome-report_5251\",\"detail\":\"Confirmed 75 retained_order_with_featured_creme_bar outcomes for ad_209 (delivery_1996).\"},{\"source_id\":\"outcome-report_4191\",\"detail\":\"Funnel count of 368 featured_bar_order_placed events for delivery_1995 (not qualifying outcome).\"},{\"source_id\":\"outcome-report_4193\",\"detail\":\"Funnel count of 432 featured_bar_order_placed events for delivery_1996 (not qualifying outcome).\"},{\"source_id\":\"secondary-report_2059\",\"detail\":\"Confirmed 6.52% featured_bar_substitution_rate (24/368) for delivery_1995, meeting <= 10.0% limit.\"},{\"source_id\":\"secondary-report_2060\",\"detail\":\"Confirmed 7.41% featured_bar_substitution_rate (32/432) for delivery_1996, meeting <= 10.0% limit.\"},{\"source_id\":\"ad_130\",\"detail\":\"Midwest delivery_1997 creative in ineligible scope_1107; excluded from Northeast allocation.\"},{\"source_id\":\"delivery_1997\",\"detail\":\"Ineligible Midwest delivery ($835.44 spend, 168 outcomes, $4.97 CPO) in scope_1107.\"},{\"source_id\":\"outcome-report_4196\",\"detail\":\"168 retained_order_with_featured_creme_bar outcomes for ineligible delivery_1997.\"},{\"source_id\":\"outcome-report_4195\",\"detail\":\"1,112 featured_bar_order_placed funnel events for ineligible delivery_1997.\"},{\"source_id\":\"secondary-report_2061\",\"detail\":\"7.19% featured_bar_substitution_rate (80/1,112) for ineligible delivery_1997.\"}]",
+    "rationale": "Allocate all $160.00 ($0.00 unallocated) in case_86 to ad_208 in eligible Northeast scope_1106 (scope_1107 is ineligible with eligible=0). In delivered playback (00:00-00:03.1 via video-segment_606, video-segment_607, video-segment_608), ad_208 opens at 00:00-00:01 with a blonde woman holding a Hershey's chocolate bar on a subway train and taking a bite at 00:01-00:03, paired with copy 'Check which featured HERSHEY’S Creme Bars are available at a participating retailer.', CTA 'Shop Now', and 00:11-00:14 text 'NEW HERSHEY'S Creme Bars'. This satisfies ad-limit_867's commuter-story rule, whereas ad_209's played opening (00:00-00:03.1 via video-segment_603, video-segment_604, video-segment_605) shows only an isolated hand switching between Salted Caramel and Affogato bars against a blurred background (three women dancing appear only at 00:03-00:05), violating ad-limit_868. In completed test ab-test_86 ($791.44 spend per arm), counting only confirmed retained orders (retained_order_with_featured_creme_bar) rather than funnel orders placed (featured_bar_order_placed), ad_208 delivered 101 retained orders at $7.84 CPO and a 6.52% substitution rate (24/368 <= 10.0%) versus ad_209's 75 retained orders at $10.55 CPO and 7.41% substitution rate (32/432). Because ab-test_86 simultaneously changed video length (15s vs 6s) and opening visual/flavor presentation while holding copy, CTA, audience, placement, offer, and destination fixed, it supports rolling out the full ad_208 package today but does not isolate length vs opening cue. Next, test 15s ad_208 against a 6s cut that retains the exact 00:00-00:03 train-rider opening and 00:11-00:14 end card while keeping cue, audience, placement, offer, destination, copy, and CTA fixed (funded from campaign_27's $310.00 testing allowance since $0.00 remains unallocated in case_86)."
+  }
+}

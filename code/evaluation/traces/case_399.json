@@ -1,0 +1,186 @@
+{
+  "case_id": "case_399",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": true,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_233\", \"ad_id\": \"ad_123\", \"allocation_usd\": 0.0}, {\"scope_id\": \"scope_233\", \"ad_id\": \"ad_182\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 20192,
+    "candidates_tokens": 1976,
+    "thoughts_tokens": 0,
+    "cached_tokens": 3091,
+    "total_tokens": 22168
+  },
+  "plan": {
+    "case_id": "case_399",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_233"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_233"
+        },
+        "spend_usd": 373.4,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "qualifying_outcomes",
+          "value": 65.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_233"
+        },
+        "spend_usd": 373.4,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "qualifying_outcomes",
+          "value": 110.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_399",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy_opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery_dates",
+          "media_asset",
+          "offer",
+          "cta",
+          "spend"
+        ],
+        "finding": "Ad 182 generated more retained orders than Ad 123, but return rate status is pending.",
+        "decision_rule": "secondary metric status must be confirmed and meet limit",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_399",
+        "detail": "A/B test comparing control ad_123 and treatment ad_182 in New York."
+      },
+      {
+        "source_id": "secondary-report_781",
+        "detail": "Return rate for ad_182 is pending until 2026-06-24."
+      }
+    ],
+    "rationale": "The team cannot apply the proposed creative edit ad_182 before the next flight because its secondary return rate metric is pending. Ad 123 remains the only fully qualified funded placement for the current budget allocation."
+  },
+  "csv_row": {
+    "case_id": "case_399",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_233\"},\"allocation_usd\":155.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_233\"},\"spend_usd\":373.4,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"qualifying_outcomes\",\"value\":65.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_233\"},\"spend_usd\":373.4,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"qualifying_outcomes\",\"value\":110.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8.0}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_399\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy_opening\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"cta\",\"spend\"],\"finding\":\"Ad 182 generated more retained orders than Ad 123, but return rate status is pending.\",\"decision_rule\":\"secondary metric status must be confirmed and meet limit\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_399\",\"detail\":\"A/B test comparing control ad_123 and treatment ad_182 in New York.\"},{\"source_id\":\"secondary-report_781\",\"detail\":\"Return rate for ad_182 is pending until 2026-06-24.\"}]",
+    "rationale": "The team cannot apply the proposed creative edit ad_182 before the next flight because its secondary return rate metric is pending. Ad 123 remains the only fully qualified funded placement for the current budget allocation."
+  }
+}

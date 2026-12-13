@@ -1,0 +1,213 @@
+{
+  "case_id": "case_244",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": true,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_146\", \"allocation_usd\": 140.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_146\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 6,
+    "prompt_tokens": 25561,
+    "candidates_tokens": 2450,
+    "thoughts_tokens": 0,
+    "cached_tokens": 7161,
+    "total_tokens": 28011
+  },
+  "plan": {
+    "case_id": "case_244",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_150",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_150",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "spend_usd": 484.32,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.84,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "spend_usd": 484.32,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.45,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_150",
+        "element": "Multiple elements",
+        "proposed_change": "Run isolated follow-up tests separating opening copy and CTA changes",
+        "reference": "ab-test_244",
+        "reason": "Test varied both copy and CTA simultaneously",
+        "source_id": "ab-test_244"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_244",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening copy hook",
+          "CTA button text"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Media asset",
+          "Total spend"
+        ],
+        "finding": "Treatment ad_150 achieved lower cost per outcome than control ad_24.",
+        "decision_rule": "Cannot credit single edit due to concurrent changes.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "ab-test_244",
+        "detail": "Test varied copy and CTA concurrently"
+      },
+      {
+        "source_id": "delivery_553",
+        "detail": "Treatment delivery outcomes confirmed"
+      },
+      {
+        "source_id": "scope_146",
+        "detail": "Eligible US platform engineering scope"
+      }
+    ],
+    "rationale": "The A/B test varied multiple elements simultaneously, preventing single-edit attribution. We allocate the full budget to the winning variant ad_150 on scope_146 while proposing isolated follow-up tests."
+  },
+  "csv_row": {
+    "case_id": "case_244",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_150\",\"scope\":{\"scope_id\":\"scope_146\"},\"allocation_usd\":140.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_150\",\"scope\":{\"scope_id\":\"scope_146\"},\"spend_usd\":484.32,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.84,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_146\"},\"spend_usd\":484.32,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.45,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_150\",\"element\":\"Multiple elements\",\"proposed_change\":\"Run isolated follow-up tests separating opening copy and CTA changes\",\"reference\":\"ab-test_244\",\"reason\":\"Test varied both copy and CTA simultaneously\",\"source_id\":\"ab-test_244\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_244\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening copy hook\",\"CTA button text\"],\"held_fixed\":[\"Audience\",\"Media asset\",\"Total spend\"],\"finding\":\"Treatment ad_150 achieved lower cost per outcome than control ad_24.\",\"decision_rule\":\"Cannot credit single edit due to concurrent changes.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_244\",\"detail\":\"Test varied copy and CTA concurrently\"},{\"source_id\":\"delivery_553\",\"detail\":\"Treatment delivery outcomes confirmed\"},{\"source_id\":\"scope_146\",\"detail\":\"Eligible US platform engineering scope\"}]",
+    "rationale": "The A/B test varied multiple elements simultaneously, preventing single-edit attribution. We allocate the full budget to the winning variant ad_150 on scope_146 while proposing isolated follow-up tests."
+  }
+}

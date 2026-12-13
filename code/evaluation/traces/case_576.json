@@ -1,0 +1,105 @@
+{
+  "case_id": "case_576",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": true,
+  "fallback_used": true,
+  "validation_errors": [
+    "NON_POSITIVE_ALLOCATION: (scope_1031, ad_58) = 0.0"
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "{\"scope_1031\": 0.0, \"scope_1032\": 67.0}",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "ok",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1031\", \"ad_id\": \"ad_58\", \"allocation_usd\": 0.0}, {\"scope_id\": \"scope_1032\", \"ad_id\": \"ad_61\", \"allocation_usd\": 67.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 19478,
+    "candidates_tokens": 5123,
+    "thoughts_tokens": 0,
+    "cached_tokens": 3351,
+    "total_tokens": 24601
+  },
+  "plan": {
+    "case_id": "case_576",
+    "allocations": [],
+    "unallocated_budget_usd": 135.0,
+    "decision_metrics": [],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_576",
+        "detail": "Conservative fallback after validation errors: NON_POSITIVE_ALLOCATION: (scope_1031, ad_58) = 0.0"
+      }
+    ],
+    "rationale": "Left budget unallocated pending manual review because candidate plan failed deterministic verification."
+  },
+  "csv_row": {
+    "case_id": "case_576",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 135,
+    "decision_metrics_json": "[]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_576\",\"detail\":\"Conservative fallback after validation errors: NON_POSITIVE_ALLOCATION: (scope_1031, ad_58) = 0.0\"}]",
+    "rationale": "Left budget unallocated pending manual review because candidate plan failed deterministic verification."
+  }
+}

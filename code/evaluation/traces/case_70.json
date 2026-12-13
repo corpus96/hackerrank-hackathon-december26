@@ -1,0 +1,245 @@
+{
+  "case_id": "case_70",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_92"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_93"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_351\", \"ad_id\": \"ad_92\", \"allocation_usd\": 125.0}]",
+        "proposed_test_cost_usd": 0
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 22787,
+    "candidates_tokens": 2360,
+    "thoughts_tokens": 2434,
+    "cached_tokens": 5565,
+    "total_tokens": 27581
+  },
+  "plan": {
+    "case_id": "case_70",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.89,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.69,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_70",
+        "detail": "Budget $125.00, objective cost_per_outcome for retained_eligible_air_monarch_iv_order, secondary guardrail eligible_air_monarch_iv_return_rate <= 10.0%, as_of 2026-09-23."
+      },
+      {
+        "source_id": "campaign_20",
+        "detail": "Nike Air Monarch IV campaign brief with decision deadline within three days of cutoff (2026-09-26)."
+      },
+      {
+        "source_id": "scope_351",
+        "detail": "Eligible California iOS Facebook Feed 55+ visitors who opened size guide, no scope spend cap."
+      },
+      {
+        "source_id": "ad_92",
+        "detail": "White and navy sneaker image (00:00-00:05) with AIR text, Shop Now CTA, and copy highlighting days on and off the field; no active ad limit."
+      },
+      {
+        "source_id": "delivery_846",
+        "detail": "Delivery for ad_92 in scope_351 with $79.45 spend."
+      },
+      {
+        "source_id": "outcome-report_1703",
+        "detail": "19 confirmed retained eligible Air Monarch IV orders for ad_92 ($4.18 cost per outcome), exceeding the 8-outcome minimum."
+      },
+      {
+        "source_id": "secondary-report_915",
+        "detail": "Confirmed return rate 7.89% (3/38) for ad_92, passing the <= 10.0% guardrail."
+      },
+      {
+        "source_id": "ad_93",
+        "detail": "Black sneaker image (00:00-00:05), See available sizes CTA, and work-focused copy."
+      },
+      {
+        "source_id": "delivery_847",
+        "detail": "Delivery for ad_93 in scope_351 with $79.45 spend."
+      },
+      {
+        "source_id": "outcome-report_1701",
+        "detail": "10 confirmed retained eligible Air Monarch IV orders for ad_93 ($7.95 cost per outcome)."
+      },
+      {
+        "source_id": "secondary-report_916",
+        "detail": "Confirmed return rate 7.69% (3/39) for ad_93, passing the <= 10.0% guardrail."
+      },
+      {
+        "source_id": "ad-limit_73",
+        "detail": "Active $62.00 max spend limit on ad_93 in scope_351."
+      },
+      {
+        "source_id": "ad_95",
+        "detail": "Peer New Balance holiday in-store discount ad measuring verified_in_store_footwear_sale without return-rate guardrails; not benchmark-comparable."
+      }
+    ],
+    "rationale": "Commit the full $125.00 today before the 2026-09-26 booking deadline to ad_92 in eligible scope_351, leaving $0.00 unallocated. Both ad_92 and ad_93 exceed the 8-confirmed-outcome threshold (19 vs. 10) and pass the <= 10.0% return-rate guardrail (7.89% vs. 7.69%), but ad_92 achieves a substantially lower cost per retained Air Monarch IV order ($4.18 vs. $7.95) and has no active spend cap, whereas ad_93 is capped at $62.00 under ad-limit_73. Peer ad_95 tracks in-store footwear sales rather than retained online orders and is not benchmark-comparable."
+  },
+  "csv_row": {
+    "case_id": "case_70",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"allocation_usd\":125.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.89,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.69,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_70\",\"detail\":\"Budget $125.00, objective cost_per_outcome for retained_eligible_air_monarch_iv_order, secondary guardrail eligible_air_monarch_iv_return_rate <= 10.0%, as_of 2026-09-23.\"},{\"source_id\":\"campaign_20\",\"detail\":\"Nike Air Monarch IV campaign brief with decision deadline within three days of cutoff (2026-09-26).\"},{\"source_id\":\"scope_351\",\"detail\":\"Eligible California iOS Facebook Feed 55+ visitors who opened size guide, no scope spend cap.\"},{\"source_id\":\"ad_92\",\"detail\":\"White and navy sneaker image (00:00-00:05) with AIR text, Shop Now CTA, and copy highlighting days on and off the field; no active ad limit.\"},{\"source_id\":\"delivery_846\",\"detail\":\"Delivery for ad_92 in scope_351 with $79.45 spend.\"},{\"source_id\":\"outcome-report_1703\",\"detail\":\"19 confirmed retained eligible Air Monarch IV orders for ad_92 ($4.18 cost per outcome), exceeding the 8-outcome minimum.\"},{\"source_id\":\"secondary-report_915\",\"detail\":\"Confirmed return rate 7.89% (3/38) for ad_92, passing the <= 10.0% guardrail.\"},{\"source_id\":\"ad_93\",\"detail\":\"Black sneaker image (00:00-00:05), See available sizes CTA, and work-focused copy.\"},{\"source_id\":\"delivery_847\",\"detail\":\"Delivery for ad_93 in scope_351 with $79.45 spend.\"},{\"source_id\":\"outcome-report_1701\",\"detail\":\"10 confirmed retained eligible Air Monarch IV orders for ad_93 ($7.95 cost per outcome).\"},{\"source_id\":\"secondary-report_916\",\"detail\":\"Confirmed return rate 7.69% (3/39) for ad_93, passing the <= 10.0% guardrail.\"},{\"source_id\":\"ad-limit_73\",\"detail\":\"Active $62.00 max spend limit on ad_93 in scope_351.\"},{\"source_id\":\"ad_95\",\"detail\":\"Peer New Balance holiday in-store discount ad measuring verified_in_store_footwear_sale without return-rate guardrails; not benchmark-comparable.\"}]",
+    "rationale": "Commit the full $125.00 today before the 2026-09-26 booking deadline to ad_92 in eligible scope_351, leaving $0.00 unallocated. Both ad_92 and ad_93 exceed the 8-confirmed-outcome threshold (19 vs. 10) and pass the <= 10.0% return-rate guardrail (7.89% vs. 7.69%), but ad_92 achieves a substantially lower cost per retained Air Monarch IV order ($4.18 vs. $7.95) and has no active spend cap, whereas ad_93 is capped at $62.00 under ad-limit_73. Peer ad_95 tracks in-store footwear sales rather than retained online orders and is not benchmark-comparable."
+  }
+}

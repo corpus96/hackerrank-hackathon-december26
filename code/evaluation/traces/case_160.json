@@ -1,0 +1,200 @@
+{
+  "case_id": "case_160",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "get_peer_benchmarks",
+      "args": {},
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "peers"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_21"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2050"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1144\", \"allocation_usd\": 135.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1144\", \"allocation_usd\": 0.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 5,
+    "prompt_tokens": 25950,
+    "candidates_tokens": 1220,
+    "thoughts_tokens": 0,
+    "cached_tokens": 4015,
+    "total_tokens": 27170
+  },
+  "plan": {
+    "case_id": "case_160",
+    "allocations": [],
+    "unallocated_budget_usd": 135.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "spend_usd": 1135.4,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.0,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "copy and gift visuals",
+        "proposed_change": "Incorporate direct imagery of beautifully wrapped gifts and delivery promises inspired by peer ads.",
+        "reference": "delivery_2050",
+        "reason": "Aligns creative messaging with successful peer benchmarks to improve initial engagement.",
+        "source_id": "ad_20"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "delivery_2050",
+        "detail": "Reference extract showing 1539 clicks and 72 fulfilled orders"
+      },
+      {
+        "source_id": "scope_1144",
+        "detail": "Eligible scope with high outcome cost"
+      },
+      {
+        "source_id": "ad_21",
+        "detail": "Cost per confirmed claim of 8.11 USD"
+      },
+      {
+        "source_id": "ad_20",
+        "detail": "Peer creative featuring wrapped gift imagery"
+      }
+    ],
+    "rationale": "Lindt's delivery_2050 achieved 1,539 outbound clicks and 72 fulfilled orders, establishing an engagement-to-outcome conversion baseline that can guide future creative testing targets. For case_160, scope_1144 yielded high cost-per-outcome figures ($8.11 and $11.35), so no additional client spend is allocated and the entire budget remains unallocated. One peer creative insight is to include explicit gift delivery wording and imagery to boost initial engagement."
+  },
+  "csv_row": {
+    "case_id": "case_160",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": 135,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1144\"},\"spend_usd\":1135.4,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.0,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"copy and gift visuals\",\"proposed_change\":\"Incorporate direct imagery of beautifully wrapped gifts and delivery promises inspired by peer ads.\",\"reference\":\"delivery_2050\",\"reason\":\"Aligns creative messaging with successful peer benchmarks to improve initial engagement.\",\"source_id\":\"ad_20\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2050\",\"detail\":\"Reference extract showing 1539 clicks and 72 fulfilled orders\"},{\"source_id\":\"scope_1144\",\"detail\":\"Eligible scope with high outcome cost\"},{\"source_id\":\"ad_21\",\"detail\":\"Cost per confirmed claim of 8.11 USD\"},{\"source_id\":\"ad_20\",\"detail\":\"Peer creative featuring wrapped gift imagery\"}]",
+    "rationale": "Lindt's delivery_2050 achieved 1,539 outbound clicks and 72 fulfilled orders, establishing an engagement-to-outcome conversion baseline that can guide future creative testing targets. For case_160, scope_1144 yielded high cost-per-outcome figures ($8.11 and $11.35), so no additional client spend is allocated and the entire budget remains unallocated. One peer creative insight is to include explicit gift delivery wording and imagery to boost initial engagement."
+  }
+}

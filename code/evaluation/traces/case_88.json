@@ -1,0 +1,309 @@
+{
+  "case_id": "case_88",
+  "prompt_version": "campaign-planner-v1",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_01"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_05"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_289\", \"ad_id\": \"ad_01\", \"allocation_usd\": 81.0}, {\"scope_id\": \"scope_290\", \"ad_id\": \"ad_05\", \"allocation_usd\": 68.0}]",
+        "proposed_test_cost_usd": 50
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-4-hydrogen",
+    "calls": 4,
+    "prompt_tokens": 24833,
+    "candidates_tokens": 3447,
+    "thoughts_tokens": 5192,
+    "cached_tokens": 4979,
+    "total_tokens": 33472
+  },
+  "plan": {
+    "case_id": "case_88",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_289"
+        },
+        "allocation_usd": 81.0
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_290"
+        },
+        "allocation_usd": 68.0
+      }
+    ],
+    "unallocated_budget_usd": 17.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_289"
+        },
+        "spend_usd": 91.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.33,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.33,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_290"
+        },
+        "spend_usd": 91.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.89,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_289"
+        },
+        "spend_usd": 91.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.25,
+          "unit": "usd",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 14.29,
+          "unit": "pct",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_05",
+        "element": "opening_ad_copy",
+        "proposed_change": "Isolate and test adding an explicit eligible IKEA dresser model-check opening line similar to ad_01 while keeping visual and CTA constant.",
+        "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+        "reason": "ad_05 in New York City failed the 12.0% eligibility rejection rate cap at 14.29%, whereas ad_01 with explicit model-check copy passed at 8.33%.",
+        "source_id": "ad_01"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "control_opening",
+          "model_check_opening"
+        ],
+        "varied": [
+          "opening_copy_model_check"
+        ],
+        "held_fixed": [
+          "scope_289",
+          "creative_visual_and_cta"
+        ],
+        "finding": "Two-arm test costs $50.00 ($22.00 per arm x 2 + $6.00 one-time readout setup), which exceeds the $17.00 unallocated balance by $33.00. Schedule from Jan 28 (day 0) + 1 full delivery day (ceil(15/18) at 18 assigned/arm/day with 34/arm available) + 2 full review days yields a Jan 31, 2026 result date.",
+        "decision_rule": "Do not fund the New York City model-check opening test from the remaining $17.00 balance because it is $33.00 short of the $50.00 signed quote; although Jan 31, 2026 meets the Jan 31 result deadline, if the Jan 31 deadline could not be met the test would likewise be declined and held.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 17.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_88",
+        "detail": "Budget $166.00, objective cost_per_outcome for confirmed_eligible_kit_request, secondary limit kit_eligibility_rejection_rate <= 12.0%."
+      },
+      {
+        "source_id": "campaign_01",
+        "detail": "Qualifying outcome counts only confirmed fulfilled requests for eligible IKEA dresser or chest of drawers models."
+      },
+      {
+        "source_id": "scope_289",
+        "detail": "New York City mobile iOS scope eligible with max_spend_usd $99.00."
+      },
+      {
+        "source_id": "scope_290",
+        "detail": "Chicago mobile Android scope eligible with max_spend_usd $68.00."
+      },
+      {
+        "source_id": "ad-limit_13",
+        "detail": "Caps ad_01 in scope_289 at $81.00; sets NYC Jan 28 test slot (day 0), $22/arm floor, $6 one-time setup, 15 distinct recipients/arm required, 34/arm available, 18/arm/day assigned, plus 2 review days."
+      },
+      {
+        "source_id": "delivery_753",
+        "detail": "ad_01 in scope_289 spent $91.00."
+      },
+      {
+        "source_id": "outcome-report_1505",
+        "detail": "ad_01 in scope_289 achieved 21 confirmed eligible kit requests ($4.33 CPO)."
+      },
+      {
+        "source_id": "secondary-report_822",
+        "detail": "ad_01 in scope_289 achieved 8.33% (4/48) kit_eligibility_rejection_rate, passing <= 12.0%."
+      },
+      {
+        "source_id": "delivery_754",
+        "detail": "ad_05 in scope_290 spent $91.00."
+      },
+      {
+        "source_id": "outcome-report_1507",
+        "detail": "ad_05 in scope_290 achieved 15 confirmed eligible kit requests ($6.07 CPO)."
+      },
+      {
+        "source_id": "secondary-report_823",
+        "detail": "ad_05 in scope_290 achieved 8.89% (4/45) kit_eligibility_rejection_rate, passing <= 12.0%."
+      },
+      {
+        "source_id": "delivery_755",
+        "detail": "ad_05 in scope_289 spent $91.00."
+      },
+      {
+        "source_id": "outcome-report_1509",
+        "detail": "ad_05 in scope_289 achieved 28 confirmed eligible kit requests ($3.25 CPO)."
+      },
+      {
+        "source_id": "secondary-report_824",
+        "detail": "ad_05 in scope_289 had 14.29% (8/56) kit_eligibility_rejection_rate, failing <= 12.0% and blocking funding."
+      },
+      {
+        "source_id": "ad_01",
+        "detail": "Copy explicitly asks users to check their model and request the free anchoring kit."
+      },
+      {
+        "source_id": "ad_05",
+        "detail": "Copy focuses on general furniture anchoring safety without model-eligibility prompt."
+      }
+    ],
+    "rationale": "Approve $81.00 for ad_01 in New York City (scope_289, $4.33 confirmed CPO, 8.33% rejection rate, capped by ad-limit_13) and $68.00 for ad_05 in Chicago (scope_290, $6.07 confirmed CPO, 8.89% rejection rate, capped by scope_290 max spend), for $149.00 allocated and $17.00 unallocated. ad_05 in New York City is excluded because its 14.29% eligibility rejection rate fails the 12.0% guardrail. The remaining $17.00 balance cannot buy the New York City model-check opening test, which costs $50.00 ($22.00 per arm x 2 arms + $6.00 one-time setup), leaving a $33.00 shortfall. On schedule, starting Jan 28 (day 0) with 1 full delivery day (ceil(15/18) at 18 assigned/arm/day and 34/arm available) plus 2 full review days gives a Jan 31, 2026 result date, meeting the Jan 31 deadline; however, do not book the test due to insufficient budget (and if the Jan 31 result deadline could not be met, the test would likewise be declined)."
+  },
+  "csv_row": {
+    "case_id": "case_88",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_289\"},\"allocation_usd\":81.0},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_290\"},\"allocation_usd\":68.0}]",
+    "unallocated_budget_usd": 17,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_289\"},\"spend_usd\":91.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.33,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.33,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_290\"},\"spend_usd\":91.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.07,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.89,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_289\"},\"spend_usd\":91.0,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.25,\"unit\":\"usd\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":14.29,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12.0,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_05\",\"element\":\"opening_ad_copy\",\"proposed_change\":\"Isolate and test adding an explicit eligible IKEA dresser model-check opening line similar to ad_01 while keeping visual and CTA constant.\",\"reference\":\"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\"reason\":\"ad_05 in New York City failed the 12.0% eligibility rejection rate cap at 14.29%, whereas ad_01 with explicit model-check copy passed at 8.33%.\",\"source_id\":\"ad_01\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control_opening\",\"model_check_opening\"],\"varied\":[\"opening_copy_model_check\"],\"held_fixed\":[\"scope_289\",\"creative_visual_and_cta\"],\"finding\":\"Two-arm test costs $50.00 ($22.00 per arm x 2 + $6.00 one-time readout setup), which exceeds the $17.00 unallocated balance by $33.00. Schedule from Jan 28 (day 0) + 1 full delivery day (ceil(15/18) at 18 assigned/arm/day with 34/arm available) + 2 full review days yields a Jan 31, 2026 result date.\",\"decision_rule\":\"Do not fund the New York City model-check opening test from the remaining $17.00 balance because it is $33.00 short of the $50.00 signed quote; although Jan 31, 2026 meets the Jan 31 result deadline, if the Jan 31 deadline could not be met the test would likewise be declined and held.\",\"estimated_cost_usd\":50.0,\"available_for_test_usd\":17.0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_88\",\"detail\":\"Budget $166.00, objective cost_per_outcome for confirmed_eligible_kit_request, secondary limit kit_eligibility_rejection_rate <= 12.0%.\"},{\"source_id\":\"campaign_01\",\"detail\":\"Qualifying outcome counts only confirmed fulfilled requests for eligible IKEA dresser or chest of drawers models.\"},{\"source_id\":\"scope_289\",\"detail\":\"New York City mobile iOS scope eligible with max_spend_usd $99.00.\"},{\"source_id\":\"scope_290\",\"detail\":\"Chicago mobile Android scope eligible with max_spend_usd $68.00.\"},{\"source_id\":\"ad-limit_13\",\"detail\":\"Caps ad_01 in scope_289 at $81.00; sets NYC Jan 28 test slot (day 0), $22/arm floor, $6 one-time setup, 15 distinct recipients/arm required, 34/arm available, 18/arm/day assigned, plus 2 review days.\"},{\"source_id\":\"delivery_753\",\"detail\":\"ad_01 in scope_289 spent $91.00.\"},{\"source_id\":\"outcome-report_1505\",\"detail\":\"ad_01 in scope_289 achieved 21 confirmed eligible kit requests ($4.33 CPO).\"},{\"source_id\":\"secondary-report_822\",\"detail\":\"ad_01 in scope_289 achieved 8.33% (4/48) kit_eligibility_rejection_rate, passing <= 12.0%.\"},{\"source_id\":\"delivery_754\",\"detail\":\"ad_05 in scope_290 spent $91.00.\"},{\"source_id\":\"outcome-report_1507\",\"detail\":\"ad_05 in scope_290 achieved 15 confirmed eligible kit requests ($6.07 CPO).\"},{\"source_id\":\"secondary-report_823\",\"detail\":\"ad_05 in scope_290 achieved 8.89% (4/45) kit_eligibility_rejection_rate, passing <= 12.0%.\"},{\"source_id\":\"delivery_755\",\"detail\":\"ad_05 in scope_289 spent $91.00.\"},{\"source_id\":\"outcome-report_1509\",\"detail\":\"ad_05 in scope_289 achieved 28 confirmed eligible kit requests ($3.25 CPO).\"},{\"source_id\":\"secondary-report_824\",\"detail\":\"ad_05 in scope_289 had 14.29% (8/56) kit_eligibility_rejection_rate, failing <= 12.0% and blocking funding.\"},{\"source_id\":\"ad_01\",\"detail\":\"Copy explicitly asks users to check their model and request the free anchoring kit.\"},{\"source_id\":\"ad_05\",\"detail\":\"Copy focuses on general furniture anchoring safety without model-eligibility prompt.\"}]",
+    "rationale": "Approve $81.00 for ad_01 in New York City (scope_289, $4.33 confirmed CPO, 8.33% rejection rate, capped by ad-limit_13) and $68.00 for ad_05 in Chicago (scope_290, $6.07 confirmed CPO, 8.89% rejection rate, capped by scope_290 max spend), for $149.00 allocated and $17.00 unallocated. ad_05 in New York City is excluded because its 14.29% eligibility rejection rate fails the 12.0% guardrail. The remaining $17.00 balance cannot buy the New York City model-check opening test, which costs $50.00 ($22.00 per arm x 2 arms + $6.00 one-time setup), leaving a $33.00 shortfall. On schedule, starting Jan 28 (day 0) with 1 full delivery day (ceil(15/18) at 18 assigned/arm/day and 34/arm available) plus 2 full review days gives a Jan 31, 2026 result date, meeting the Jan 31 deadline; however, do not book the test due to insufficient budget (and if the Jan 31 result deadline could not be met, the test would likewise be declined)."
+  }
+}

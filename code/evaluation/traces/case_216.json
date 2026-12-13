@@ -1,0 +1,295 @@
+{
+  "case_id": "case_216",
+  "prompt_version": "campaign-planner-v2",
+  "correction_used": false,
+  "fallback_used": false,
+  "validation_errors": [],
+  "tool_trace": [
+    {
+      "tool": "get_campaign_brief",
+      "args": {},
+      "cached": false,
+      "call_index": 1,
+      "result_keys": [
+        "campaign_id",
+        "file",
+        "content"
+      ]
+    },
+    {
+      "tool": "query_case_performance",
+      "args": {},
+      "cached": false,
+      "call_index": 2,
+      "result_keys": [
+        "case_id",
+        "as_of",
+        "budget_usd",
+        "objective",
+        "success_event",
+        "secondary_rule",
+        "scopes",
+        "active_ad_limits",
+        "metrics_by_placement",
+        "ads_summary"
+      ]
+    },
+    {
+      "tool": "get_ab_comparisons",
+      "args": {},
+      "cached": false,
+      "call_index": 3,
+      "result_keys": [
+        "comparisons"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_194"
+      },
+      "cached": false,
+      "call_index": 4,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "inspect_creative_media",
+      "args": {
+        "ad_id": "ad_195"
+      },
+      "cached": false,
+      "call_index": 5,
+      "result_keys": [
+        "ad_id",
+        "brand",
+        "ad_source",
+        "ad_copy",
+        "cta",
+        "media_path",
+        "media_observation"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2083"
+      },
+      "cached": false,
+      "call_index": 6,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "get_video_segments",
+      "args": {
+        "delivery_id": "delivery_2084"
+      },
+      "cached": false,
+      "call_index": 7,
+      "result_keys": [
+        "delivery_id",
+        "segments"
+      ]
+    },
+    {
+      "tool": "verify_plan_math",
+      "args": {
+        "allocations_json": "[{\"scope_id\": \"scope_1169\", \"ad_id\": \"ad_195\", \"allocation_usd\": 160.0}]",
+        "proposed_test_cost_usd": 0.0
+      },
+      "cached": false,
+      "call_index": 8,
+      "result_keys": [
+        "ok",
+        "total_allocated_usd",
+        "unallocated_budget_usd",
+        "available_for_test_usd",
+        "proposed_test_cost_usd",
+        "fits_budget",
+        "errors"
+      ]
+    }
+  ],
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "calls": 3,
+    "prompt_tokens": 17951,
+    "candidates_tokens": 2374,
+    "thoughts_tokens": 0,
+    "cached_tokens": 0,
+    "total_tokens": 20325
+  },
+  "plan": {
+    "case_id": "case_216",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1169"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1169"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.56,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_194",
+        "scope": {
+          "scope_id": "scope_1169"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.46,
+          "unit": "%",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_195",
+        "element": "Man's shirt removal",
+        "proposed_change": "Isolate whether the man removing his green shirt in the 00:06–00:08 segment improves conversion compared to keeping the green shirt on.",
+        "reference": "media/samsung/fold8-quick-share-2640137879781161.mp4",
+        "reason": "Prior test varied multiple elements; follow-up must isolate single creative change.",
+        "source_id": "video-segment_523"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_216",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_194",
+          "ad_195"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "destination",
+          "offer"
+        ],
+        "finding": "Ad 195 achieved a lower cost per outcome ($8.34) and return rate (6.56%) than Ad 194.",
+        "decision_rule": "Fund winning variant within budget limits while respecting secondary criteria.",
+        "estimated_cost_usd": 100.0,
+        "available_for_test_usd": 310.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_216",
+        "detail": "Campaign case constraints and budget"
+      },
+      {
+        "source_id": "scope_1169",
+        "detail": "California scope eligible for allocation"
+      },
+      {
+        "source_id": "ad_195",
+        "detail": "Winning ad variant ad_195"
+      },
+      {
+        "source_id": "ad_194",
+        "detail": "Alternate ad variant ad_194"
+      },
+      {
+        "source_id": "delivery_2083",
+        "detail": "Delivery for ad_195"
+      },
+      {
+        "source_id": "delivery_2084",
+        "detail": "Delivery for ad_194"
+      },
+      {
+        "source_id": "ab-test_216",
+        "detail": "Completed A/B test comparison"
+      },
+      {
+        "source_id": "ad-limit_784",
+        "detail": "Traffic handoff and opening compliance"
+      },
+      {
+        "source_id": "outcome-report_5222",
+        "detail": "Confirmed qualifying outcomes for winning ad"
+      },
+      {
+        "source_id": "secondary-report_2134",
+        "detail": "Confirmed return rate for winning ad"
+      },
+      {
+        "source_id": "video-segment_522",
+        "detail": "Video opening timestamp 00:00-00:01.7"
+      },
+      {
+        "source_id": "video-segment_523",
+        "detail": "Video segment timestamp 00:01.7-00:03.7"
+      },
+      {
+        "source_id": "campaign_09",
+        "detail": "Samsung campaign brief goals"
+      }
+    ],
+    "rationale": "Ad 195 demonstrated superior performance with a cost per outcome of $8.34 and return rate of 6.56%, satisfying all constraints. The full $160 budget is allocated to scope 1169 for ad 195. A follow-up test is proposed to isolate the shirt removal segment."
+  },
+  "csv_row": {
+    "case_id": "case_216",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1169\"},\"allocation_usd\":160.0}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1169\"},\"spend_usd\":775.44,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.56,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_194\",\"scope\":{\"scope_id\":\"scope_1169\"},\"spend_usd\":775.44,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.46,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_195\",\"element\":\"Man's shirt removal\",\"proposed_change\":\"Isolate whether the man removing his green shirt in the 00:06–00:08 segment improves conversion compared to keeping the green shirt on.\",\"reference\":\"media/samsung/fold8-quick-share-2640137879781161.mp4\",\"reason\":\"Prior test varied multiple elements; follow-up must isolate single creative change.\",\"source_id\":\"video-segment_523\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_216\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_194\",\"ad_195\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"destination\",\"offer\"],\"finding\":\"Ad 195 achieved a lower cost per outcome ($8.34) and return rate (6.56%) than Ad 194.\",\"decision_rule\":\"Fund winning variant within budget limits while respecting secondary criteria.\",\"estimated_cost_usd\":100.0,\"available_for_test_usd\":310.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_216\",\"detail\":\"Campaign case constraints and budget\"},{\"source_id\":\"scope_1169\",\"detail\":\"California scope eligible for allocation\"},{\"source_id\":\"ad_195\",\"detail\":\"Winning ad variant ad_195\"},{\"source_id\":\"ad_194\",\"detail\":\"Alternate ad variant ad_194\"},{\"source_id\":\"delivery_2083\",\"detail\":\"Delivery for ad_195\"},{\"source_id\":\"delivery_2084\",\"detail\":\"Delivery for ad_194\"},{\"source_id\":\"ab-test_216\",\"detail\":\"Completed A/B test comparison\"},{\"source_id\":\"ad-limit_784\",\"detail\":\"Traffic handoff and opening compliance\"},{\"source_id\":\"outcome-report_5222\",\"detail\":\"Confirmed qualifying outcomes for winning ad\"},{\"source_id\":\"secondary-report_2134\",\"detail\":\"Confirmed return rate for winning ad\"},{\"source_id\":\"video-segment_522\",\"detail\":\"Video opening timestamp 00:00-00:01.7\"},{\"source_id\":\"video-segment_523\",\"detail\":\"Video segment timestamp 00:01.7-00:03.7\"},{\"source_id\":\"campaign_09\",\"detail\":\"Samsung campaign brief goals\"}]",
+    "rationale": "Ad 195 demonstrated superior performance with a cost per outcome of $8.34 and return rate of 6.56%, satisfying all constraints. The full $160 budget is allocated to scope 1169 for ad 195. A follow-up test is proposed to isolate the shirt removal segment."
+  }
+}
