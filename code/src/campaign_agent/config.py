@@ -58,6 +58,9 @@ MAXIMUM_TOOL_ROUNDS_PER_CASE: int = 4
 # Low temperature for reproducible structured campaign planning decisions.
 AGENT_GENERATION_TEMPERATURE: float = 0.1
 
+# Maximum output tokens per Gemini response (prevents runaway repetition loops).
+MAXIMUM_OUTPUT_TOKENS_PER_CALL: int = 8192
+
 # Thinking depth for Gemini reasoning calls ("minimal", "low", "medium", or "" for default).
 # "minimal" eliminates hidden thinking tokens to keep 500-case output costs low.
 AGENT_THINKING_LEVEL: str = "minimal"

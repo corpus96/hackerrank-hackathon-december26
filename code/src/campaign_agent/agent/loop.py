@@ -11,12 +11,14 @@ from campaign_agent.agent.validator import validate_plan
 from campaign_agent.config import (
     AGENT_GENERATION_TEMPERATURE,
     AGENT_THINKING_LEVEL,
+    MAXIMUM_OUTPUT_TOKENS_PER_CALL,
     MAXIMUM_TOOL_ROUNDS_PER_CASE,
 )
 from campaign_agent.data.models import CampaignPlan, EvidenceRef, MarketingRequest
 from campaign_agent.runtime.rate_limit import RateLimiter, call_with_backoff
 from google import genai
 from google.genai import types
+from pydantic import ValidationError
 
 
 @dataclass
@@ -205,6 +207,7 @@ def run_agent_for_case(
         response_mime_type="application/json",
         response_schema=CampaignPlan,
         temperature=AGENT_GENERATION_TEMPERATURE,
+        max_output_tokens=MAXIMUM_OUTPUT_TOKENS_PER_CALL,
         thinking_config=thinking_cfg,
     )
     final_resp = call_with_backoff(
@@ -217,26 +220,35 @@ def run_agent_for_case(
     )
     usage.add_response(final_resp)
 
-    plan = CampaignPlan.model_validate_json(final_resp.text)
-    errors = validate_plan(
-        plan,
-        req,
-        toolkit.snapshot["scopes"],
-        toolkit.snapshot["active_limits"],
-        toolkit.snapshot["metrics_by_key"],
-        toolkit.catalog.valid_ids,
-    )
+    plan: CampaignPlan | None = None
+    try:
+        plan = CampaignPlan.model_validate_json(final_resp.text or "")
+        errors = validate_plan(
+            plan,
+            req,
+            toolkit.snapshot["scopes"],
+            toolkit.snapshot["active_limits"],
+            toolkit.snapshot["metrics_by_key"],
+            toolkit.catalog.valid_ids,
+        )
+    except ValidationError as exc:
+        errors = [f"INVALID_OR_TRUNCATED_JSON: {exc.errors()[0].get('msg', 'invalid JSON')}"]
 
-    # Phase 3: At most 1 self-correction turn if deterministic validator finds errors
+    # Phase 3: At most 1 self-correction turn if JSON parsing or deterministic validator fails
     correction_used = False
     fallback_used = False
     if errors:
         correction_used = True
+        original_snippet = (
+            plan.model_dump_json()
+            if plan is not None
+            else "(Previous JSON was truncated or malformed — keep strings brief and avoid repetition!)"
+        )
         fix_prompt = (
-            "Your candidate CampaignPlan failed deterministic verification with these exact errors:\n"
+            "Your candidate CampaignPlan failed verification with these exact errors:\n"
             + "\n".join(f"- {e}" for e in errors)
-            + "\n\nFix ALL errors and return a corrected CampaignPlan JSON.\n"
-            f"Original candidate:\n{plan.model_dump_json()}\n"
+            + "\n\nFix ALL errors and return a concise, valid CampaignPlan JSON.\n"
+            f"Original candidate:\n{original_snippet}\n"
             f"Allowed source_ids: {json.dumps(toolkit.catalog.as_sorted_list())}"
         )
         contents.append(types.Content(role="user", parts=[types.Part.from_text(text=fix_prompt)]))
@@ -249,16 +261,21 @@ def run_agent_for_case(
             limiter=limiter,
         )
         usage.add_response(fix_resp)
-        plan = CampaignPlan.model_validate_json(fix_resp.text)
-        errors = validate_plan(
-            plan,
-            req,
-            toolkit.snapshot["scopes"],
-            toolkit.snapshot["active_limits"],
-            toolkit.snapshot["metrics_by_key"],
-            toolkit.catalog.valid_ids,
-        )
-        if errors:
+        try:
+            plan = CampaignPlan.model_validate_json(fix_resp.text or "")
+            errors = validate_plan(
+                plan,
+                req,
+                toolkit.snapshot["scopes"],
+                toolkit.snapshot["active_limits"],
+                toolkit.snapshot["metrics_by_key"],
+                toolkit.catalog.valid_ids,
+            )
+        except ValidationError as exc:
+            plan = None
+            errors = [f"INVALID_OR_TRUNCATED_JSON: {exc.errors()[0].get('msg', 'invalid JSON')}"]
+
+        if errors or plan is None:
             fallback_used = True
             plan = _conservative_fallback(req, errors)
 

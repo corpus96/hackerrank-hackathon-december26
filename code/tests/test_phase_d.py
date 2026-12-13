@@ -229,3 +229,53 @@ def test_output_writer_and_sample_scorer(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="Duplicate case_id"):
         write_output_csv([row, row], out_path=tmp_path / "dup.csv")
+
+
+def test_truncated_json_triggers_self_correction_instead_of_crashing(tmp_path: Path) -> None:
+    store = CampaignDataStore(DATASET_DIR)
+    req = next(r for r in store.load_requests("sample_marketing_requests.csv") if r.case_id == "case_01")
+    fixed = CampaignPlan(
+        case_id="case_01",
+        allocations=[
+            AllocationItem(ad_variant_id="ad_12", scope=ScopeRef(scope_id="scope_110"), allocation_usd=55),
+            AllocationItem(ad_variant_id="ad_13", scope=ScopeRef(scope_id="scope_29"), allocation_usd=110),
+        ],
+        unallocated_budget_usd=15,
+        evidence_refs=[EvidenceRef(source_id="case_01", detail="budget")],
+        rationale="Valid concise JSON after truncated attempt.",
+    )
+    responses = [
+        SimpleNamespace(
+            function_calls=[],
+            candidates=[SimpleNamespace(content=SimpleNamespace(role="model", parts=[]))],
+            usage_metadata=SimpleNamespace(prompt_token_count=100, candidates_token_count=10, total_token_count=110),
+        ),
+        SimpleNamespace(
+            text='{"case_id": "case_01", "rationale": "runaway truncated...',
+            usage_metadata=SimpleNamespace(prompt_token_count=120, candidates_token_count=500, total_token_count=620),
+        ),
+        SimpleNamespace(
+            text=fixed.model_dump_json(),
+            usage_metadata=SimpleNamespace(prompt_token_count=150, candidates_token_count=80, total_token_count=230),
+        ),
+    ]
+    idx = {"n": 0}
+
+    def fake_gen(**_kwargs):
+        r = responses[idx["n"]]
+        idx["n"] += 1
+        return r
+
+    fake_client = SimpleNamespace(models=SimpleNamespace(generate_content=fake_gen))
+    catalog = EvidenceCatalog(req.case_id, req.campaign_id)
+    toolkit = CaseToolkit(req=req, store=store, catalog=catalog, media_cache_dir=tmp_path)
+    res = run_agent_for_case(
+        client=fake_client,  # type: ignore[arg-type]
+        req=req,
+        toolkit=toolkit,
+        model="gemini-3.5-flash-lite",
+    )
+    assert res.correction_used is True
+    assert res.fallback_used is False
+    assert res.validation_errors == []
+    assert res.plan.unallocated_budget_usd == 15

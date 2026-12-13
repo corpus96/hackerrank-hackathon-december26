@@ -25,6 +25,7 @@ def test_centralized_config_globals_naming_and_defaults() -> None:
         "MAXIMUM_TOOL_CALLS_PER_CASE",
         "MAXIMUM_TOOL_ROUNDS_PER_CASE",
         "AGENT_GENERATION_TEMPERATURE",
+        "MAXIMUM_OUTPUT_TOKENS_PER_CALL",
         "AGENT_THINKING_LEVEL",
         "MEDIA_INSPECTION_TEMPERATURE",
     ]
