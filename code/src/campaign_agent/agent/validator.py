@@ -62,6 +62,17 @@ def validate_plan(
                 errors.append(f"PROPOSED_COMPARISON_MUST_HAVE_NULL_ID: {comp.comparison_id}")
             if not comp.decision_rule:
                 errors.append("PROPOSED_COMPARISON_MISSING_DECISION_RULE")
+            if (
+                comp.estimated_cost_usd is not None
+                and comp.available_for_test_usd is not None
+                and comp.fits_budget is not None
+            ):
+                expected_fit = comp.available_for_test_usd + 0.01 >= comp.estimated_cost_usd
+                if comp.fits_budget != expected_fit:
+                    errors.append(
+                        f"PROPOSED_FITS_BUDGET_MISMATCH: available({comp.available_for_test_usd}) "
+                        f"vs cost({comp.estimated_cost_usd}) implies fits_budget={expected_fit}"
+                    )
 
     for ref in plan.evidence_refs:
         if ref.source_id not in valid_source_ids:

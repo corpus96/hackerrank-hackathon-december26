@@ -1,7 +1,7 @@
 {
   "case_id": "case_495",
   "prompt_version": "campaign-planner-v2",
-  "correction_used": false,
+  "correction_used": true,
   "fallback_used": false,
   "validation_errors": [],
   "tool_trace": [
@@ -44,47 +44,13 @@
       ]
     },
     {
-      "tool": "inspect_creative_media",
-      "args": {
-        "ad_id": "ad_131"
-      },
-      "cached": false,
-      "call_index": 4,
-      "result_keys": [
-        "ad_id",
-        "brand",
-        "ad_source",
-        "ad_copy",
-        "cta",
-        "media_path",
-        "media_observation"
-      ]
-    },
-    {
-      "tool": "inspect_creative_media",
-      "args": {
-        "ad_id": "ad_132"
-      },
-      "cached": false,
-      "call_index": 5,
-      "result_keys": [
-        "ad_id",
-        "brand",
-        "ad_source",
-        "ad_copy",
-        "cta",
-        "media_path",
-        "media_observation"
-      ]
-    },
-    {
       "tool": "verify_plan_math",
       "args": {
         "allocations_json": "[{\"scope_id\": \"scope_1433\", \"ad_id\": \"ad_131\", \"allocation_usd\": 70.0}, {\"scope_id\": \"scope_1434\", \"ad_id\": \"ad_132\", \"allocation_usd\": 50.0}]",
-        "proposed_test_cost_usd": 0.0
+        "proposed_test_cost_usd": 0
       },
       "cached": false,
-      "call_index": 6,
+      "call_index": 4,
       "result_keys": [
         "ok",
         "total_allocated_usd",
@@ -98,12 +64,12 @@
   ],
   "usage": {
     "model": "gemini-3.5-flash-lite",
-    "calls": 3,
-    "prompt_tokens": 11188,
-    "candidates_tokens": 1887,
+    "calls": 5,
+    "prompt_tokens": 17034,
+    "candidates_tokens": 2588,
     "thoughts_tokens": 0,
-    "cached_tokens": 0,
-    "total_tokens": 13075
+    "cached_tokens": 1494,
+    "total_tokens": 19622
   },
   "plan": {
     "case_id": "case_495",
@@ -182,44 +148,39 @@
           "ad_132"
         ],
         "varied": [
-          "draft-to-publish step vs high-level benefit"
+          "draft-to-publish step position"
         ],
         "held_fixed": [
-          "audience",
-          "platform",
-          "channel"
+          "target audience",
+          "platform"
         ],
-        "finding": "Current test varies multiple elements; isolate variables in follow-up test.",
-        "decision_rule": "Test single attribute change after approval.",
-        "estimated_cost_usd": 0.0,
-        "available_for_test_usd": 0.0,
-        "fits_budget": false,
-        "fits_deadline": false
+        "finding": null,
+        "decision_rule": "Test awaiting approval; isolate follow-up test after review.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "case_495",
-        "detail": "Campaign case details and limits."
-      },
-      {
         "source_id": "ad-limit_590",
-        "detail": "Ad 131 spend clearance up to $70."
+        "detail": "Texas ad_131 spend clearance cap is $70.0."
       },
       {
         "source_id": "ad-limit_591",
-        "detail": "Ad 132 spend clearance up to $50."
+        "detail": "New York ad_132 spend clearance cap is $50.0."
       },
       {
-        "source_id": "outcome-report_5118",
-        "detail": "Confirmed qualifying outcomes for Ad 131."
+        "source_id": "case_495",
+        "detail": "Total client budget is $120.0."
       },
       {
-        "source_id": "secondary-report_2452",
-        "detail": "Secondary metric verified under limit."
+        "source_id": "campaign_28",
+        "detail": "Testing allowance up to $250 total."
       }
     ],
-    "rationale": "Ad_131 achieves a superior cost per outcome and takes $70.00 up to its active spend limit. Ad_132 takes the remaining $50.00 to fully exhaust the $120 budget."
+    "rationale": "With a budget of $120.0, we allocate $70.0 to scope_1433 (ad_131) and $50.0 to scope_1434 (ad_132) up to their exact active ad limits, leaving $0.0 unallocated for next week. Because the draft creative question's A/B test is awaiting approval and has no completed comparison, no test cost is deducted and an isolated follow-up test should be scheduled once approved."
   },
   "csv_row": {
     "case_id": "case_495",
@@ -227,8 +188,8 @@
     "unallocated_budget_usd": 0,
     "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"spend_usd\":546.0,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"spend_usd\":546.0,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.94,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
     "creative_recommendations_json": "[]",
-    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_131\",\"ad_132\"],\"varied\":[\"draft-to-publish step vs high-level benefit\"],\"held_fixed\":[\"audience\",\"platform\",\"channel\"],\"finding\":\"Current test varies multiple elements; isolate variables in follow-up test.\",\"decision_rule\":\"Test single attribute change after approval.\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":0.0,\"fits_budget\":false,\"fits_deadline\":false}]",
-    "evidence_refs_json": "[{\"source_id\":\"case_495\",\"detail\":\"Campaign case details and limits.\"},{\"source_id\":\"ad-limit_590\",\"detail\":\"Ad 131 spend clearance up to $70.\"},{\"source_id\":\"ad-limit_591\",\"detail\":\"Ad 132 spend clearance up to $50.\"},{\"source_id\":\"outcome-report_5118\",\"detail\":\"Confirmed qualifying outcomes for Ad 131.\"},{\"source_id\":\"secondary-report_2452\",\"detail\":\"Secondary metric verified under limit.\"}]",
-    "rationale": "Ad_131 achieves a superior cost per outcome and takes $70.00 up to its active spend limit. Ad_132 takes the remaining $50.00 to fully exhaust the $120 budget."
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_131\",\"ad_132\"],\"varied\":[\"draft-to-publish step position\"],\"held_fixed\":[\"target audience\",\"platform\"],\"finding\":null,\"decision_rule\":\"Test awaiting approval; isolate follow-up test after review.\",\"estimated_cost_usd\":null,\"available_for_test_usd\":null,\"fits_budget\":null,\"fits_deadline\":null}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_590\",\"detail\":\"Texas ad_131 spend clearance cap is $70.0.\"},{\"source_id\":\"ad-limit_591\",\"detail\":\"New York ad_132 spend clearance cap is $50.0.\"},{\"source_id\":\"case_495\",\"detail\":\"Total client budget is $120.0.\"},{\"source_id\":\"campaign_28\",\"detail\":\"Testing allowance up to $250 total.\"}]",
+    "rationale": "With a budget of $120.0, we allocate $70.0 to scope_1433 (ad_131) and $50.0 to scope_1434 (ad_132) up to their exact active ad limits, leaving $0.0 unallocated for next week. Because the draft creative question's A/B test is awaiting approval and has no completed comparison, no test cost is deducted and an isolated follow-up test should be scheduled once approved."
   }
 }

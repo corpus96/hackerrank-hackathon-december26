@@ -56,11 +56,11 @@
   "usage": {
     "model": "gemini-3.5-flash-lite",
     "calls": 3,
-    "prompt_tokens": 12080,
-    "candidates_tokens": 1315,
+    "prompt_tokens": 12260,
+    "candidates_tokens": 1639,
     "thoughts_tokens": 0,
     "cached_tokens": 0,
-    "total_tokens": 13395
+    "total_tokens": 13899
   },
   "plan": {
     "case_id": "case_433",
@@ -80,7 +80,7 @@
         "scope": {
           "scope_id": "scope_253"
         },
-        "spend_usd": 110.0,
+        "spend_usd": 90.0,
         "qualifying_outcomes": 17,
         "primary": {
           "name": "cost_per_outcome",
@@ -91,7 +91,7 @@
         "secondary": {
           "name": "failed_guide_delivery_rate",
           "value": 5.56,
-          "unit": "%",
+          "unit": "pct",
           "status": "confirmed",
           "operator": "<=",
           "limit": 8.0,
@@ -99,57 +99,68 @@
         }
       }
     ],
-    "creative_recommendations": [],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_24",
+        "element": "first_line",
+        "proposed_change": "Test an isolated first-line variation targeted at platform engineering leads while keeping the general PDF and CTA fixed.",
+        "reference": "ad_24",
+        "reason": "Test inventory is currently unfeasible due to schedule/capacity constraints, requiring an isolated follow-up design test.",
+        "source_id": "ad_24"
+      }
+    ],
     "comparisons": [
       {
-        "status": "proposed",
-        "comparison_id": null,
+        "status": "analyzed",
+        "comparison_id": "ad-limit_698",
         "arms": [
-          "Standard slot",
-          "Accelerated slot"
+          "Standard",
+          "Accelerated"
         ],
         "varied": [
-          "Test pacing and duration"
+          "test_slot_speed"
         ],
         "held_fixed": [
-          "General PDF version"
+          "ad_copy",
+          "cta",
+          "pdf_version"
         ],
-        "finding": "Neither slot fits the $30 test budget or the February 25 decision deadline.",
-        "decision_rule": "Select largest feasible slot settled by February 25 within test budget.",
+        "finding": "Standard slot settles on Feb 26 missing deadline; Accelerated slot lacks sufficient unique user inventory.",
+        "decision_rule": "Must settle by Feb 25 and meet arm capacity requirements.",
         "estimated_cost_usd": 28.0,
         "available_for_test_usd": 30.0,
-        "fits_budget": false,
+        "fits_budget": true,
         "fits_deadline": false
       }
     ],
     "evidence_refs": [
       {
-        "source_id": "case_433",
-        "detail": "Campaign case ID and budget parameters"
-      },
-      {
         "source_id": "scope_253",
-        "detail": "Eligible scope for platform engineering leads in US"
+        "detail": "Eligible US platform engineering leads scope"
       },
       {
         "source_id": "ad_24",
-        "detail": "Ad variant used for general platform engineering guide rollout"
+        "detail": "General platform engineering guide ad"
+      },
+      {
+        "source_id": "delivery_715",
+        "detail": "Delivered 17 confirmed outcomes meeting limits"
       },
       {
         "source_id": "ad-limit_698",
-        "detail": "Test inventory rules and pricing for US general PDF slots"
+        "detail": "Test slot timing and inventory constraints"
       }
     ],
-    "rationale": "Scope_253 receives $110.00 funding as an eligible, high-performing placement meeting secondary limits. No A/B test can be scheduled before the February 25 deadline because available test inventory exceeds our $30 test allowance or settles past the decision deadline."
+    "rationale": "Scope scope_253 is fully funded at its $110.00 maximum spend on ad_24, achieving a solid cost per outcome of $5.29 and meeting the secondary delivery failure limit. A/B testing inventory is not feasible by the February 25 deadline because the Standard slot settles too late (February 26) and the Accelerated slot lacks sufficient approved unique user pool per arm. The remaining $30.00 is left unallocated."
   },
   "csv_row": {
     "case_id": "case_433",
     "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_253\"},\"allocation_usd\":110.0}]",
     "unallocated_budget_usd": 30,
-    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_253\"},\"spend_usd\":110.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
-    "creative_recommendations_json": "[]",
-    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Standard slot\",\"Accelerated slot\"],\"varied\":[\"Test pacing and duration\"],\"held_fixed\":[\"General PDF version\"],\"finding\":\"Neither slot fits the $30 test budget or the February 25 decision deadline.\",\"decision_rule\":\"Select largest feasible slot settled by February 25 within test budget.\",\"estimated_cost_usd\":28.0,\"available_for_test_usd\":30.0,\"fits_budget\":false,\"fits_deadline\":false}]",
-    "evidence_refs_json": "[{\"source_id\":\"case_433\",\"detail\":\"Campaign case ID and budget parameters\"},{\"source_id\":\"scope_253\",\"detail\":\"Eligible scope for platform engineering leads in US\"},{\"source_id\":\"ad_24\",\"detail\":\"Ad variant used for general platform engineering guide rollout\"},{\"source_id\":\"ad-limit_698\",\"detail\":\"Test inventory rules and pricing for US general PDF slots\"}]",
-    "rationale": "Scope_253 receives $110.00 funding as an eligible, high-performing placement meeting secondary limits. No A/B test can be scheduled before the February 25 deadline because available test inventory exceeds our $30 test allowance or settles past the decision deadline."
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_253\"},\"spend_usd\":90.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"pct\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8.0,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_24\",\"element\":\"first_line\",\"proposed_change\":\"Test an isolated first-line variation targeted at platform engineering leads while keeping the general PDF and CTA fixed.\",\"reference\":\"ad_24\",\"reason\":\"Test inventory is currently unfeasible due to schedule/capacity constraints, requiring an isolated follow-up design test.\",\"source_id\":\"ad_24\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ad-limit_698\",\"arms\":[\"Standard\",\"Accelerated\"],\"varied\":[\"test_slot_speed\"],\"held_fixed\":[\"ad_copy\",\"cta\",\"pdf_version\"],\"finding\":\"Standard slot settles on Feb 26 missing deadline; Accelerated slot lacks sufficient unique user inventory.\",\"decision_rule\":\"Must settle by Feb 25 and meet arm capacity requirements.\",\"estimated_cost_usd\":28.0,\"available_for_test_usd\":30.0,\"fits_budget\":true,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_253\",\"detail\":\"Eligible US platform engineering leads scope\"},{\"source_id\":\"ad_24\",\"detail\":\"General platform engineering guide ad\"},{\"source_id\":\"delivery_715\",\"detail\":\"Delivered 17 confirmed outcomes meeting limits\"},{\"source_id\":\"ad-limit_698\",\"detail\":\"Test slot timing and inventory constraints\"}]",
+    "rationale": "Scope scope_253 is fully funded at its $110.00 maximum spend on ad_24, achieving a solid cost per outcome of $5.29 and meeting the secondary delivery failure limit. A/B testing inventory is not feasible by the February 25 deadline because the Standard slot settles too late (February 26) and the Accelerated slot lacks sufficient approved unique user pool per arm. The remaining $30.00 is left unallocated."
   }
 }

@@ -5,10 +5,10 @@ Automated end-to-end audit across **Evidence** (brief, scope, `as_of` cutoff & c
 ## Summary
 
 - **Scored Cases Evaluated:** 500
-- **PASS:** 473 (94.6%)
+- **PASS:** 476 (95.2%)
 - **WARN:** 24 (4.8%)
-- **FAIL:** 3 (0.6%)
-- **Self-Corrections Used:** 63
+- **FAIL:** 0 (0.0%)
+- **Self-Corrections Used:** 65
 - **Conservative Fallbacks Used:** 10
 
 ## Tool Utilization Across Run
@@ -19,7 +19,7 @@ Automated end-to-end audit across **Evidence** (brief, scope, `as_of` cutoff & c
 | `get_campaign_brief` | 500 |
 | `get_peer_benchmarks` | 84 |
 | `get_video_segments` | 73 |
-| `inspect_creative_media` | 295 |
+| `inspect_creative_media` | 293 |
 | `query_case_performance` | 503 |
 | `verify_plan_math` | 573 |
 
@@ -296,7 +296,7 @@ Automated end-to-end audit across **Evidence** (brief, scope, `as_of` cutoff & c
 | `case_371` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> get_peer_benchmarks -> inspect_creative_media -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($0 allocated, $155 unallocated). |
 | `case_372` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($150 allocated, $0 unallocated). |
 | `case_374` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> get_ab_comparisons -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($170 allocated, $37 unallocated). |
-| `case_375` | **FAIL** | PASS | FAIL | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math | proposed test fits_budget math mismatch |
+| `case_375` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math (corrected) | Verified as_of evidence, guardrails, and budget ($145 allocated, $0 unallocated). |
 | `case_376` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> get_ab_comparisons -> inspect_creative_media -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($140 allocated, $0 unallocated). |
 | `case_377` | **WARN** | PASS | PASS | WARN | get_campaign_brief -> query_case_performance -> get_video_segments -> get_peer_benchmarks -> inspect_creative_media -> verify_plan_math (corrected, fallback) | conservative fallback used (budget left unallocated) |
 | `case_378` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> get_ab_comparisons -> inspect_creative_media | Verified as_of evidence, guardrails, and budget ($0 allocated, $135 unallocated). |
@@ -348,7 +348,7 @@ Automated end-to-end audit across **Evidence** (brief, scope, `as_of` cutoff & c
 | `case_430` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> get_ab_comparisons -> inspect_creative_media -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($72 allocated, $73 unallocated). |
 | `case_431` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($140 allocated, $0 unallocated). |
 | `case_432` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> get_ab_comparisons -> inspect_creative_media -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($67 allocated, $68 unallocated). |
-| `case_433` | **FAIL** | PASS | FAIL | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math | proposed test fits_budget math mismatch |
+| `case_433` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($110 allocated, $30 unallocated). |
 | `case_434` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($140 allocated, $0 unallocated). |
 | `case_435` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> get_ab_comparisons -> inspect_creative_media -> get_video_segments -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($160 allocated, $0 unallocated). |
 | `case_436` | **WARN** | PASS | PASS | WARN | get_campaign_brief -> query_case_performance -> verify_plan_math (corrected, fallback) | conservative fallback used (budget left unallocated) |
@@ -403,7 +403,7 @@ Automated end-to-end audit across **Evidence** (brief, scope, `as_of` cutoff & c
 | `case_491` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($120 allocated, $0 unallocated). |
 | `case_492` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math (corrected) | Verified as_of evidence, guardrails, and budget ($77 allocated, $78 unallocated). |
 | `case_494` | **WARN** | PASS | WARN | PASS | get_campaign_brief -> query_case_performance -> get_peer_benchmarks -> inspect_creative_media -> verify_plan_math (corrected) | available_for_test_usd differs from unallocated_budget_usd |
-| `case_495` | **FAIL** | PASS | FAIL | PASS | get_campaign_brief -> query_case_performance -> get_ab_comparisons -> inspect_creative_media -> verify_plan_math | proposed test fits_budget math mismatch |
+| `case_495` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> get_ab_comparisons -> verify_plan_math (corrected) | Verified as_of evidence, guardrails, and budget ($120 allocated, $0 unallocated). |
 | `case_497` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($145 allocated, $0 unallocated). |
 | `case_498` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($72 allocated, $73 unallocated). |
 | `case_499` | **PASS** | PASS | PASS | PASS | get_campaign_brief -> query_case_performance -> verify_plan_math | Verified as_of evidence, guardrails, and budget ($160 allocated, $0 unallocated). |

@@ -1,7 +1,7 @@
 {
   "case_id": "case_375",
   "prompt_version": "campaign-planner-v2",
-  "correction_used": false,
+  "correction_used": true,
   "fallback_used": false,
   "validation_errors": [],
   "tool_trace": [
@@ -55,12 +55,12 @@
   ],
   "usage": {
     "model": "gemini-3.5-flash-lite",
-    "calls": 3,
-    "prompt_tokens": 9677,
-    "candidates_tokens": 1592,
+    "calls": 4,
+    "prompt_tokens": 14360,
+    "candidates_tokens": 2839,
     "thoughts_tokens": 0,
-    "cached_tokens": 0,
-    "total_tokens": 11269
+    "cached_tokens": 1513,
+    "total_tokens": 17199
   },
   "plan": {
     "case_id": "case_375",
@@ -132,11 +132,11 @@
     "creative_recommendations": [
       {
         "ad_variant_id": "ad_113",
-        "element": "workflow check timing",
-        "proposed_change": "Test earlier placement of the workflow check in the video",
+        "element": "workflow_check",
+        "proposed_change": "Test timing of the workflow check placement within the video",
         "reference": null,
-        "reason": null,
-        "source_id": "ad_113"
+        "reason": "Draft creative question awaits approval for workflow check timing.",
+        "source_id": "campaign_24"
       }
     ],
     "comparisons": [
@@ -148,44 +148,44 @@
           "ad_114"
         ],
         "varied": [
-          "workflow check timestamp"
+          "workflow_check_timing"
         ],
         "held_fixed": [
-          "starter brief",
-          "call to action"
+          "starter_brief",
+          "brand"
         ],
         "finding": null,
-        "decision_rule": "Test workflow check appearance timing once approved.",
-        "estimated_cost_usd": 0.0,
-        "available_for_test_usd": 0.0,
-        "fits_budget": false,
-        "fits_deadline": false
+        "decision_rule": "Compare post-publish verification failure rate and cost per outcome once approved.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
       }
     ],
     "evidence_refs": [
       {
         "source_id": "ad-limit_554",
-        "detail": "Ad limit max spend $82.0 for ad_113"
+        "detail": "Signed spend clearance cap of $82.00 for ad_113."
       },
       {
         "source_id": "ad-limit_555",
-        "detail": "Ad limit max spend $63.0 for ad_114"
+        "detail": "Signed spend clearance cap of $63.00 for ad_114."
       },
       {
         "source_id": "case_375",
-        "detail": "Total remaining budget is $145.0"
+        "detail": "Client has $145.00 total budget available."
       }
     ],
-    "rationale": "The client has $145.0 remaining budget. We allocate $82.0 to ad_113 under scope_1415 and $63.0 to ad_114 under scope_1416, fully exhausting the available funds with $0.0 left for next week. The test comparing workflow check timing is currently awaiting approval."
+    "rationale": "Allocated the full $145.00 across ad_113 ($82.00) and ad_114 ($63.00) up to their active spend caps, as both fully meet the secondary verification failure limit and drive qualifying outcomes. The second variant's timing question is proposed for a future test once approval clears."
   },
   "csv_row": {
     "case_id": "case_375",
     "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"allocation_usd\":82.0},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"allocation_usd\":63.0}]",
     "unallocated_budget_usd": 0,
     "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"spend_usd\":664.2,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.69,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"spend_usd\":664.2,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.45,\"unit\":\"%\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10.0,\"meets_limit\":true}}]",
-    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_113\",\"element\":\"workflow check timing\",\"proposed_change\":\"Test earlier placement of the workflow check in the video\",\"source_id\":\"ad_113\"}]",
-    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_113\",\"ad_114\"],\"varied\":[\"workflow check timestamp\"],\"held_fixed\":[\"starter brief\",\"call to action\"],\"finding\":null,\"decision_rule\":\"Test workflow check appearance timing once approved.\",\"estimated_cost_usd\":0.0,\"available_for_test_usd\":0.0,\"fits_budget\":false,\"fits_deadline\":false}]",
-    "evidence_refs_json": "[{\"source_id\":\"ad-limit_554\",\"detail\":\"Ad limit max spend $82.0 for ad_113\"},{\"source_id\":\"ad-limit_555\",\"detail\":\"Ad limit max spend $63.0 for ad_114\"},{\"source_id\":\"case_375\",\"detail\":\"Total remaining budget is $145.0\"}]",
-    "rationale": "The client has $145.0 remaining budget. We allocate $82.0 to ad_113 under scope_1415 and $63.0 to ad_114 under scope_1416, fully exhausting the available funds with $0.0 left for next week. The test comparing workflow check timing is currently awaiting approval."
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_113\",\"element\":\"workflow_check\",\"proposed_change\":\"Test timing of the workflow check placement within the video\",\"reason\":\"Draft creative question awaits approval for workflow check timing.\",\"source_id\":\"campaign_24\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_113\",\"ad_114\"],\"varied\":[\"workflow_check_timing\"],\"held_fixed\":[\"starter_brief\",\"brand\"],\"finding\":null,\"decision_rule\":\"Compare post-publish verification failure rate and cost per outcome once approved.\",\"estimated_cost_usd\":null,\"available_for_test_usd\":null,\"fits_budget\":null,\"fits_deadline\":null}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_554\",\"detail\":\"Signed spend clearance cap of $82.00 for ad_113.\"},{\"source_id\":\"ad-limit_555\",\"detail\":\"Signed spend clearance cap of $63.00 for ad_114.\"},{\"source_id\":\"case_375\",\"detail\":\"Client has $145.00 total budget available.\"}]",
+    "rationale": "Allocated the full $145.00 across ad_113 ($82.00) and ad_114 ($63.00) up to their active spend caps, as both fully meet the secondary verification failure limit and drive qualifying outcomes. The second variant's timing question is proposed for a future test once approval clears."
   }
 }
