@@ -16,7 +16,8 @@
    - **Why** (evidence, trade-offs, alternatives rejected)
    - **Impact on requirements / guardrails / interview defense**
 4. **Keep `docs/` Clean & Excluded:** `docs/` is listed in `.gitignore` and MUST NOT be packaged inside `code.zip`. Keep `dataset/` completely untouched.
-5. **Maintain `log.txt`:** Append every development turn to `log.txt` beside `AGENTS.md` using the exact format in `AGENTS.md`.
+5. **Bilingual HTML Sync:** Before finishing any meaningful workflow/config/architecture change, decide whether `docs/guide_en.html` and `docs/guide_es.html` need an update—if yes, **ALWAYS update both** in the same turn (see `docs/BUILD_ROADMAP.md`).
+6. **Maintain `log.txt`:** Append every development turn to `log.txt` beside `AGENTS.md` using the exact format in `AGENTS.md`.
 
 ---
 

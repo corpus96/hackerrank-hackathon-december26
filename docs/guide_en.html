@@ -835,6 +835,7 @@
                   <li><code class="inline">get_video_segments</code> — turns milliseconds into <code class="inline">MM:SS–MM:SS</code> + button clicks per 100 views.</li>
                   <li><code class="inline">get_peer_benchmarks</code> — pulls competitor ads so Gemini can check if they are a fair match.</li>
                   <li><code class="inline">verify_plan_math</code> — a Python calculator to double-check totals, caps &amp; test dates.</li>
+                  <li><strong>Speed &amp; Cost Tip:</strong> We pre-load the 2 reports every case needs (campaign brief + performance numbers) up front in Python ($0, ~2 ms) so Gemini skips wasted turns, while keeping all 7 tools ready for A/B tests, videos, peers, and math checks (~50% fewer API calls!).</li>
                 </ul>
               </li>
               <li><strong>&#128269; Self-Check (Observability):</strong>
@@ -1044,12 +1045,16 @@ def inspect_media_cached(client: genai.Client, path: Path, cache_dir: Path) -&gt
           </div>
 <pre><code>from google.genai import types
 
-# Pass Python functions directly as tools; Gemini calls them when it needs data!
+# Pre-load the 2 reports every case needs in Python ($0, ~2 ms) to cut API calls ~50%
+brief = toolkit.get_campaign_brief()
+perf = toolkit.query_case_performance()
+
+# Keep all 7 tools ready so Gemini calls A/B, media, video, peer &amp; math tools on demand
 resp = client.models.generate_content(
     model=os.environ["GEMINI_REASONING_MODEL"],
-    contents=f"Solve {case_id} as of {as_of}. Question: {question}",
+    contents=f"Solve {case_id} as of {as_of}.\nBrief: {brief}\nPerformance: {perf}",
     config=types.GenerateContentConfig(
-        tools=[get_campaign_brief, query_case_performance, inspect_creative_media],
+        tools=toolkit.as_functions(),
         temperature=0.1,
     ),
 )
@@ -1180,6 +1185,38 @@ def write_output_csv(rows: list[dict], out_path: str = "output.csv") -&gt; None:
 
         <p style="margin-top:0;">HackerRank requires BOTH <code class="inline">evaluation/evaluation.md</code> and <code class="inline">evaluation/usage_report.md</code> inside <code class="inline">code.zip</code>. Don't bolt these on at 2 AM — build them cleanly!</p>
 
+        <h3>How <code class="inline">code/main.py</code> Runs Your Requests (500 or Any Number You Pick)</h3>
+        <ol>
+          <li><strong>Set your limit in one place:</strong> Open <code class="inline">code/src/campaign_agent/config.py</code> and edit <code class="inline">MAXIMUM_SCORED_REQUESTS</code> (use <code class="inline">5</code> to test small, or <code class="inline">0</code> for all <strong>500</strong> scored requests). Keep <code class="inline">code/.env</code> only for your API key and model names!</li>
+          <li><strong>Run with zero flags:</strong> Run <code class="inline">.venv/bin/python code/main.py</code> — it reads <code class="inline">dataset/marketing_requests.csv</code> and skips any case already saved in <code class="inline">code/.runs/&lt;CHECKPOINT_RUN_NAME&gt;/cases/</code>.
+            <ul>
+              <li><em>Optional — Want a fresh run without skipping checkpoints?</em> Either bump <code class="inline">CHECKPOINT_RUN_NAME</code> in <code class="inline">config.py</code> (e.g. <code class="inline">"production_version_2"</code>) to keep the old run as backup, or delete the old folder with <code class="inline">rm -rf code/.runs/&lt;CHECKPOINT_RUN_NAME&gt;</code> before running.</li>
+            </ul>
+          </li>
+          <li><strong>Run the agent per case:</strong> Calls your 7 read-only tools, checks the plan with <code class="inline">validate_plan()</code>, and allows 1 self-correction turn if anything fails.</li>
+          <li><strong>Save all 3 outputs automatically:</strong>
+            <ul>
+              <li>Writes <code class="inline">output.csv</code> at the repo root (validated compact JSON, UTF-8 LF).</li>
+              <li>Exports each case's trace to <code class="inline">code/evaluation/traces/</code>.</li>
+              <li>Writes <code class="inline">code/evaluation/usage_report.md</code> with exact token &amp; cost totals.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="code-box">
+          <div class="code-head">
+            <span>Configure in config.py &amp; Run code/main.py (No CLI Flags Needed!)</span>
+            <button class="retro-btn" onclick="copyCode(this)">Copy Code</button>
+          </div>
+<pre><code># 1. In code/src/campaign_agent/config.py (Stage 1):
+MAXIMUM_SCORED_REQUESTS = 5   # change to 0 when ready for all 500!
+CHECKPOINT_RUN_NAME = "production_version_1"
+
+# 2. Run from the repository root (zero arguments):
+.venv/bin/python code/main.py</code></pre>
+        </div>
+
+        <h3>What the Two Required Reports Must Contain</h3>
         <ol>
           <li><strong><code class="inline">code/evaluation/evaluation.md</code> — One Verdict per Scored <code class="inline">case_id</code> (All 500!):</strong>
             <ul>

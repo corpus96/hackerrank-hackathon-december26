@@ -5,6 +5,8 @@ import threading
 import time
 from collections.abc import Callable
 
+from campaign_agent.config import MAXIMUM_TRANSIENT_RETRY_ATTEMPTS
+
 
 class RateLimiter:
     """Thread-safe minimum-interval pacer for API requests."""
@@ -57,7 +59,7 @@ def is_transient_error(err: Exception) -> bool:
 def call_with_backoff[T](
     fn: Callable[[], T],
     limiter: RateLimiter | None = None,
-    max_retries: int = 4,
+    max_retries: int = MAXIMUM_TRANSIENT_RETRY_ATTEMPTS,
 ) -> T:
     """Execute fn() with pacing and exponential backoff on transient 429/503 errors."""
     for attempt in range(max_retries):

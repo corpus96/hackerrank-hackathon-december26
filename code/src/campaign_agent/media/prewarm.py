@@ -13,19 +13,22 @@ CODE_SRC = REPO_ROOT / "code" / "src"
 if str(CODE_SRC) not in sys.path:
     sys.path.insert(0, str(CODE_SRC))
 
+from campaign_agent import config
 from campaign_agent.media.gemini_inspector import inspect_media_cached
 from campaign_agent.runtime.rate_limit import RateLimiter, is_daily_quota_error
 
 
 def main() -> None:
-    load_dotenv(REPO_ROOT / "code" / ".env")
+    for env_path in (REPO_ROOT / "code" / ".env", REPO_ROOT / ".env"):
+        if env_path.is_file():
+            load_dotenv(env_path, override=False)
     api_key = os.environ.get("GEMINI_API_KEY")
     model = os.environ.get("GEMINI_MEDIA_MODEL", "")
     if not api_key or not model:
-        raise RuntimeError("GEMINI_API_KEY and GEMINI_MEDIA_MODEL must be set in code/.env")
+        raise RuntimeError("GEMINI_API_KEY and GEMINI_MEDIA_MODEL must be set in .env")
 
-    max_workers = max(1, int(os.environ.get("GEMINI_MAX_WORKERS", "2")))
-    min_interval = float(os.environ.get("GEMINI_MIN_INTERVAL_SEC", "2.0"))
+    max_workers = max(1, config.MAXIMUM_CONCURRENT_WORKERS)
+    min_interval = config.MINIMUM_SECONDS_BETWEEN_REQUESTS
     limiter = RateLimiter(min_interval_sec=min_interval)
 
     client = genai.Client(api_key=api_key)

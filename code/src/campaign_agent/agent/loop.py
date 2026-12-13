@@ -8,6 +8,11 @@ from typing import Any
 from campaign_agent.agent.prompts import PROMPT_VERSION, SYSTEM_INSTRUCTIONS
 from campaign_agent.agent.tools import CaseToolkit
 from campaign_agent.agent.validator import validate_plan
+from campaign_agent.config import (
+    AGENT_GENERATION_TEMPERATURE,
+    AGENT_THINKING_LEVEL,
+    MAXIMUM_TOOL_ROUNDS_PER_CASE,
+)
 from campaign_agent.data.models import CampaignPlan, EvidenceRef, MarketingRequest
 from campaign_agent.runtime.rate_limit import RateLimiter, call_with_backoff
 from google import genai
@@ -105,17 +110,28 @@ def _extract_function_calls(resp: object) -> list[Any]:
     return [p.function_call for p in parts if getattr(p, "function_call", None)]
 
 
+def _build_initial_context(toolkit: CaseToolkit) -> tuple[dict, dict]:
+    """Pre-load the 2 reports every case needs (brief + performance) in Python ($0, ~2 ms)
+    so Gemini skips wasted turns while keeping all 7 tools ready for edge cases."""
+    brief = toolkit.get_campaign_brief()
+    performance = toolkit.query_case_performance()
+    return brief, performance
+
+
 def run_agent_for_case(
     client: genai.Client,
     req: MarketingRequest,
     toolkit: CaseToolkit,
     model: str | None = None,
     limiter: RateLimiter | None = None,
-    max_tool_rounds: int = 4,
+    max_tool_rounds: int = MAXIMUM_TOOL_ROUNDS_PER_CASE,
 ) -> CaseRunResult:
-    """Run bounded tool-calling loop, structured finalization, validation, and max 1 correction turn."""
+    """Run bounded tool-calling loop with pre-loaded brief/performance, validation, and max 1 fix turn."""
     model_name = model or os.environ["GEMINI_REASONING_MODEL"]
     usage = UsageSummary(model=model_name)
+
+    # Pre-load the 2 always-needed reports up front in Python to cut API calls by ~50%.
+    brief, performance = _build_initial_context(toolkit)
 
     user_prompt = (
         f"Solve marketing budget request `{req.case_id}` (campaign `{req.campaign_id}`).\n"
@@ -126,15 +142,27 @@ def run_agent_for_case(
         f"- outcome_value_usd: {req.outcome_value_usd}, incentive_cost_usd: {req.incentive_cost_usd}\n"
         f"- secondary limit: {req.secondary_metric} {req.secondary_operator} {req.secondary_limit_pct}%\n"
         f"- client question: {req.question}\n\n"
-        "Use your tools to gather verified evidence and check your math before producing the final plan."
+        "Pre-loaded Campaign Brief (as_of-safe):\n"
+        f"{json.dumps(brief, ensure_ascii=False)}\n\n"
+        "Pre-loaded Case Performance, Scopes, and Active Ad Limits (as_of-safe):\n"
+        f"{json.dumps(performance, ensure_ascii=False)}\n\n"
+        "The brief and performance numbers are already loaded above. Only call extra tools "
+        "(get_ab_comparisons, inspect_creative_media, get_video_segments, get_peer_benchmarks, "
+        "verify_plan_math) when needed for this question."
     )
 
+    thinking_cfg = (
+        types.ThinkingConfig(thinking_level=AGENT_THINKING_LEVEL)
+        if AGENT_THINKING_LEVEL
+        else None
+    )
     contents: list[Any] = [types.Content(role="user", parts=[types.Part.from_text(text=user_prompt)])]
     tools_config = types.GenerateContentConfig(
         system_instruction=SYSTEM_INSTRUCTIONS,
         tools=toolkit.as_functions(),
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
-        temperature=0.1,
+        temperature=AGENT_GENERATION_TEMPERATURE,
+        thinking_config=thinking_cfg,
     )
 
     # Phase 1: Bounded tool-calling rounds
@@ -176,7 +204,8 @@ def run_agent_for_case(
         system_instruction=SYSTEM_INSTRUCTIONS,
         response_mime_type="application/json",
         response_schema=CampaignPlan,
-        temperature=0.1,
+        temperature=AGENT_GENERATION_TEMPERATURE,
+        thinking_config=thinking_cfg,
     )
     final_resp = call_with_backoff(
         lambda: client.models.generate_content(

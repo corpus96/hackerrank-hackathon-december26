@@ -5,6 +5,7 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
+from campaign_agent.config import MAXIMUM_TOOL_CALLS_PER_CASE
 from campaign_agent.data.evidence_catalog import CampaignDataStore, EvidenceCatalog
 from campaign_agent.data.models import MarketingRequest
 from campaign_agent.media.gemini_inspector import inspect_media_cached
@@ -23,7 +24,7 @@ class CaseToolkit:
         media_cache_dir: Path,
         client: genai.Client | None = None,
         limiter: RateLimiter | None = None,
-        max_tool_calls: int = 8,
+        max_tool_calls: int = MAXIMUM_TOOL_CALLS_PER_CASE,
     ) -> None:
         self.req = req
         self.store = store

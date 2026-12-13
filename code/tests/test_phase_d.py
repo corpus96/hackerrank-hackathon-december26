@@ -173,6 +173,11 @@ def test_agent_loop_tool_call_and_single_self_correction(tmp_path: Path) -> None
     assert res.plan.unallocated_budget_usd == 15
     assert res.usage["calls"] == 4
     assert res.usage["total_tokens"] == 920
+    # Pre-loaded brief + performance are recorded up front before any model tool call.
+    assert [t["tool"] for t in res.tool_trace[:2]] == [
+        "get_campaign_brief",
+        "query_case_performance",
+    ]
 
     # Save checkpoint and prove run_requests skips API completely on resume.
     run_dir = tmp_path / "run_resume"

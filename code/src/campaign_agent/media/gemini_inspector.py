@@ -7,6 +7,7 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
+from campaign_agent.config import MEDIA_INSPECTION_TEMPERATURE
 from campaign_agent.runtime.rate_limit import RateLimiter, call_with_backoff
 from google import genai
 from google.genai import types
@@ -91,7 +92,7 @@ def inspect_media_cached(
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
                     response_schema=MediaObservation,
-                    temperature=0.1,
+                    temperature=MEDIA_INSPECTION_TEMPERATURE,
                 ),
             )
             obs = MediaObservation.model_validate_json(resp.text)

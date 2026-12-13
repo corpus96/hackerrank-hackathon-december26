@@ -154,7 +154,9 @@ def main() -> None:
     parser.add_argument("--output", default="", help="Optional CSV output path.")
     args = parser.parse_args()
 
-    load_dotenv(REPO_ROOT / "code" / ".env")
+    for env_path in (REPO_ROOT / "code" / ".env", REPO_ROOT / ".env"):
+        if env_path.is_file():
+            load_dotenv(env_path, override=False)
     api_key = os.environ.get("GEMINI_API_KEY")
     model = os.environ.get("GEMINI_REASONING_MODEL", "")
     if not api_key or not model:
